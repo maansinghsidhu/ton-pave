@@ -1,0 +1,5 @@
+Versão inicial 1.0.0:
+- Tela de projeto e camadas de asfalto
+- Calculadora de densidade HMA e compactação
+- Matriz de frete de caminhões
+- Gerador de PDF e scanner IA de tickets

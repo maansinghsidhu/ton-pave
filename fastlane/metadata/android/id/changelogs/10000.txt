@@ -1,0 +1,5 @@
+Rilis awal v1.0.0:
+- Kanvas denah & tumpukan lapisan jalan masuk komposit interaktif
+- Kalkulator densitas quarry HMA kustom, pemuaian pemadatan kerikil & tack coat
+- Matriks angkut gandar tunggal 10 ton vs gandar tiga 20 ton
+- Generator proposal PDF vektor offline & pemindai tiket timbangan AI (Pro)

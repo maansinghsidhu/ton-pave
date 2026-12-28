@@ -1,0 +1,206 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">TonPave</string>
+    <string name="app_tagline">حاسبة أطنان الإسفلت والأساس وعروض الرصف</string>
+
+    <!-- App Shortcuts -->
+    <string name="shortcut_quick_tonnage_short">أطنان سريعة</string>
+    <string name="shortcut_quick_tonnage_long">فتح حاسبة أطنان طبقات الإسفلت</string>
+    <string name="shortcut_gravel_base_short">أساس الحصى</string>
+    <string name="shortcut_gravel_base_long">حساب طبقة الحصى والدمك</string>
+    <string name="shortcut_new_bid_short">عرض ممر جديد</string>
+    <string name="shortcut_new_bid_long">بدء عرض سعر جديد لممر مركب</string>
+
+    <!-- Top Rail & Step Navigation -->
+    <string name="step_geometry">الهندسة</string>
+    <string name="step_layers">الطبقات والخلطة</string>
+    <string name="step_haul">النقل والتكلفة</string>
+    <string name="step_pdf">معاينة PDF</string>
+    <string name="btn_next_step">الخطوة التالية</string>
+    <string name="btn_prev_step">السابق</string>
+    <string name="btn_new_bid">عرض جديد</string>
+    <string name="btn_saved_bids">العروض المحفوظة</string>
+    <string name="btn_settings">الإعدادات و Pro</string>
+    <string name="btn_ai_scan">مسح التذكرة / الرسم</string>
+    <string name="btn_mix_library">خلطات المحاجر</string>
+    <string name="badge_pro">PRO</string>
+    <string name="badge_free">مجاني</string>
+
+    <!-- Summary Telemetry Bar -->
+    <string name="metric_total_area">المساحة المرصوفة</string>
+    <string name="metric_hma_tons">طلب الإسفلت</string>
+    <string name="metric_gravel_tons">أساس مفكك</string>
+    <string name="metric_client_total">إجمالي العميل</string>
+    <string name="unit_sqft_format">%.0f قدم²</string>
+    <string name="unit_sqyd_format">%.1f ياردة²</string>
+    <string name="unit_sqm_format">%.1f م²</string>
+    <string name="unit_tons_format">%.2f طن</string>
+    <string name="unit_tonnes_format">%.2f طن م</string>
+    <string name="unit_inches_format">%.2f بوصة</string>
+    <string name="unit_mm_format">%.0f مم</string>
+    <string name="unit_currency_format">$%,.2f</string>
+    <string name="unit_gallons_format">%.1f جالون</string>
+    <string name="unit_liters_format">%.1f لتر</string>
+    <string name="unit_ft_format">%.1f قدم</string>
+    <string name="unit_m_format">%.1f م</string>
+
+    <!-- Step 1: Composite Driveway Geometry -->
+    <string name="section_project_info">الموقع والعميل</string>
+    <string name="label_quote_title">عنوان العرض</string>
+    <string name="label_client_name">اسم العميل</string>
+    <string name="label_client_address">عنوان الموقع</string>
+    <string name="section_geometry_canvas">مخطط الممر المركب</string>
+    <string name="canvas_legend_driveway">مساحة الطبقة السطحية</string>
+    <string name="canvas_legend_sawcut">فاصل قص المنشار</string>
+    <string name="section_segments">أجزاء الممر</string>
+    <string name="btn_add_straight">إضافة مسار مستقيم</string>
+    <string name="btn_add_apron">إضافة مدخل متسع</string>
+    <string name="btn_add_turnaround">إضافة ساحة دوران</string>
+    <string name="shape_rectangle">مسار مستقيم</string>
+    <string name="shape_trapezoid_apron">مدخل شبه منحرف</string>
+    <string name="shape_hammerhead">دوران نصف دائري</string>
+    <string name="label_segment_name">اسم الجزء</string>
+    <string name="label_length_ft">الطول (قدم)</string>
+    <string name="label_width_ft">العرض (قدم)</string>
+    <string name="label_flare_width_ft">عرض اتساع الشارع (قدم)</string>
+    <string name="label_turnaround_radius_ft">نصف قطر الدوران (قدم)</string>
+    <string name="label_length_m">الطول (م)</string>
+    <string name="label_width_m">العرض (م)</string>
+    <string name="label_flare_width_m">عرض اتساع الشارع (م)</string>
+    <string name="label_turnaround_radius_m">نصف قطر الدوران (م)</string>
+    <string name="toggle_saw_cut">تضمين قص منشار / فاصل اتصال</string>
+    <string name="label_saw_cut_total">الطول الخطي لقص المنشار</string>
+    <string name="btn_remove_segment">إزالة</string>
+    <string name="empty_segments_title">لا توجد أجزاء للممر بعد</string>
+    <string name="empty_segments_body">أضف مساراً مستقيماً أو مدخلاً متسعاً أو ساحة دوران لحساب الأطنان مباشرة.</string>
+
+    <!-- Step 2: Pavement Layer Stack & Quarry Mix -->
+    <string name="section_layer_stack_canvas">طبقات الرصف المدموكة</string>
+    <string name="layer_wearing">طبقة التآكل السطحية</string>
+    <string name="layer_binder">طبقة الرابط الإسفلتي</string>
+    <string name="layer_tack">مستحلب الالتصاق</string>
+    <string name="layer_subbase">أساس الحصى المكسر</string>
+    <string name="toggle_include_subbase">تضمين أساس الحصى المكسر / ABC</string>
+    <string name="toggle_include_binder">تضمين طبقة رابط منفصلة</string>
+    <string name="label_wearing_thickness">سماكة الطبقة السطحية</string>
+    <string name="label_binder_thickness">سماكة طبقة الرابط</string>
+    <string name="label_subbase_thickness">سماكة أساس الحصى</string>
+    <string name="label_hma_density">كثافة الإسفلت بالخلاطة (lb/cu ft)</string>
+    <string name="label_gravel_density">كثافة الحصى (lb/cu ft)</string>
+    <string name="label_compaction_swell" formatted="false">معامل انتفاش الدمك (%)</string>
+    <string name="label_waste_factor" formatted="false">نسبة هدر الإسفلت (%)</string>
+    <string name="label_tack_rate">معدل مستحلب الالتصاق (gal/sq yd)</string>
+    <string name="summary_compacted_vs_loose">الأساس المدموك مقابل الطلب المفكك</string>
+    <string name="label_compacted_tons">الأساس المدموك</string>
+    <string name="label_loose_tons">طلب الأساس المفكك</string>
+    <string name="label_binder_tons">إسفلت الرابط</string>
+    <string name="label_wearing_tons">إسفلت السطح</string>
+    <string name="label_tack_gallons">مستحلب الالتصاق</string>
+
+    <!-- Step 3: Truck Haul Matrix & Pricing -->
+    <string name="section_truck_matrix">مصفوفة حمولة القلابات</string>
+    <string name="truck_single_axle">قلاب 10 طن محور مفرد</string>
+    <string name="truck_tri_axle">قلاب 20 طن ثلاثي المحاور</string>
+    <string name="label_loads_count">%d نقلة</string>
+    <string name="label_recommended_haul">النقل الموصى به</string>
+    <string name="section_unit_rates">تسعير المواد والطاقم</string>
+    <string name="label_hma_rate">سعر الإسفلت ($/طن)</string>
+    <string name="label_gravel_rate">سعر الحصى ($/طن)</string>
+    <string name="label_labor_rate">الطاقم والفرادة ($/قدم²)</string>
+    <string name="label_mobilization_fee">رسوم التجهيز ($)</string>
+    <string name="label_single_haul_fee">نقل مفرد ($/نقلة)</string>
+    <string name="label_tri_haul_fee">نقل ثلاثي ($/نقلة)</string>
+    <string name="label_target_margin" formatted="false">هامش الربح المستهدف (%)</string>
+    <string name="label_tax_rate" formatted="false">ضريبة المبيعات (%)</string>
+    <string name="toggle_sealcoat_option">تضمين خيار طبقة الحماية</string>
+    <string name="section_cost_breakdown">تفاصيل تكلفة العرض</string>
+    <string name="cost_materials">المواد (إسفلت + أساس + مستحلب)</string>
+    <string name="cost_haul">النقل والشاحنات</string>
+    <string name="cost_labor_mob">العمالة والمعدات والتجهيز</string>
+    <string name="cost_margin">هامش المقاول</string>
+    <string name="cost_tax">الضريبة المقدرة</string>
+    <string name="cost_sealcoat_addon">حماية سطحية اختيارية (بعد 60 يوماً)</string>
+    <string name="cost_per_sqft">السعر الفعلي / قدم²</string>
+
+    <!-- Step 4: Live Vector PDF Proposal & Exports -->
+    <string name="section_pdf_preview">معاينة عرض العميل المباشرة</string>
+    <string name="label_warranty_notes">شروط ضمان الرصف</string>
+    <string name="label_drainage_disclaimer">إخلاء مسؤولية التصريف والتربة</string>
+    <string name="btn_export_pdf">تصدير PDF بالعلامة التجارية (Pro)</string>
+    <string name="btn_share_dispatch">مشاركة أمر المحجر</string>
+    <string name="btn_export_csv">تصدير جدول CSV</string>
+    <string name="btn_save_quote">حفظ العرض</string>
+    <string name="msg_quote_saved">تم حفظ العرض محلياً</string>
+    <string name="msg_pdf_exported">ملف PDF جاهز للمشاركة</string>
+    <string name="msg_csv_exported">ملف CSV جاهز للمشاركة</string>
+    <string name="msg_error_export">تعذر إنشاء ملف التصدير. أعد المحاولة.</string>
+
+    <!-- Saved Bids & Quarry Mix Library & Analytics -->
+    <string name="title_saved_bids">عروض الرصف المحفوظة</string>
+    <string name="empty_saved_bids">لا توجد عروض محفوظة بعد. اضغط حفظ العرض في الخطوة 4 للأرشفة.</string>
+    <string name="btn_load_bid">فتح</string>
+    <string name="btn_delete_bid">حذف</string>
+    <string name="confirm_delete_title">حذف العرض؟</string>
+    <string name="confirm_delete_body">إزالة \"%s\" نهائياً من هذا الجهاز؟</string>
+    <string name="btn_confirm">تأكيد</string>
+    <string name="btn_cancel">إلغاء</string>
+    <string name="title_mix_library">مكتبة خلطات المحاجر والكثافة</string>
+    <string name="btn_apply_mix">تطبيق الخلطة</string>
+    <string name="btn_add_custom_mix">حفظ الحالية كخلطة مخصصة (Pro)</string>
+    <string name="title_analytics_summary">تحليلات الأطنان والهامش للمشاريع</string>
+
+    <!-- AI Scale-Ticket & Sketch Parser -->
+    <string name="title_ai_scanner">ماسح تذاكر الميزان والرسم بالذكاء الاصطناعي</string>
+    <string name="desc_ai_scanner">اختر صورة تذكرة ميزان الخلاطة أو رسم الممر لاستخراج الكثافة والأسعار والأبعاد تلقائياً.</string>
+    <string name="btn_pick_photo">اختر صورة من المعرض</string>
+    <string name="btn_run_sample_scan">تشغيل فحص عينة</string>
+    <string name="btn_apply_ai_result">تطبيق المواصفات المستخرجة</string>
+    <string name="ai_status_analyzing">جارٍ تحليل تذكرة الميزان عبر Gemini 2.5 Flash…</string>
+    <string name="ai_status_preview_mode">وضع المعاينة دون اتصال نشط</string>
+    <string name="ai_error_retry">إعادة الفحص</string>
+
+    <!-- Settings, Cloud Sync & Pro Paywall -->
+    <string name="title_settings">ملف المقاول والمزامنة</string>
+    <string name="section_contractor_profile">هوية العرض</string>
+    <string name="label_company_name">اسم الشركة</string>
+    <string name="label_company_phone">هاتف التشغيل</string>
+    <string name="label_company_license">رقم رخصة المقاول</string>
+    <string name="section_appearance">الوحدات والمظهر</string>
+    <string name="label_unit_system">نظام القياس</string>
+    <string name="unit_imperial">إمبراطوري (قدم / بوصة / طن)</string>
+    <string name="unit_metric">متري (متر / مم / طن متري)</string>
+    <string name="toggle_dynamic_color">ألوان Material You الديناميكية</string>
+    <string name="label_theme_mode">نمط السمة</string>
+    <string name="theme_system">النظام</string>
+    <string name="theme_light">فاتح</string>
+    <string name="theme_dark">داكن</string>
+    <string name="section_cloud_sync">المزامنة السحابية الاختيارية</string>
+    <string name="cloud_sync_signed_out">الوضع المحلي نشط. سجل الدخول بحساب Google للمزامنة بين الأجهزة (Pro).</string>
+    <string name="cloud_sync_signed_in">مسجل الدخول باسم %s</string>
+    <string name="btn_google_signin">تسجيل الدخول عبر Google</string>
+    <string name="btn_sync_now">مزامنة العروض الآن</string>
+    <string name="btn_sign_out">تسجيل الخروج</string>
+    <string name="section_pro_upgrade">TonPave Pro</string>
+    <string name="btn_open_paywall">الترقية إلى TonPave Pro</string>
+    <string name="toggle_qa_pro_preview">وضع معاينة Pro دون اتصال</string>
+    <string name="paywall_title">افتح عروض الرصف التجارية</string>
+    <string name="paywall_subtitle">حوّل قياسات الموقع إلى ملفات PDF احترافية، ومسح ذكي للتذاكر، ونسخ احتياطي سحابي.</string>
+    <string name="paywall_feat_pdf">عروض PDF متجهة بشروط الضمان وتصريف المياه</string>
+    <string name="paywall_feat_ai">محلل تذاكر الميزان والرسومات عبر Gemini 2.5 Flash</string>
+    <string name="paywall_feat_sync">مزامنة سحابية اختيارية مشفرة بين المكتب والموقع</string>
+    <string name="paywall_feat_analytics">مكتبة خلطات مخصصة وتحليلات الأرباح والأطنان</string>
+    <string name="plan_yearly_title">Pro السنوي</string>
+    <string name="plan_yearly_badge">أفضل قيمة</string>
+    <string name="plan_monthly_title">Pro الشهري</string>
+    <string name="plan_lifetime_title">Pro مدى الحياة</string>
+    <string name="btn_subscribe_format">متابعة — %s</string>
+    <string name="btn_restore_purchases">استعادة المشتريات</string>
+    <string name="paywall_pro_active">TonPave Pro نشط</string>
+    <string name="paywall_pending">الشراء بانتظار تأكيد Google Play…</string>
+    <string name="btn_close">إغلاق</string>
+
+    <!-- Default Proposal Legal Templates -->
+    <string name="default_quote_title">إعادة رصف ممر أوك ريدج</string>
+    <string name="default_warranty_notes">ضمان جودة العمل لمدة 12 شهراً ضد التفكك أو هبوط الأساس تحت حركة سيارات الركاب العادية. تُستثنى الحمولات التجارية الثقيلة.</string>
+    <string name="default_drainage_disclaimer" formatted="false">يتطلب سطح الرصف ميلاً إيجابياً لا يقل عن 2% بعيداً عن المباني. لا يتحمل المقاول مسؤولية تجمع المياه المسبق عند ميل أقل من 1.5%.</string>
+</resources>

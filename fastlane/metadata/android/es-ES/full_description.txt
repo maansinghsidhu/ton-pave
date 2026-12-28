@@ -1,0 +1,10 @@
+TonPave es la aplicación profesional para contratistas de pavimentación, encargados de obra y tasadores que necesitan calcular con precisión milimétrica el tonelaje de asfalto (HMA), la compactación de subbases de grava triturada, emulsiones de imprimación y cargas de camiones volquete directamente en obra, 100% sin conexión.
+
+CARACTERÍSTICAS PRINCIPALES:
+• Lienzo de plano de entrada compuesta: Combina tramos rectos, ensanches en calle y rotondas con metrajes de corte de sierra.
+• Pila de capas compactadas: Controla espesores de capa de rodadura, binder, emulsión y subbase ABC.
+• Densidades de cantera personalizables: Ajusta densidades de HMA y factores de compactación de grava.
+• Matriz de camiones volquete: Compara camiones de 1 eje (10t) frente a ejes triples (20t) al instante.
+• Propuestas PDF comerciales y escáner IA de tickets de báscula (Pro).
+
+Sin anuncios. Sin registros obligatorios. Funciona offline en unidades imperiales o métricas.

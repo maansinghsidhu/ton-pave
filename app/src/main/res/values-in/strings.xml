@@ -1,0 +1,206 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">TonPave</string>
+    <string name="app_tagline">ऐस्फाल्ट टन भार, बेस और पेविंग कोटर</string>
+
+    <!-- App Shortcuts -->
+    <string name="shortcut_quick_tonnage_short">त्वरित टन भार</string>
+    <string name="shortcut_quick_tonnage_long">HMA लिफ्ट टन भार कैलकुलेटर खोलें</string>
+    <string name="shortcut_gravel_base_short">कंक्रीट बेस</string>
+    <string name="shortcut_gravel_base_long">क्रश स्टोन सब-बेस और कॉम्पैक्शन की गणना करें</string>
+    <string name="shortcut_new_bid_short">नया बिड</string>
+    <string name="shortcut_new_bid_long">एक रिक्त कंपोजिट ड्राइववे बिड शुरू करें</string>
+
+    <!-- Top Rail & Step Navigation -->
+    <string name="step_geometry">ज्यामिति</string>
+    <string name="step_layers">परतें और मिश्रण</string>
+    <string name="step_haul">ढुलाई और लागत</string>
+    <string name="step_pdf">लाइव PDF</string>
+    <string name="btn_next_step">अगला चरण</string>
+    <string name="btn_prev_step">वापस</string>
+    <string name="btn_new_bid">नया बिड</string>
+    <string name="btn_saved_bids">सहेजे गए बिड</string>
+    <string name="btn_settings">सेटिंग्स &amp; Pro</string>
+    <string name="btn_ai_scan">टिकट / स्केच स्कैन करें</string>
+    <string name="btn_mix_library">क्वारी मिक्सेस</string>
+    <string name="badge_pro">PRO</string>
+    <string name="badge_free">FREE</string>
+
+    <!-- Summary Telemetry Bar -->
+    <string name="metric_total_area">पेव किया गया क्षेत्र</string>
+    <string name="metric_hma_tons">HMA ऑर्डर</string>
+    <string name="metric_gravel_tons">बेस लूज</string>
+    <string name="metric_client_total">क्लाइंट बिड</string>
+    <string name="unit_sqft_format">%.0f sq ft</string>
+    <string name="unit_sqyd_format">%.1f sq yd</string>
+    <string name="unit_sqm_format">%.1f m²</string>
+    <string name="unit_tons_format">%.2f टन</string>
+    <string name="unit_tonnes_format">%.2f t</string>
+    <string name="unit_inches_format">%.2f in</string>
+    <string name="unit_mm_format">%.0f mm</string>
+    <string name="unit_currency_format">$%,.2f</string>
+    <string name="unit_gallons_format">%.1f gal</string>
+    <string name="unit_liters_format">%.1f L</string>
+    <string name="unit_ft_format">%.1f ft</string>
+    <string name="unit_m_format">%.1f m</string>
+
+    <!-- Step 1: Composite Driveway Geometry -->
+    <string name="section_project_info">जॉब साइट &amp; क्लाइंट</string>
+    <string name="label_quote_title">बिड शीर्षक</string>
+    <string name="label_client_name">क्लाइंट का नाम</string>
+    <string name="label_client_address">जॉब साइट का पता</string>
+    <string name="section_geometry_canvas">कंपोजिट ड्राइववे ब्लूप्रिंट</string>
+    <string name="canvas_legend_driveway">HMA वियरिंग एरिया</string>
+    <string name="canvas_legend_sawcut">सॉ-कट टाई-इन</string>
+    <string name="section_segments">ड्राइववे खंड</string>
+    <string name="btn_add_straight">सीधा रन जोड़ें</string>
+    <string name="btn_add_apron">फ्लैरेड एप्रन जोड़ें</string>
+    <string name="btn_add_turnaround">टर्नअराउंड जोड़ें</string>
+    <string name="shape_rectangle">सीधा रन</string>
+    <string name="shape_trapezoid_apron">ट्रैपेज़ॉइड एप्रन</string>
+    <string name="shape_hammerhead">रेडियल टर्नअराउंड</string>
+    <string name="label_segment_name">खंड का नाम</string>
+    <string name="label_length_ft">लंबाई (ft)</string>
+    <string name="label_width_ft">चौड़ाई (ft)</string>
+    <string name="label_flare_width_ft">स्ट्रीट फ्लेयर चौड़ाई (ft)</string>
+    <string name="label_turnaround_radius_ft">टर्नअराउंड त्रिज्या (ft)</string>
+    <string name="label_length_m">लंबाई (m)</string>
+    <string name="label_width_m">चौड़ाई (m)</string>
+    <string name="label_flare_width_m">स्ट्रीट फ्लेयर चौड़ाई (m)</string>
+    <string name="label_turnaround_radius_m">टर्नअराउंड त्रिज्या (m)</string>
+    <string name="toggle_saw_cut">सॉ-कट / बट-जॉइंट शामिल करें</string>
+    <string name="label_saw_cut_total">सॉ-कट रैखिक फुटेज</string>
+    <string name="btn_remove_segment">हटाएं</string>
+    <string name="empty_segments_title">अभी तक कोई ड्राइववे खंड नहीं है</string>
+    <string name="empty_segments_body">लाइव टन भार उत्पन्न करने के लिए सीधा रन, फ्लेरेड स्ट्रीट एप्रन या टर्नअराउंड जोड़ें।</string>
+
+    <!-- Step 2: Pavement Layer Stack & Quarry Mix -->
+    <string name="section_layer_stack_canvas">कॉम्पैक्टेड पेवमेंट लेयर स्टैक</string>
+    <string name="layer_wearing">वियरिंग टॉप कोट</string>
+    <string name="layer_binder">HMA बाइंडर कोर्स</string>
+    <string name="layer_tack">टैक कोट इमल्शन</string>
+    <string name="layer_subbase">क्रशड ग्रेवल बेस</string>
+    <string name="toggle_include_subbase">क्रशड ग्रेवल / ABC सब-बेस शामिल करें</string>
+    <string name="toggle_include_binder">अलग बाइंडर कोर्स शामिल करें</string>
+    <string name="label_wearing_thickness">वियरिंग लिफ्ट मोटाई</string>
+    <string name="label_binder_thickness">बाइंडर लिफ्ट मोटाई</string>
+    <string name="label_subbase_thickness">ग्रेवल सब-बेस मोटाई</string>
+    <string name="label_hma_density">प्लांट HMA घनत्व (lb/cu ft)</string>
+    <string name="label_gravel_density">ग्रेवल घनत्व (lb/cu ft)</string>
+    <string name="label_compaction_swell" formatted="false">बेस कॉम्पैक्शन स्वेल फैक्टर (%)</string>
+    <string name="label_waste_factor" formatted="false">ऐस्फाल्ट यील्ड वेस्ट (%)</string>
+    <string name="label_tack_rate">टैक कोट दर (gal/sq yd)</string>
+    <string name="summary_compacted_vs_loose">कॉम्पैक्टेड बेस बनाम लूज ऑर्डर</string>
+    <string name="label_compacted_tons">कॉम्पैक्टेड बेस</string>
+    <string name="label_loose_tons">लूज बेस ऑर्डर</string>
+    <string name="label_binder_tons">बाइंडर HMA</string>
+    <string name="label_wearing_tons">वियरिंग HMA</string>
+    <string name="label_tack_gallons">टैक कोट इमल्शन</string>
+
+    <!-- Step 3: Truck Haul Matrix & Pricing -->
+    <string name="section_truck_matrix">डंप ट्रक पेलोड मैट्रिक्स</string>
+    <string name="truck_single_axle">10-टन सिंगल एक्सल</string>
+    <string name="truck_tri_axle">20-टन ट्राई-एक्सल</string>
+    <string name="label_loads_count">%d फेरे</string>
+    <string name="label_recommended_haul">अनुशंसित ढुलाई</string>
+    <string name="section_unit_rates">मटेरियल &amp; क्रू मूल्य निर्धारण</string>
+    <string name="label_hma_rate">HMA प्लांट दर ($/ton)</string>
+    <string name="label_gravel_rate">ग्रेवल दर ($/ton)</string>
+    <string name="label_labor_rate">क्रू &amp; पेवर ($/sq ft)</string>
+    <string name="label_mobilization_fee">मोबिलाइजेशन शुल्क ($)</string>
+    <string name="label_single_haul_fee">सिंगल-एक्सल ढुलाई ($/load)</string>
+    <string name="label_tri_haul_fee">ट्राई-एक्सल ढुलाई ($/load)</string>
+    <string name="label_target_margin" formatted="false">लक्ष्य मार्जिन (%)</string>
+    <string name="label_tax_rate" formatted="false">सेल्स टैक्स (%)</string>
+    <string name="toggle_sealcoat_option">वैकल्पिक सीलकोट ऐड-ऑन ऑफर करें</string>
+    <string name="section_cost_breakdown">बिड टेलीमेट्री ब्रेकडाउन</string>
+    <string name="cost_materials">मटेरियल (HMA + बेस + टैक)</string>
+    <string name="cost_haul">ट्रकिंग &amp; ढुलाई</string>
+    <string name="cost_labor_mob">लेबर, उपकरण &amp; मोब</string>
+    <string name="cost_margin">ठेकेदार मार्जिन</string>
+    <string name="cost_tax">अनुमानित कर</string>
+    <string name="cost_sealcoat_addon">वैकल्पिक सीलकोट (60-दिन इलाज)</string>
+    <string name="cost_per_sqft">प्रभावी मूल्य / sq ft</string>
+
+    <!-- Step 4: Live Vector PDF Proposal & Exports -->
+    <string name="section_pdf_preview">लाइव क्लाइंट प्रपोजल पूर्वावलोकन</string>
+    <string name="label_warranty_notes">पेविंग वारंटी शर्तें</string>
+    <string name="label_drainage_disclaimer">ड्रेनेज &amp; सबग्रेड अस्वीकरण</string>
+    <string name="btn_export_pdf">ब्रांडेड PDF निर्यात करें (Pro)</string>
+    <string name="btn_share_dispatch">क्वारी डिस्पेच साझा करें</string>
+    <string name="btn_export_csv">CSV ब्रेकडाउन निर्यात करें</string>
+    <string name="btn_save_quote">बिड सहेजें</string>
+    <string name="msg_quote_saved">बिड स्थानीय रूप से सहेजा गया</string>
+    <string name="msg_pdf_exported">PDF प्रपोजल साझा करने के लिए तैयार है</string>
+    <string name="msg_csv_exported">CSV डिस्पेच साझा करने के लिए तैयार है</string>
+    <string name="msg_error_export">निर्यात फ़ाइल उत्पन्न नहीं हो सकी। पुनः प्रयास करें।</string>
+
+    <!-- Saved Bids & Quarry Mix Library & Analytics -->
+    <string name="title_saved_bids">सहेजे गए पेविंग बिड</string>
+    <string name="empty_saved_bids">अभी तक कोई सहेजा गया बिड नहीं है। नौकरियों को संग्रहीत करने के लिए चरण 4 पर बिड सहेजें टैप करें।</string>
+    <string name="btn_load_bid">खोलें</string>
+    <string name="btn_delete_bid">हटाएं</string>
+    <string name="confirm_delete_title">बिड हटाएं?</string>
+    <string name="confirm_delete_body">\"%s\" को इस डिवाइस से स्थायी रूप से हटाएं?</string>
+    <string name="btn_confirm">पुष्टि करें</string>
+    <string name="btn_cancel">रद्द करें</string>
+    <string name="title_mix_library">क्वारी मिक्स &amp; घनत्व लाइब्रेरी</string>
+    <string name="btn_apply_mix">मिक्स लागू करें</string>
+    <string name="btn_add_custom_mix">वर्तमान को कस्टम मिक्स के रूप में सहेजें (Pro)</string>
+    <string name="title_analytics_summary">मल्टी-जॉब टन भार &amp; मार्जिन टेलीमेट्री</string>
+    
+    <!-- AI Scale-Ticket & Sketch Parser -->
+    <string name="title_ai_scanner">AI स्केल-टिकट &amp; स्केच पार्सर</string>
+    <string name="desc_ai_scanner">मिक्स घनत्व, प्लांट दर और आयाम निकालने के लिए क्वारी प्लांट वजन टिकट या हाथ से तैयार ड्राइववे स्केच की फोटो चुनें।</string>
+    <string name="btn_pick_photo">गेलरी से फोटो चुनें</string>
+    <string name="btn_run_sample_scan">नमूना टिकट पार्स चलाएं</string>
+    <string name="btn_apply_ai_result">निकाले गए विनिर्देश को बिड पर लागू करें</string>
+    <string name="ai_status_analyzing">Gemini 2.5 Flash के साथ स्केल टिकट और स्केच का विश्लेषण किया जा रहा है…</string>
+    <string name="ai_status_preview_mode">ऑफ़लाइन / पूर्वावलोकन पार्सर सक्रिय (कोई नेटवर्क या Firebase कॉन्फ़िगरेशन नहीं)</string>
+    <string name="ai_error_retry">पार्स पुनः प्रयास करें</string>
+
+    <!-- Settings, Cloud Sync & Pro Paywall -->
+    <string name="title_settings">ठेकेदार प्रोफाइल &amp; सिंक</string>
+    <string name="section_contractor_profile">प्रपोजल ब्रांडिंग</string>
+    <string name="label_company_name">कंपनी का नाम</string>
+    <string name="label_company_phone">डिस्पेच फोन</string>
+    <string name="label_company_license">ठेकेदार लाइसेंस #</string>
+    <string name="section_appearance">यूनिट &amp; डिस्प्ले</string>
+    <string name="label_unit_system">माप प्रणाली</string>
+    <string name="unit_imperial">इंपीरियल (ft / in / शॉर्ट टन)</string>
+    <string name="unit_metric">मैट्रिक (m / mm / टन)</string>
+    <string name="toggle_dynamic_color">मटेरियल यू डायनेमिक कलर</string>
+    <string name="label_theme_mode">थीम मोड</string>
+    <string name="theme_system">सिस्टम</string>
+    <string name="theme_light">लाइट</string>
+    <string name="theme_dark">डार्क</string>
+    <string name="section_cloud_sync">वैकल्पिक मल्टी-डिफ़ाइस क्लाउड सिंक</string>
+    <string name="cloud_sync_signed_out">ऑफ़लाइन-प्रथम मोड सक्रिय। डिवाइसों में बिड सिंक करने के लिए Google से साइन इन करें (Pro)।</string>
+    <string name="cloud_sync_signed_in">%s के रूप में साइन इन हैं</string>
+    <string name="btn_google_signin">Google से साइन इन करें</string>
+    <string name="btn_sync_now">अभी बिड सिंक करें</string>
+    <string name="btn_sign_out">साइन आउट</string>
+    <string name="section_pro_upgrade">TonPave Pro</string>
+    <string name="btn_open_paywall">TonPave Pro में अपग्रेड करें</string>
+    <string name="toggle_qa_pro_preview">ऑफ़लाइन / QA प्रो पूर्वावलोकन मोड</string>
+    <string name="paywall_title">व्यावसायिक पेविंग प्रस्ताव अनलॉक करें</string>
+    <string name="paywall_subtitle">फ़ील्ड माप को हस्ताक्षरित क्लाइंट PDF, AI-पार्स किए गए स्केल टिकट और मल्टी-डिफ़ाइस बैकअप में बदलें।</string>
+    <string name="paywall_feat_pdf">वारंटी और ड्रेनेज अस्वीकरण के साथ ब्रांडेड वेक्टर PDF प्रस्ताव</string>
+    <string name="paywall_feat_ai">Gemini 2.5 Flash प्लांट वजन-टिकट और ड्राइववे स्केच पार्सर</string>
+    <string name="paywall_feat_sync">फोरमैन और कार्यालय उपकरणों के बीच वैकल्पिक एन्क्रिप्टेड क्लाउड सिंक</string>
+    <string name="paywall_feat_analytics">कस्टम क्वारी घनत्व लाइब्रेरी &amp; मल्टी-जॉब मार्जिन टेलीमेट्री</string>
+    <string name="plan_yearly_title">वार्षिक Pro</string>
+    <string name="plan_yearly_badge">सर्वोत्तम मूल्य</string>
+    <string name="plan_monthly_title">मासिक Pro</string>
+    <string name="plan_lifetime_title">आजीवन Pro</string>
+    <string name="btn_subscribe_format">जारी रखें — %s</string>
+    <string name="btn_restore_purchases">खरीद पुनर्स्थापित करें</string>
+    <string name="paywall_pro_active">TonPave Pro सक्रिय है</string>
+    <string name="paywall_pending">Google Play से खरीद पुष्टिकरण की प्रतीक्षा है…</string>
+    <string name="btn_close">बंद करें</string>
+
+    <!-- Default Proposal Legal Templates -->
+    <string name="default_quote_title">ओक रिज ड्राइववे रीसर्फेस</string>
+    <string name="default_warranty_notes">सामान्य आवासीय यात्री यातायात के तहत रावलिंग या बेस सेटलमेंट के खिलाफ कारीगरी 12 महीने के लिए वारंटीकृत है। भारी वाणिज्यिक एक्सल लोड बाहर रखा गया है।</string>
+    <string name="default_drainage_disclaimer" formatted="false">तैयार पेवमेंट ग्रेड को संरचनाओं से दूर न्यूनतम 2% सकारात्मक ढलान की आवश्यकता होती है। ठेकेदार 1.5% ढलान से नीचे सब-ग्रेड पर पूर्व-मौजूद खड़े पानी के लिए ज़िम्मेदार नहीं है।</string>
+</resources>

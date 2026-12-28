@@ -1,0 +1,10 @@
+TonPave est l'application professionnelle conçue pour les entrepreneurs de voirie, chefs de chantier et métreurs qui ont besoin de calculer avec précision le tonnage d'enrobé (HMA), la compaction des sous-bases en grave concassée, les émulsions de couche d'accrochage et les rotations de camions bennes directement sur le chantier, 100% hors ligne.
+
+FONCTIONNALITÉS CLÉS :
+• Plan de voirie composite : Combinez sections droites, élargissements et retours de tourne-disque avec métrés de sciage.
+• Pile de couches compactées : Gérez les épaisseurs de couche de roulement, de liaison, d'émulsion et de fondation.
+• Densités de carrière personnalisables : Ajustez les densités d'enrobé et les coefficients de compactage.
+• Matrice de camions bennes : Comparez camions 4x2 (10t) et 6x4 ou 8x4 (20t) instantanément.
+• Propositions PDF professionnelles et scanner IA de tickets de pesée (Pro).
+
+Sans publicité. Sans connexion obligatoire. Fonctionne hors ligne en unités impériales ou métriques.

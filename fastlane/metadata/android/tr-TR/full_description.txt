@@ -1,0 +1,15 @@
+Asfalt serim ustaları, garaj yolu müteahhitleri ve agrega nakliyecileri için geliştirilen profesyonel asfalt tonajı ve maliyet hesaplayıcısı. Sabit bölgesel yoğunluklar veya eksik temel hesapları yüzünden yaşanan tonaj açıklarına son verin.
+
+TEMEL ÖZELLİKLER:
+• Kompozit Garaj Yolu Taslak Tuvali: Düz hatları, sokak girişlerini ve manevra alanlarını derz kesme metrajıyla birleştirin.
+• Sıkıştırılmış Tabaka İstifi: Aşınma, binder, yapıştırıcı emülsiyon ve kırılmış çakıl alt temel kalınlıklarını ayarlayın.
+• Özel Ocak Karışımları: HMA yoğunluğu ve %15-25 sıkıştırma şişme faktörleriyle tam malzeme kontrolü sağlayın.
+• Hafriyat Nakliye Matrisi: Tek dingil ve üç dingil kamyon sefer sayıları ile maliyetini yan yana karşılaştırın.
+• Çevrimdışı ve Kolay Paylaşım: Şantiyede internetsiz çalışın, CSV raporları veya sevkiyat listeleri paylaşın.
+
+TONPAVE PRO ÖZELLİKLERİ:
+• Markalı Vektör PDF Teklifleri: Garanti koşulları, %2 drenaj eğimi ve koruyucu kaplama seçenekleriyle müşteri teklifleri hazırlayın.
+• Yapay Zeka Fiş ve Taslak Tarayıcı: Ocak tartı fişlerini veya el çizimi taslakları Gemini AI ile taratın.
+• Bulut Senkronizasyonu: Google ile oturum açarak tekliflerinizi cihazlar arasında yedekleyin.
+
+Reklamsız, zorunlu üyeliksiz, şantiyede tam çevrimdışı çalışma!

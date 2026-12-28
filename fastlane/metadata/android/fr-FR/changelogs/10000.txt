@@ -1,0 +1,5 @@
+Version initiale 1.0.0 :
+- Plan de voirie composite et couches d'enrobé
+- Calculateur de densité HMA et compactage
+- Matrice de camions bennes
+- Générateur PDF et scanner IA de tickets

@@ -1,0 +1,206 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">TonPave</string>
+    <string name="app_tagline">沥青吨数、基层及路面铺设报价器</string>
+
+    <!-- App Shortcuts -->
+    <string name="shortcut_quick_tonnage_short">快捷吨数</string>
+    <string name="shortcut_quick_tonnage_long">打开 HMA 面层吨数计算器</string>
+    <string name="shortcut_gravel_base_short">碎石基层</string>
+    <string name="shortcut_gravel_base_long">计算碎石底基层及压实量</string>
+    <string name="shortcut_new_bid_short">新建报价</string>
+    <string name="shortcut_new_bid_long">开始一份空白的复合车道报价</string>
+
+    <!-- Top Rail & Step Navigation -->
+    <string name="step_geometry">几何形状</string>
+    <string name="step_layers">层与级配</string>
+    <string name="step_haul">运输与成本</string>
+    <string name="step_pdf">实时 PDF</string>
+    <string name="btn_next_step">下一步</string>
+    <string name="btn_prev_step">上一步</string>
+    <string name="btn_new_bid">新建报价</string>
+    <string name="btn_saved_bids">已保存报价</string>
+    <string name="btn_settings">设置 &amp; Pro</string>
+    <string name="btn_ai_scan">扫描地磅单 / 草图</string>
+    <string name="btn_mix_library">拌合站级配</string>
+    <string name="badge_pro">PRO</string>
+    <string name="badge_free">FREE</string>
+
+    <!-- Summary Telemetry Bar -->
+    <string name="metric_total_area">铺设面积</string>
+    <string name="metric_hma_tons">HMA 订购量</string>
+    <string name="metric_gravel_tons">松散基层量</string>
+    <string name="metric_client_total">客户报价总额</string>
+    <string name="unit_sqft_format">%.0f sq ft</string>
+    <string name="unit_sqyd_format">%.1f sq yd</string>
+    <string name="unit_sqm_format">%.1f m²</string>
+    <string name="unit_tons_format">%.2f 吨</string>
+    <string name="unit_tonnes_format">%.2f t</string>
+    <string name="unit_inches_format">%.2f 英寸</string>
+    <string name="unit_mm_format">%.0f 毫米</string>
+    <string name="unit_currency_format">$%,.2f</string>
+    <string name="unit_gallons_format">%.1f 加仑</string>
+    <string name="unit_liters_format">%.1f L</string>
+    <string name="unit_ft_format">%.1f ft</string>
+    <string name="unit_m_format">%.1f m</string>
+
+    <!-- Step 1: Composite Driveway Geometry -->
+    <string name="section_project_info">工地 &amp; 客户</string>
+    <string name="label_quote_title">报价标题</string>
+    <string name="label_client_name">客户姓名</string>
+    <string name="label_client_address">工地地址</string>
+    <string name="section_geometry_canvas">复合车道蓝图</string>
+    <string name="canvas_legend_driveway">HMA 磨耗层区域</string>
+    <string name="canvas_legend_sawcut">锯切接缝对接</string>
+    <string name="section_segments">车道区段</string>
+    <string name="btn_add_straight">添加直线段</string>
+    <string name="btn_add_apron">添加喇叭口围裙</string>
+    <string name="btn_add_turnaround">添加掉头区</string>
+    <string name="shape_rectangle">直线段</string>
+    <string name="shape_trapezoid_apron">梯形围裙</string>
+    <string name="shape_hammerhead">辐射状掉头区</string>
+    <string name="label_segment_name">区段名称</string>
+    <string name="label_length_ft">长度 (ft)</string>
+    <string name="label_width_ft">宽度 (ft)</string>
+    <string name="label_flare_width_ft">路口喇叭口宽度 (ft)</string>
+    <string name="label_turnaround_radius_ft">掉头区半径 (ft)</string>
+    <string name="label_length_m">长度 (m)</string>
+    <string name="label_width_m">宽度 (m)</string>
+    <string name="label_flare_width_m">路口喇叭口宽度 (m)</string>
+    <string name="label_turnaround_radius_m">掉头区半径 (m)</string>
+    <string name="toggle_saw_cut">包含锯切 / 齐平接缝</string>
+    <string name="label_saw_cut_total">锯切总延长米</string>
+    <string name="btn_remove_segment">删除</string>
+    <string name="empty_segments_title">暂无车道区段</string>
+    <string name="empty_segments_body">添加直线段、喇叭口围裙或掉头区以生成实时吨数。</string>
+
+    <!-- Step 2: Pavement Layer Stack & Quarry Mix -->
+    <string name="section_layer_stack_canvas">压实路面结构层栈</string>
+    <string name="layer_wearing">表面磨耗层</string>
+    <string name="layer_binder">HMA 联结层</string>
+    <string name="layer_tack">透层/粘层乳化沥青</string>
+    <string name="layer_subbase">碎石基层</string>
+    <string name="toggle_include_subbase">包含碎石 / ABC 底基层</string>
+    <string name="toggle_include_binder">包含独立联结层</string>
+    <string name="label_wearing_thickness">磨耗层厚度</string>
+    <string name="label_binder_thickness">联结层厚度</string>
+    <string name="label_subbase_thickness">碎石底基层厚度</string>
+    <string name="label_hma_density">拌合站 HMA 密度 (lb/cu ft)</string>
+    <string name="label_gravel_density">碎石密度 (lb/cu ft)</string>
+    <string name="label_compaction_swell" formatted="false">基层压实膨胀系数 (%)</string>
+    <string name="label_waste_factor" formatted="false">沥青损耗率 (%)</string>
+    <string name="label_tack_rate">粘层油洒布率 (gal/sq yd)</string>
+    <string name="summary_compacted_vs_loose">压实基层 vs 松散订购量</string>
+    <string name="label_compacted_tons">压实基层</string>
+    <string name="label_loose_tons">松散基层订购量</string>
+    <string name="label_binder_tons">联结层 HMA</string>
+    <string name="label_wearing_tons">磨耗层 HMA</string>
+    <string name="label_tack_gallons">粘层乳化沥青</string>
+
+    <!-- Step 3: Truck Haul Matrix & Pricing -->
+    <string name="section_truck_matrix">自卸车载重矩阵</string>
+    <string name="truck_single_axle">10吨单桥车</string>
+    <string name="truck_tri_axle">20吨前四后八/三轴车</string>
+    <string name="label_loads_count">%d 车次</string>
+    <string name="label_recommended_haul">推荐运输方案</string>
+    <string name="section_unit_rates">材料 &amp; 施工单价</string>
+    <string name="label_hma_rate">HMA 拌合站单价 ($/ton)</string>
+    <string name="label_gravel_rate">碎石单价 ($/ton)</string>
+    <string name="label_labor_rate">人工 &amp; 摊铺机 ($/sq ft)</string>
+    <string name="label_mobilization_fee">进场费 ($)</string>
+    <string name="label_single_haul_fee">单桥车运费 ($/load)</string>
+    <string name="label_tri_haul_fee">三轴车运费 ($/load)</string>
+    <string name="label_target_margin" formatted="false">目标利润率 (%)</string>
+    <string name="label_tax_rate" formatted="false">营业税 (%)</string>
+    <string name="toggle_sealcoat_option">提供可选封层附加项</string>
+    <string name="section_cost_breakdown">报价明细テレメトリ</string>
+    <string name="cost_materials">材料 (HMA + 基层 + 粘层)</string>
+    <string name="cost_haul">货运 &amp; 运输</string>
+    <string name="cost_labor_mob">人工、设备 &amp; 进场</string>
+    <string name="cost_margin">承包商利润</string>
+    <string name="cost_tax">估计税费</string>
+    <string name="cost_sealcoat_addon">可选封层 (60天养护)</string>
+    <string name="cost_per_sqft">有效单价 / sq ft</string>
+
+    <!-- Step 4: Live Vector PDF Proposal & Exports -->
+    <string name="section_pdf_preview">实时客户标书预览</string>
+    <string name="label_warranty_notes">铺设质保条款</string>
+    <string name="label_drainage_disclaimer">排水 &amp; 路基免责声明</string>
+    <string name="btn_export_pdf">导出品牌矢量 PDF (Pro)</string>
+    <string name="btn_share_dispatch">分享拌合站发货单</string>
+    <string name="btn_export_csv">导出 CSV 明细</string>
+    <string name="btn_save_quote">保存报价</string>
+    <string name="msg_quote_saved">报价已保存至本地</string>
+    <string name="msg_pdf_exported">PDF 标书已准备就绪</string>
+    <string name="msg_csv_exported">CSV 发货单已准备就绪</string>
+    <string name="msg_error_export">无法生成导出文件，请重试。</string>
+
+    <!-- Saved Bids & Quarry Mix Library & Analytics -->
+    <string name="title_saved_bids">已保存的铺设报价</string>
+    <string name="empty_saved_bids">暂无保存的报价。请在步骤 4 点击「保存报价」以归档工作。</string>
+    <string name="btn_load_bid">打开</string>
+    <string name="btn_delete_bid">删除</string>
+    <string name="confirm_delete_title">删除报价？</string>
+    <string name="confirm_delete_body">是否从本机永久删除“%s”？</string>
+    <string name="btn_confirm">确认</string>
+    <string name="btn_cancel">取消</string>
+    <string name="title_mix_library">拌合站级配 &amp; 密度库</string>
+    <string name="btn_apply_mix">应用级配</string>
+    <string name="btn_add_custom_mix">将当前设为自定义级配 (Pro)</string>
+    <string name="title_analytics_summary">多工地吨数 &amp; 利润率统计</string>
+    
+    <!-- AI Scale-Ticket & Sketch Parser -->
+    <string name="title_ai_scanner">AI 地磅单 &amp; 草图解析器</string>
+    <string name="desc_ai_scanner">拍摄或选择地磅称重单或手绘车道草图照片，自动提取混合物密度、拌合站单价及尺寸。</string>
+    <string name="btn_pick_photo">从相册选择照片</string>
+    <string name="btn_run_sample_scan">运行示例地磅单解析</string>
+    <string name="btn_apply_ai_result">应用提取的规格到报价</string>
+    <string name="ai_status_analyzing">正在使用 Gemini 2.5 Flash 解析地磅单与草图…</string>
+    <string name="ai_status_preview_mode">离线 / 预览解析器已激活（无网络或未配置 Firebase）</string>
+    <string name="ai_error_retry">重试解析</string>
+
+    <!-- Settings, Cloud Sync & Pro Paywall -->
+    <string name="title_settings">承包商资料 &amp; 同步</string>
+    <string name="section_contractor_profile">标书品牌设置</string>
+    <string name="label_company_name">公司名称</string>
+    <string name="label_company_phone">发车调度电话</string>
+    <string name="label_company_license">承包商执照号</string>
+    <string name="section_appearance">单位 &amp; 显示</string>
+    <string name="label_unit_system">计量单位制</string>
+    <string name="unit_imperial">英制 (ft / in / 短吨)</string>
+    <string name="unit_metric">公制 (m / mm / 公吨)</string>
+    <string name="toggle_dynamic_color">Material You 动态取色</string>
+    <string name="label_theme_mode">主题模式</string>
+    <string name="theme_system">跟随系统</string>
+    <string name="theme_light">浅色</string>
+    <string name="theme_dark">深色</string>
+    <string name="section_cloud_sync">可选多设备云同步</string>
+    <string name="cloud_sync_signed_out">离线优先模式已激活。使用 Google 账号登录以在多设备间同步报价 (Pro)。</string>
+    <string name="cloud_sync_signed_in">已登录为 %s</string>
+    <string name="btn_google_signin">使用 Google 登录</string>
+    <string name="btn_sync_now">立即同步报价</string>
+    <string name="btn_sign_out">退出登录</string>
+    <string name="section_pro_upgrade">TonPave Pro</string>
+    <string name="btn_open_paywall">升级至 TonPave Pro</string>
+    <string name="toggle_qa_pro_preview">离线 / QA Pro 预览模式</string>
+    <string name="paywall_title">解锁商业级铺设标书</string>
+    <string name="paywall_subtitle">将现场测量数据转化为带有质保条款及 2% 排水免责声明的客户 PDF、AI 地磅单解析及多设备备份。</string>
+    <string name="paywall_feat_pdf">包含质保与排水免责声明的品牌矢量 PDF 标书</string>
+    <string name="paywall_feat_ai">Gemini 2.5 Flash 地磅单与车道草图解析器</string>
+    <string name="paywall_feat_sync"> foreman 与办公室设备之间的可选加密云同步</string>
+    <string name="paywall_feat_analytics">自定义级配密度库 &amp; 多工地利润率统计</string>
+    <string name="plan_yearly_title">年度 Pro</string>
+    <string name="plan_yearly_badge">超值推荐</string>
+    <string name="plan_monthly_title">月度 Pro</string>
+    <string name="plan_lifetime_title">永久 Pro</string>
+    <string name="btn_subscribe_format">继续 — %s</string>
+    <string name="btn_restore_purchases">恢复购买</string>
+    <string name="paywall_pro_active">TonPave Pro 已激活</string>
+    <string name="paywall_pending">等待 Google Play 确认购买…</string>
+    <string name="btn_close">关闭</string>
+
+    <!-- Default Proposal Legal Templates -->
+    <string name="default_quote_title">橡树岭车道重铺工程</string>
+    <string name="default_warranty_notes">在正常民用客车通行条件下，对骨料剥落或基层沉降提供 12 个月的做工质保。重型商用车轴载不在质保范围内。</string>
+    <string name="default_drainage_disclaimer" formatted="false">完工路面标高必须保证距离建筑物有至少 2% 的顺坡排水。对于基层坡度低于 1.5% 导致的原有积水，承包商概不负责。</string>
+</resources>

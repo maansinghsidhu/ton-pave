@@ -1,0 +1,10 @@
+TonPave ist die professionelle App für Straßenbauer, Poliere und Kalkulatoren, die den Asphaltbedarf (HMA), die Verdichtung von Schottertragschichten, Bitumenemulsionen und LKW-Frachten direkt auf der Baustelle präziser berechnen müssen – 100% offline.
+
+HAUPTMERKMALE:
+• Zusammengesetzter Einfahrtsplan: Kombinieren Sie gerade Strecken, Aufweitungen und Wendeschleifen mit Sägeschnitt-Maßen.
+• Kompaktierte Schichtstapel: Steuern Sie die Dicken von Deckschicht, Binderschicht, Emulsion und Schotterbasis.
+• Anpassbare Steindichten: Passen Sie Asphalt- und Schotterverdichtungsfaktoren an.
+• LKW-Nutzlastmatrix: Vergleichen Sie 2-Achser (10t) mit 4-Achsern (20t) sofort.
+• Professionelle PDF-Angebote und KI-Wiegeschein-Scanner (Pro).
+
+Keine Werbung. Kein Zwanglogin. Funktioniert offline in imperialen oder metrischen Einheiten.

@@ -1,0 +1,10 @@
+TonPave é o aplicativo profissional para empreiteiros de pavimentação, mestres de obras e estimadores que precisam calcular com precisão a tonelagem de asfalto (HMA), compactação de sub-base de brita graduada, emulsão asfáltica e cargas de caminhões basculantes diretamente no canteiro de obras, 100% offline.
+
+RECURSOS PRINCIPAIS:
+• Tela de projeto de pavimentação: Combine trechos retos, alargamentos de acesso e retornos radiais com metragem de corte de serra.
+• Pilha de camadas compactadas: Controle espessuras de capa de rolamento, binder, emulsão e sub-base.
+• Densidades de pedreira personalizáveis: Ajuste densidades de HMA e fatores de compactação de brita.
+• Matriz de caminhões basculantes: Compare caminhões toco (10t) vs truck/traçado (20t) instantaneamente.
+• Propostas PDF profissionais e scanner IA de tickets de balança (Pro).
+
+Sem anúncios. Sem cadastros obrigatórios. Funciona offline em unidades imperiais ou métricas.
