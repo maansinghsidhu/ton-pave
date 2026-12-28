@@ -38,6 +38,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
@@ -98,6 +99,7 @@ fun TelemetryHeaderAndStepRail(
     }
 }
 
+@OptIn(ExperimentalLayoutApi::class)
 @Composable
 private fun HeaderBrandAndActions(
     quoteTitle: String,
@@ -108,12 +110,12 @@ private fun HeaderBrandAndActions(
     onOpenAiScan: () -> Unit,
     onOpenSettings: () -> Unit,
 ) {
-    Row(
+    FlowRow(
         modifier = Modifier.fillMaxWidth(),
         horizontalArrangement = Arrangement.SpaceBetween,
-        verticalAlignment = Alignment.CenterVertically,
+        verticalArrangement = Arrangement.spacedBy(4.dp),
     ) {
-        Column(modifier = Modifier.weight(1f)) {
+        Column(modifier = Modifier.padding(end = 8.dp)) {
             Row(
                 verticalAlignment = Alignment.CenterVertically,
                 horizontalArrangement = Arrangement.spacedBy(8.dp),
@@ -201,6 +203,7 @@ private fun HeaderBrandAndActions(
     }
 }
 
+@OptIn(ExperimentalLayoutApi::class)
 @Composable
 private fun StepProgressRail(
     currentStep: Int,
@@ -212,10 +215,13 @@ private fun StepProgressRail(
         stringResource(R.string.step_haul),
         stringResource(R.string.step_pdf),
     )
+    val largeFont = LocalDensity.current.fontScale > 1.25f
 
-    Row(
+    FlowRow(
         modifier = Modifier.fillMaxWidth(),
         horizontalArrangement = Arrangement.spacedBy(6.dp),
+        verticalArrangement = Arrangement.spacedBy(6.dp),
+        maxItemsInEachRow = if (largeFont) 2 else 4,
     ) {
         stepTitles.forEachIndexed { index, title ->
             val selected = index == currentStep
@@ -252,7 +258,6 @@ private fun StepProgressRail(
     }
 }
 
-@OptIn(ExperimentalLayoutApi::class)
 @Composable
 private fun KpiTelemetryStrip(
     unitSystem: UnitSystem,
@@ -261,51 +266,59 @@ private fun KpiTelemetryStrip(
     val isMetric = unitSystem == UnitSystem.METRIC
     val weightFactor = if (isMetric) PavingCalculator.SHORT_TON_TO_METRIC_TONNE else 1.0
 
-    FlowRow(
+    Column(
         modifier = Modifier.fillMaxWidth(),
-        horizontalArrangement = Arrangement.spacedBy(6.dp),
         verticalArrangement = Arrangement.spacedBy(6.dp),
-        maxItemsInEachRow = 4,
     ) {
-        KpiChip(
-            label = stringResource(R.string.metric_total_area),
-            value = if (isMetric) {
-                stringResource(R.string.unit_sqm_format, estimate.totalAreaSqM)
-            } else {
-                stringResource(R.string.unit_sqft_format, estimate.totalAreaSqFt)
-            },
-            modifier = Modifier
-                .weight(1f)
-                .testTag("kpi_area"),
-        )
-        KpiChip(
-            label = stringResource(R.string.metric_hma_tons),
-            value = stringResource(
-                if (isMetric) R.string.unit_tonnes_format else R.string.unit_tons_format,
-                estimate.totalHmaTons * weightFactor,
-            ),
-            modifier = Modifier
-                .weight(1f)
-                .testTag("kpi_hma_tons"),
-        )
-        KpiChip(
-            label = stringResource(R.string.metric_gravel_tons),
-            value = stringResource(
-                if (isMetric) R.string.unit_tonnes_format else R.string.unit_tons_format,
-                estimate.subBaseLooseTons * weightFactor,
-            ),
-            modifier = Modifier
-                .weight(1f)
-                .testTag("kpi_gravel_tons"),
-        )
-        KpiChip(
-            label = stringResource(R.string.metric_client_total),
-            value = stringResource(R.string.unit_currency_format, estimate.clientTotal),
-            highlight = true,
-            modifier = Modifier
-                .weight(1f)
-                .testTag("kpi_client_total"),
-        )
+        Row(
+            modifier = Modifier.fillMaxWidth(),
+            horizontalArrangement = Arrangement.spacedBy(6.dp),
+        ) {
+            KpiChip(
+                label = stringResource(R.string.metric_total_area),
+                value = if (isMetric) {
+                    stringResource(R.string.unit_sqm_format, estimate.totalAreaSqM)
+                } else {
+                    stringResource(R.string.unit_sqft_format, estimate.totalAreaSqFt)
+                },
+                modifier = Modifier
+                    .weight(1f)
+                    .testTag("kpi_area"),
+            )
+            KpiChip(
+                label = stringResource(R.string.metric_hma_tons),
+                value = stringResource(
+                    if (isMetric) R.string.unit_tonnes_format else R.string.unit_tons_format,
+                    estimate.totalHmaTons * weightFactor,
+                ),
+                modifier = Modifier
+                    .weight(1f)
+                    .testTag("kpi_hma_tons"),
+            )
+        }
+        Row(
+            modifier = Modifier.fillMaxWidth(),
+            horizontalArrangement = Arrangement.spacedBy(6.dp),
+        ) {
+            KpiChip(
+                label = stringResource(R.string.metric_gravel_tons),
+                value = stringResource(
+                    if (isMetric) R.string.unit_tonnes_format else R.string.unit_tons_format,
+                    estimate.subBaseLooseTons * weightFactor,
+                ),
+                modifier = Modifier
+                    .weight(1f)
+                    .testTag("kpi_gravel_tons"),
+            )
+            KpiChip(
+                label = stringResource(R.string.metric_client_total),
+                value = stringResource(R.string.unit_currency_format, estimate.clientTotal),
+                highlight = true,
+                modifier = Modifier
+                    .weight(1f)
+                    .testTag("kpi_client_total"),
+            )
+        }
     }
 }
 

@@ -1,0 +1,19 @@
+appId: com.northfield.tonpave
+---
+- launchApp:
+    clearState: true
+- assertVisible:
+    id: "canvas_driveway_blueprint"
+- assertVisible:
+    id: "kpi_hma_tons"
+- assertVisible:
+    id: "kpi_client_total"
+- tapOn:
+    id: "btn_add_turnaround"
+- scrollUntilVisible:
+    element:
+      id: "segment_card_2"
+    direction: DOWN
+- assertVisible:
+    id: "segment_card_2"
+- takeScreenshot: "01-driveway-hma-tonnage"

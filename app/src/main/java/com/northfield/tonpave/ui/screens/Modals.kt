@@ -14,6 +14,7 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.heightIn
+import androidx.compose.foundation.layout.imePadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.rememberScrollState
@@ -38,6 +39,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -72,7 +74,8 @@ fun SavedBidsSheet(
     onDismiss: () -> Unit,
 ) {
     val sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true)
-    var pendingDelete by remember { mutableStateOf<PavingQuote?>(null) }
+    var pendingDeleteId by rememberSaveable { mutableStateOf<String?>(null) }
+    val pendingDelete = savedQuotes.firstOrNull { it.id == pendingDeleteId }
 
     ModalBottomSheet(
         onDismissRequest = onDismiss,
@@ -137,7 +140,7 @@ fun SavedBidsSheet(
                             onLoadQuote(quote)
                             onDismiss()
                         },
-                        onRequestDelete = { pendingDelete = quote },
+                        onRequestDelete = { pendingDeleteId = quote.id },
                     )
                 }
             }
@@ -158,9 +161,9 @@ fun SavedBidsSheet(
             quoteTitle = target.title,
             onConfirm = {
                 onDeleteQuote(target.id)
-                pendingDelete = null
+                pendingDeleteId = null
             },
-            onDismiss = { pendingDelete = null },
+            onDismiss = { pendingDeleteId = null },
         )
     }
 }
@@ -231,6 +234,7 @@ private fun DeleteQuoteConfirmDialog(
 ) {
     AlertDialog(
         onDismissRequest = onDismiss,
+        modifier = Modifier.semantics { testTagsAsResourceId = true },
         title = {
             Text(
                 text = stringResource(R.string.confirm_delete_title),
@@ -238,7 +242,10 @@ private fun DeleteQuoteConfirmDialog(
             )
         },
         text = {
-            Text(stringResource(R.string.confirm_delete_body, quoteTitle))
+            Text(
+                text = stringResource(R.string.confirm_delete_body, quoteTitle),
+                modifier = Modifier.semantics { testTagsAsResourceId = true },
+            )
         },
         confirmButton = {
             Button(
@@ -268,7 +275,7 @@ fun QuarryMixSheet(
     onDismiss: () -> Unit,
 ) {
     val sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true)
-    var customMixName by remember { mutableStateOf("") }
+    var customMixName by rememberSaveable { mutableStateOf("") }
 
     ModalBottomSheet(
         onDismissRequest = onDismiss,
@@ -278,6 +285,7 @@ fun QuarryMixSheet(
             modifier = Modifier
                 .fillMaxWidth()
                 .semantics { testTagsAsResourceId = true }
+                .imePadding()
                 .verticalScroll(rememberScrollState())
                 .padding(horizontal = 16.dp, vertical = 12.dp)
                 .testTag("sheet_mix_library"),
@@ -555,9 +563,9 @@ fun SettingsSheet(
     val sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true)
     val activity = LocalActivity.current
 
-    var companyName by remember(preferences.companyName) { mutableStateOf(preferences.companyName) }
-    var companyPhone by remember(preferences.companyPhone) { mutableStateOf(preferences.companyPhone) }
-    var companyLicense by remember(preferences.companyLicense) { mutableStateOf(preferences.companyLicense) }
+    var companyName by rememberSaveable { mutableStateOf(preferences.companyName) }
+    var companyPhone by rememberSaveable { mutableStateOf(preferences.companyPhone) }
+    var companyLicense by rememberSaveable { mutableStateOf(preferences.companyLicense) }
 
     ModalBottomSheet(
         onDismissRequest = onDismiss,
@@ -567,6 +575,7 @@ fun SettingsSheet(
             modifier = Modifier
                 .fillMaxWidth()
                 .semantics { testTagsAsResourceId = true }
+                .imePadding()
                 .verticalScroll(rememberScrollState())
                 .padding(horizontal = 16.dp, vertical = 12.dp)
                 .testTag("sheet_settings"),
@@ -893,15 +902,18 @@ fun ProPaywallDialog(
     onDismiss: () -> Unit,
 ) {
     val activity = LocalActivity.current
-    var selectedOffer by remember(billingState.offers) {
+    var selectedOfferId by rememberSaveable {
         mutableStateOf(
-            billingState.offers.firstOrNull { it.planType == ProPlanType.YEARLY }
-                ?: billingState.offers.first(),
+            billingState.offers.firstOrNull { it.planType == ProPlanType.YEARLY }?.productId
+                ?: billingState.offers.first().productId,
         )
     }
+    val selectedOffer = billingState.offers.firstOrNull { it.productId == selectedOfferId }
+        ?: billingState.offers.first()
 
     AlertDialog(
         onDismissRequest = onDismiss,
+        modifier = Modifier.semantics { testTagsAsResourceId = true },
         title = {
             Column(
                 modifier = Modifier
@@ -972,7 +984,7 @@ fun ProPaywallDialog(
                         ),
                         modifier = Modifier
                             .fillMaxWidth()
-                            .clickable { selectedOffer = offer }
+                            .clickable { selectedOfferId = offer.productId }
                             .testTag("plan_${offer.productId}"),
                     ) {
                         Row(

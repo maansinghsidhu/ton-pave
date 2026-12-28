@@ -118,11 +118,13 @@ class BillingManager(
             .setProductType(BillingClient.ProductType.INAPP)
             .build()
 
+        var subsOk = false
         var subsPurchased = false
         var subsPending = false
 
         billingClient.queryPurchasesAsync(subsParams) { subsResult, subsList ->
             if (subsResult.responseCode == BillingClient.BillingResponseCode.OK) {
+                subsOk = true
                 subsPurchased = subsList.any {
                     it.purchaseState == Purchase.PurchaseState.PURCHASED
                 }
@@ -132,26 +134,29 @@ class BillingManager(
                 acknowledgeUnacknowledged(subsList)
             }
             billingClient.queryPurchasesAsync(inAppParams) { inAppResult, inAppList ->
-                val inAppPurchased = if (inAppResult.responseCode == BillingClient.BillingResponseCode.OK) {
+                val inAppOk = inAppResult.responseCode == BillingClient.BillingResponseCode.OK
+                val inAppPurchased = if (inAppOk) {
                     acknowledgeUnacknowledged(inAppList)
                     inAppList.any { it.purchaseState == Purchase.PurchaseState.PURCHASED }
                 } else {
                     false
                 }
-                val inAppPending = if (inAppResult.responseCode == BillingClient.BillingResponseCode.OK) {
+                val inAppPending = if (inAppOk) {
                     inAppList.any { it.purchaseState == Purchase.PurchaseState.PENDING }
                 } else {
                     false
                 }
-                val active = subsPurchased || inAppPurchased
-                val pending = subsPending || inAppPending
-                _state.update {
-                    it.copy(
-                        hasActivePurchase = active,
-                        hasPendingPurchase = pending,
-                    )
+                if (subsOk && inAppOk) {
+                    val active = subsPurchased || inAppPurchased
+                    val pending = subsPending || inAppPending
+                    _state.update {
+                        it.copy(
+                            hasActivePurchase = active,
+                            hasPendingPurchase = pending,
+                        )
+                    }
+                    onEntitlementChanged(active)
                 }
-                onEntitlementChanged(active)
             }
         }
     }

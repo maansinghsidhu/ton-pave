@@ -1,0 +1,36 @@
+appId: com.northfield.tonpave
+---
+- launchApp:
+    clearState: true
+- tapOn:
+    id: "btn_settings"
+- assertVisible:
+    id: "sheet_settings"
+- tapOn:
+    id: "switch_qa_pro_preview"
+- back
+- assertVisible:
+    id: "badge_tier"
+- tapOn:
+    id: "btn_ai_scan"
+- assertVisible:
+    id: "sheet_ai_scanner"
+- tapOn:
+    id: "btn_run_sample_scan"
+- assertVisible:
+    id: "btn_apply_ai_result"
+- tapOn:
+    id: "btn_apply_ai_result"
+- tapOn:
+    id: "step_tab_3"
+- assertVisible:
+    id: "card_live_pdf_preview"
+- scrollUntilVisible:
+    element:
+      id: "btn_save_quote"
+    direction: DOWN
+- assertVisible:
+    id: "btn_export_pdf"
+- tapOn:
+    id: "btn_save_quote"
+- takeScreenshot: "03-pro-pdf-paving-proposal"
