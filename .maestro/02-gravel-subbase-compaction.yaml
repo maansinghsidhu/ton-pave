@@ -1,0 +1,27 @@
+appId: com.northfield.tonpave
+---
+- launchApp:
+    clearState: true
+- tapOn:
+    id: "step_tab_1"
+- assertVisible:
+    id: "canvas_layer_stack"
+- tapOn:
+    id: "btn_step2_mix_library"
+- assertVisible:
+    id: "sheet_mix_library"
+- scrollUntilVisible:
+    element:
+      id: "btn_apply_mix_mix_abc_limestone"
+    direction: DOWN
+- tapOn:
+    id: "btn_apply_mix_mix_abc_limestone"
+- tapOn:
+    id: "step_tab_2"
+- assertVisible:
+    id: "card_truck_single"
+- assertVisible:
+    id: "card_truck_tri"
+- tapOn:
+    id: "card_truck_single"
+- takeScreenshot: "02-gravel-subbase-compaction"

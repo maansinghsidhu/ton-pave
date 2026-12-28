@@ -33,9 +33,12 @@
 -keep class com.android.billingclient.api.** { *; }
 -dontwarn com.android.billingclient.api.**
 
-# Firebase AI Logic, Auth & Firestore
+# Firebase AI Logic, Auth, Firestore & Credential Manager
 -keep class com.google.firebase.ai.** { *; }
 -keep class com.google.firebase.auth.** { *; }
 -keep class com.google.firebase.firestore.** { *; }
+-keep class androidx.credentials.** { *; }
+-keep class com.google.android.libraries.identity.googleid.** { *; }
+-dontwarn androidx.credentials.**
 -dontwarn com.google.firebase.**
 -dontwarn com.google.android.gms.**

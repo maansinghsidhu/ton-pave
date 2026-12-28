@@ -199,7 +199,9 @@ private fun LiveProposalPreviewCard(
                         text = stringResource(R.string.metric_client_total),
                         style = MaterialTheme.typography.titleSmall,
                         color = Color.White,
+                        modifier = Modifier.weight(1f),
                     )
+                    Spacer(modifier = Modifier.width(8.dp))
                     Text(
                         text = String.format(Locale.US, "$%,.2f", estimate.clientTotal),
                         style = TabularMonoLarge,

@@ -72,7 +72,7 @@ class TonPaveViewModel @JvmOverloads constructor(
 
     private val _currentStep = MutableStateFlow(savedStateHandle[KEY_STEP] ?: 0)
     private val _activeQuote = MutableStateFlow(restoreOrCreateInitialQuote())
-    private val _aiState = MutableStateFlow(AiScanUiState())
+    private val _aiState = MutableStateFlow(restoreAiState())
 
     private val _effects = MutableSharedFlow<TonPaveEffect>()
     val effects: SharedFlow<TonPaveEffect> = _effects.asSharedFlow()
@@ -398,14 +398,14 @@ class TonPaveViewModel @JvmOverloads constructor(
 
     fun parseScaleTicketUri(uri: Uri) {
         viewModelScope.launch {
-            _aiState.value = AiScanUiState(loading = true)
+            updateAiState(AiScanUiState(loading = true))
             val result = app.aiParser.parseUri(uri)
             result.fold(
                 onSuccess = { parsed ->
-                    _aiState.value = AiScanUiState(loading = false, result = parsed)
+                    updateAiState(AiScanUiState(loading = false, result = parsed))
                 },
                 onFailure = { err ->
-                    _aiState.value = AiScanUiState(loading = false, error = err.localizedMessage ?: "Parse error")
+                    updateAiState(AiScanUiState(loading = false, error = err.localizedMessage ?: "Parse error"))
                 },
             )
         }
@@ -413,9 +413,9 @@ class TonPaveViewModel @JvmOverloads constructor(
 
     fun runSampleAiParse() {
         viewModelScope.launch {
-            _aiState.value = AiScanUiState(loading = true)
+            updateAiState(AiScanUiState(loading = true))
             val sample = app.aiParser.parseSamplePreview()
-            _aiState.value = AiScanUiState(loading = false, result = sample)
+            updateAiState(AiScanUiState(loading = false, result = sample))
         }
     }
 
@@ -506,6 +506,21 @@ class TonPaveViewModel @JvmOverloads constructor(
         app.cloudSyncRepository.signOut()
     }
 
+    private fun updateAiState(newState: AiScanUiState) {
+        _aiState.value = newState
+        savedStateHandle[KEY_AI_RESULT] = newState.result?.let { json.encodeToString(it) }
+        savedStateHandle[KEY_AI_ERROR] = newState.error
+    }
+
+    private fun restoreAiState(): AiScanUiState {
+        val rawResult = savedStateHandle.get<String>(KEY_AI_RESULT)
+        val parsed = rawResult?.let {
+            runCatching { json.decodeFromString<ScaleTicketParseResult>(it) }.getOrNull()
+        }
+        val err = savedStateHandle.get<String>(KEY_AI_ERROR)
+        return AiScanUiState(loading = false, result = parsed, error = err)
+    }
+
     private fun updateQuote(quote: PavingQuote) {
         _activeQuote.value = quote
         savedStateHandle[KEY_ACTIVE_QUOTE] = json.encodeToString(quote)
@@ -561,6 +576,8 @@ class TonPaveViewModel @JvmOverloads constructor(
     companion object {
         private const val KEY_STEP = "tonpave_step"
         private const val KEY_ACTIVE_QUOTE = "tonpave_active_quote"
+        private const val KEY_AI_RESULT = "tonpave_ai_result"
+        private const val KEY_AI_ERROR = "tonpave_ai_error"
         const val ACTION_QUICK_TONNAGE = "com.northfield.tonpave.SHORTCUT_QUICK_TONNAGE"
         const val ACTION_GRAVEL_BASE = "com.northfield.tonpave.SHORTCUT_GRAVEL_BASE"
         const val ACTION_NEW_BID = "com.northfield.tonpave.SHORTCUT_NEW_BID"
