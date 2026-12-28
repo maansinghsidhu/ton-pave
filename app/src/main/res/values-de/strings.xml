@@ -125,7 +125,7 @@
     <string name="btn_load_bid">Öffnen</string>
     <string name="btn_delete_bid">Löschen</string>
     <string name="confirm_delete_title">Angebot löschen?</string>
-    <string name="confirm_delete_body">"%s" permanent von diesem Gerät entfernen?</string>
+    <string name="confirm_delete_body">\"%s\" permanent von diesem Gerät entfernen?</string>
     <string name="btn_confirm">Bestätigen</string>
     <string name="btn_cancel">Abbrechen</string>
     <string name="title_mix_library">Steinbruch-Misch- &amp; Dichtebibliothek</string>

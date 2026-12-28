@@ -125,7 +125,7 @@
     <string name="btn_load_bid">Abrir</string>
     <string name="btn_delete_bid">Eliminar</string>
     <string name="confirm_delete_title">¿Eliminar oferta?</string>
-    <string name="confirm_delete_body">¿Eliminar "%s" permanentemente de este dispositivo?</string>
+    <string name="confirm_delete_body">¿Eliminar \"%s\" permanentemente de este dispositivo?</string>
     <string name="btn_confirm">Confirmar</string>
     <string name="btn_cancel">Cancelar</string>
     <string name="title_mix_library">Biblioteca de mezclas y densidades de cantera</string>

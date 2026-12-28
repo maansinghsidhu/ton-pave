@@ -137,7 +137,7 @@
 
     <!-- Saved Bids & Quarry Mix Library & Analytics -->
     <string name="title_saved_bids">저장된 포장 견적</string>
-    <string name="empty_saved_bids">저장된 견적이 없습니다. 단계 4에서 '견적 저장'을 눌러 작업을 보관하세요.</string>
+    <string name="empty_saved_bids">저장된 견적이 없습니다. 단계 4에서 \'견적 저장\'을 눌러 작업을 보관하세요.</string>
     <string name="btn_load_bid">열기</string>
     <string name="btn_delete_bid">삭제</string>
     <string name="confirm_delete_title">견적을 삭제하시겠습니까?</string>

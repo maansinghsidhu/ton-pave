@@ -42,11 +42,11 @@
     <string name="label_client_name">Nome cliente</string>
     <string name="label_client_address">Indirizzo cantiere</string>
     <string name="section_geometry_canvas">Piano vialetto composito</string>
-    <string name="canvas_legend_driveway">Area d'usura asfalto</string>
+    <string name="canvas_legend_driveway">Area d\'usura asfalto</string>
     <string name="canvas_legend_sawcut">Taglio sega di raccordo</string>
     <string name="section_segments">Segmenti vialetto</string>
     <string name="btn_add_straight">Aggiungi tratto rettilineo</string>
-    <string name="btn_add_apron">Aggiungi svasatura d'imbocco</string>
+    <string name="btn_add_apron">Aggiungi svasatura d\'imbocco</string>
     <string name="btn_add_turnaround">Aggiungi inversione a U</string>
     <string name="shape_rectangle">Tratto rettilineo</string>
     <string name="shape_trapezoid_apron">Svasatura trapezoidale</string>
@@ -64,15 +64,15 @@
     <string name="label_saw_cut_total">Metri lineari taglio sega</string>
     <string name="btn_remove_segment">Rimuovi</string>
     <string name="empty_segments_title">Nessun segmento inserito</string>
-    <string name="empty_segments_body">Aggiungi un tratto rettilineo, una svasatura o un'inversione per calcolare il tonnellaggio.</string>
+    <string name="empty_segments_body">Aggiungi un tratto rettilineo, una svasatura o un\'inversione per calcolare il tonnellaggio.</string>
     <string name="section_layer_stack_canvas">Pila strati di pavimentazione compattata</string>
-    <string name="layer_wearing">Tappeto d'usura superiore</string>
+    <string name="layer_wearing">Tappeto d\'usura superiore</string>
     <string name="layer_binder">Strato di collegamento HMA (Binder)</string>
     <string name="layer_tack">Emulsione di attacco (Tack)</string>
     <string name="layer_subbase">Misto stabilizzato di fondazione</string>
     <string name="toggle_include_subbase">Includi sottofondo in pietrisco / ABC</string>
     <string name="toggle_include_binder">Includi strato binder separato</string>
-    <string name="label_wearing_thickness">Spessore tappeto d'usura</string>
+    <string name="label_wearing_thickness">Spessore tappeto d\'usura</string>
     <string name="label_binder_thickness">Spessore strato binder</string>
     <string name="label_subbase_thickness">Spessore sottofondo pietrisco</string>
     <string name="label_hma_density">Densità HMA compattato (lb/cu ft)</string>
@@ -105,7 +105,7 @@
     <string name="cost_materials">Materiali (HMA + Base + Emulsione)</string>
     <string name="cost_haul">Trasporto e logistica</string>
     <string name="cost_labor_mob">Manodopera, attrezzatura e mob</string>
-    <string name="cost_margin">Margine dell'impresa</string>
+    <string name="cost_margin">Margine dell\'impresa</string>
     <string name="cost_tax">Imposta stimata</string>
     <string name="cost_sealcoat_addon">Sigillante opzionale (stagionatura 60gg)</string>
     <string name="cost_per_sqft">Prezzo effettivo / sq ft</string>
@@ -125,7 +125,7 @@
     <string name="btn_load_bid">Apri</string>
     <string name="btn_delete_bid">Elimina</string>
     <string name="confirm_delete_title">Eliminare preventivo?</string>
-    <string name="confirm_delete_body">Rimuovere "%s" definitivamente da questo dispositivo?</string>
+    <string name="confirm_delete_body">Rimuovere \"%s\" definitivamente da questo dispositivo?</string>
     <string name="btn_confirm">Conferma</string>
     <string name="btn_cancel">Annulla</string>
     <string name="title_mix_library">Libreria mix e densità di cava</string>
@@ -180,5 +180,5 @@
     <string name="btn_close">Chiudi</string>
     <string name="default_quote_title">Rifacimento vialetto Oak Ridge</string>
     <string name="default_warranty_notes">Manodopera garantita 12 mesi contro lo sfaldamento o cedimento del sottofondo sotto traffico residenziale normale. Esclusi mezzi pesanti.</string>
-    <string name="default_drainage_disclaimer" formatted="false">La pendenza finale del pavimento richiede una pendenza positiva minima del 2% lontano dalle strutture. L'appaltatore non è responsabile per ristagni d'acqua preesistenti su sottofondi sotto l'1.5%.</string>
+    <string name="default_drainage_disclaimer" formatted="false">La pendenza finale del pavimento richiede una pendenza positiva minima del 2% lontano dalle strutture. L\'appaltatore non è responsabile per ristagni d\'acqua preesistenti su sottofondi sotto l\'1.5%.</string>
 </resources>

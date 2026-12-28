@@ -1,12 +1,12 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="app_name">TonPave</string>
-    <string name="app_tagline">Tonnage d'enrobé, base et devis de voirie</string>
+    <string name="app_tagline">Tonnage d\'enrobé, base et devis de voirie</string>
     <string name="shortcut_quick_tonnage_short">Tonnage rapide</string>
-    <string name="shortcut_quick_tonnage_long">Ouvrir le calculateur de tonnage d'enrobé</string>
+    <string name="shortcut_quick_tonnage_long">Ouvrir le calculateur de tonnage d\'enrobé</string>
     <string name="shortcut_gravel_base_short">Grave de base</string>
     <string name="shortcut_gravel_base_long">Calculer la sous-base en grave concassée et compaction</string>
-    <string name="shortcut_new_bid_short">Nouveau devis d'entrée</string>
+    <string name="shortcut_new_bid_short">Nouveau devis d\'entrée</string>
     <string name="shortcut_new_bid_long">Démarrer un devis de voirie composite vierge</string>
     <string name="step_geometry">Géométrie</string>
     <string name="step_layers">Couches &amp; Mix</string>
@@ -54,11 +54,11 @@
     <string name="label_segment_name">Nom du segment</string>
     <string name="label_length_ft">Longueur (ft)</string>
     <string name="label_width_ft">Largeur (ft)</string>
-    <string name="label_flare_width_ft">Largeur d'élargissement (ft)</string>
+    <string name="label_flare_width_ft">Largeur d\'élargissement (ft)</string>
     <string name="label_turnaround_radius_ft">Rayon de giration (ft)</string>
     <string name="label_length_m">Longueur (m)</string>
     <string name="label_width_m">Largeur (m)</string>
-    <string name="label_flare_width_m">Largeur d'élargissement (m)</string>
+    <string name="label_flare_width_m">Largeur d\'élargissement (m)</string>
     <string name="label_turnaround_radius_m">Rayon de giration (m)</string>
     <string name="toggle_saw_cut">Inclure sciage / joint de reprise</string>
     <string name="label_saw_cut_total">Linéaire de sciage</string>
@@ -68,7 +68,7 @@
     <string name="section_layer_stack_canvas">Pile de couches de chaussée compactée</string>
     <string name="layer_wearing">Couche de roulement supérieure</string>
     <string name="layer_binder">Couche de liaison enrobé (Binder)</string>
-    <string name="layer_tack">Émulsion d'imprégnation (Tack)</string>
+    <string name="layer_tack">Émulsion d\'imprégnation (Tack)</string>
     <string name="layer_subbase">Grave concassée de fondation</string>
     <string name="toggle_include_subbase">Inclure sous-base grave / ABC</string>
     <string name="toggle_include_binder">Inclure couche de liaison séparée</string>
@@ -78,14 +78,14 @@
     <string name="label_hma_density">Densité enrobé compacté (lb/cu ft)</string>
     <string name="label_gravel_density">Densité grave sèche (lb/cu ft)</string>
     <string name="label_compaction_swell" formatted="false">Facteur de compaction / foisonnement (%)</string>
-    <string name="label_waste_factor" formatted="false">Taux de perte d'enrobé (%)</string>
-    <string name="label_tack_rate">Taux d'émulsion (gal/sq yd)</string>
+    <string name="label_waste_factor" formatted="false">Taux de perte d\'enrobé (%)</string>
+    <string name="label_tack_rate">Taux d\'émulsion (gal/sq yd)</string>
     <string name="summary_compacted_vs_loose">Base compactée vs commande en vrac</string>
     <string name="label_compacted_tons">Base compactée</string>
     <string name="label_loose_tons">Commande base en vrac</string>
     <string name="label_binder_tons">Enrobé liaison</string>
     <string name="label_wearing_tons">Enrobé roulement</string>
-    <string name="label_tack_gallons">Émulsion d'imprégnation</string>
+    <string name="label_tack_gallons">Émulsion d\'imprégnation</string>
     <string name="section_truck_matrix">Matrice de charge camions bennes</string>
     <string name="truck_single_axle">Porteur 2 essieux (10 tonnes)</string>
     <string name="truck_tri_axle">Porteur 3/4 essieux (20 tonnes)</string>
@@ -104,7 +104,7 @@
     <string name="section_cost_breakdown">Résumé de la télémétrie du devis</string>
     <string name="cost_materials">Matériaux (Enrobé + Base + Tack)</string>
     <string name="cost_haul">Transport &amp; camions</string>
-    <string name="cost_labor_mob">Main-d'œuvre, matériel &amp; mob</string>
+    <string name="cost_labor_mob">Main-d\'œuvre, matériel &amp; mob</string>
     <string name="cost_margin">Marge entrepreneur</string>
     <string name="cost_tax">Taxe estimée</string>
     <string name="cost_sealcoat_addon">Couche de scellement optionnelle (durcissement 60j)</string>
@@ -112,7 +112,7 @@
     <string name="section_pdf_preview">Aperçu de proposition client</string>
     <string name="label_warranty_notes">Conditions de garantie de voirie</string>
     <string name="label_drainage_disclaimer">Avis de drainage et sous-sol</string>
-    <string name="btn_export_pdf">Exporter PDF d'entreprise (Pro)</string>
+    <string name="btn_export_pdf">Exporter PDF d\'entreprise (Pro)</string>
     <string name="btn_share_dispatch">Partager le bon de carrière</string>
     <string name="btn_export_csv">Exporter le détail CSV</string>
     <string name="btn_save_quote">Enregistrer le devis</string>
@@ -121,11 +121,11 @@
     <string name="msg_csv_exported">Bon CSV prêt à être partagé</string>
     <string name="msg_error_export">Échec de génération du fichier. Veuillez réessayer.</string>
     <string name="title_saved_bids">Devis de voirie enregistrés</string>
-    <string name="empty_saved_bids">Aucun devis enregistré. Appuyez sur Enregistrer le devis à l'étape 4.</string>
+    <string name="empty_saved_bids">Aucun devis enregistré. Appuyez sur Enregistrer le devis à l\'étape 4.</string>
     <string name="btn_load_bid">Ouvrir</string>
     <string name="btn_delete_bid">Supprimer</string>
     <string name="confirm_delete_title">Supprimer le devis ?</string>
-    <string name="confirm_delete_body">Retirer "%s" définitivement de cet appareil?</string>
+    <string name="confirm_delete_body">Retirer \"%s\" définitivement de cet appareil?</string>
     <string name="btn_confirm">Confirmer</string>
     <string name="btn_cancel">Annuler</string>
     <string name="title_mix_library">Bibliothèque de mélanges et densités</string>
@@ -133,16 +133,16 @@
     <string name="btn_add_custom_mix">Enregistrer comme mélange personnalisé (Pro)</string>
     <string name="title_analytics_summary">Télémétrie de tonnage et de marge</string>
     <string name="title_ai_scanner">Scanner IA de bons et croquis</string>
-    <string name="desc_ai_scanner">Sélectionnez la photo d'un bon de pesée ou d'un croquis pour extraire densité et dimensions.</string>
+    <string name="desc_ai_scanner">Sélectionnez la photo d\'un bon de pesée ou d\'un croquis pour extraire densité et dimensions.</string>
     <string name="btn_pick_photo">Choisir une photo de la galerie</string>
-    <string name="btn_run_sample_scan">Exécuter l'analyse de test</string>
+    <string name="btn_run_sample_scan">Exécuter l\'analyse de test</string>
     <string name="btn_apply_ai_result">Appliquer les données extraites au devis</string>
     <string name="ai_status_analyzing">Analyse du bon et du croquis avec Gemini 2.5 Flash…</string>
     <string name="ai_status_preview_mode">Mode hors ligne / aperçu actif (sans réseau ni Firebase)</string>
-    <string name="ai_error_retry">Réessayer l'analyse</string>
+    <string name="ai_error_retry">Réessayer l\'analyse</string>
     <string name="title_settings">Profil entrepreneur et synchronisation</string>
     <string name="section_contractor_profile">Image de marque des propositions</string>
-    <string name="label_company_name">Nom de l'entreprise</string>
+    <string name="label_company_name">Nom de l\'entreprise</string>
     <string name="label_company_phone">Téléphone de répartition</string>
     <string name="label_company_license">N° de licence entrepreneur</string>
     <string name="section_appearance">Unités et affichage</string>
@@ -178,7 +178,7 @@
     <string name="paywall_pro_active">TonPave Pro est actif</string>
     <string name="paywall_pending">Achat en attente de confirmation par Google Play…</string>
     <string name="btn_close">Fermer</string>
-    <string name="default_quote_title">Réfection d'allée Oak Ridge</string>
-    <string name="default_warranty_notes">Main-d'œuvre garantie 12 mois contre l'effritement ou le tassement de sous-base sous trafic résidentiel normal. Poids lourds exclus.</string>
-    <string name="default_drainage_disclaimer" formatted="false">La pente finale du revêtement exige une pente positive minimale de 2% loin des structures. L'entrepreneur n'est pas responsable des stagnations d'eau préexistantes sous 1.5%.</string>
+    <string name="default_quote_title">Réfection d\'allée Oak Ridge</string>
+    <string name="default_warranty_notes">Main-d\'œuvre garantie 12 mois contre l\'effritement ou le tassement de sous-base sous trafic résidentiel normal. Poids lourds exclus.</string>
+    <string name="default_drainage_disclaimer" formatted="false">La pente finale du revêtement exige une pente positive minimale de 2% loin des structures. L\'entrepreneur n\'est pas responsable des stagnations d\'eau préexistantes sous 1.5%.</string>
 </resources>

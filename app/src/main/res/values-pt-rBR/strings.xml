@@ -125,7 +125,7 @@
     <string name="btn_load_bid">Abrir</string>
     <string name="btn_delete_bid">Excluir</string>
     <string name="confirm_delete_title">Excluir orçamento?</string>
-    <string name="confirm_delete_body">Remover "%s" permanentemente deste dispositivo?</string>
+    <string name="confirm_delete_body">Remover \"%s\" permanentemente deste dispositivo?</string>
     <string name="btn_confirm">Confirmar</string>
     <string name="btn_cancel">Cancelar</string>
     <string name="title_mix_library">Biblioteca de misturas e densidades</string>
