@@ -131,59 +131,14 @@ fun SavedBidsSheet(
                 )
             } else {
                 savedQuotes.forEach { quote ->
-                    val est = remember(quote) { PavingCalculator.calculate(quote) }
-                    Card(
-                        shape = RoundedCornerShape(12.dp),
-                        colors = CardDefaults.cardColors(
-                            containerColor = MaterialTheme.colorScheme.surfaceContainerLow,
-                        ),
-                    ) {
-                        Row(
-                            modifier = Modifier
-                                .fillMaxWidth()
-                                .padding(12.dp),
-                            horizontalArrangement = Arrangement.SpaceBetween,
-                            verticalAlignment = Alignment.CenterVertically,
-                        ) {
-                            Column(modifier = Modifier.weight(1f)) {
-                                Text(
-                                    text = quote.title,
-                                    style = MaterialTheme.typography.titleSmall,
-                                )
-                                Text(
-                                    text = String.format(
-                                        Locale.US,
-                                        "%.0f sq ft • %.2f t HMA • $%,.0f",
-                                        est.totalAreaSqFt,
-                                        est.totalHmaTons,
-                                        est.clientTotal,
-                                    ),
-                                    style = TabularMonoMedium,
-                                    color = MaterialTheme.colorScheme.onSurfaceVariant,
-                                )
-                            }
-                            Row(horizontalArrangement = Arrangement.spacedBy(4.dp)) {
-                                FilledTonalButton(
-                                    onClick = {
-                                        onLoadQuote(quote)
-                                        onDismiss()
-                                    },
-                                    modifier = Modifier.heightIn(min = 48.dp),
-                                ) {
-                                    Text(stringResource(R.string.btn_load_bid))
-                                }
-                                TextButton(
-                                    onClick = { pendingDelete = quote },
-                                    modifier = Modifier.heightIn(min = 48.dp),
-                                ) {
-                                    Text(
-                                        text = stringResource(R.string.btn_delete_bid),
-                                        color = MaterialTheme.colorScheme.error,
-                                    )
-                                }
-                            }
-                        }
-                    }
+                    SavedBidRowCard(
+                        quote = quote,
+                        onOpen = {
+                            onLoadQuote(quote)
+                            onDismiss()
+                        },
+                        onRequestDelete = { pendingDelete = quote },
+                    )
                 }
             }
 
@@ -199,38 +154,109 @@ fun SavedBidsSheet(
     }
 
     pendingDelete?.let { target ->
-        AlertDialog(
-            onDismissRequest = { pendingDelete = null },
-            title = {
-                Text(
-                    text = stringResource(R.string.confirm_delete_title),
-                    modifier = Modifier.semantics { testTagsAsResourceId = true },
-                )
+        DeleteQuoteConfirmDialog(
+            quoteTitle = target.title,
+            onConfirm = {
+                onDeleteQuote(target.id)
+                pendingDelete = null
             },
-            text = {
-                Text(stringResource(R.string.confirm_delete_body, target.title))
-            },
-            confirmButton = {
-                Button(
-                    onClick = {
-                        onDeleteQuote(target.id)
-                        pendingDelete = null
-                    },
-                    modifier = Modifier.semantics { testTagsAsResourceId = true },
-                ) {
-                    Text(stringResource(R.string.btn_confirm))
-                }
-            },
-            dismissButton = {
-                TextButton(
-                    onClick = { pendingDelete = null },
-                    modifier = Modifier.semantics { testTagsAsResourceId = true },
-                ) {
-                    Text(stringResource(R.string.btn_cancel))
-                }
-            },
+            onDismiss = { pendingDelete = null },
         )
     }
+}
+
+@Composable
+private fun SavedBidRowCard(
+    quote: PavingQuote,
+    onOpen: () -> Unit,
+    onRequestDelete: () -> Unit,
+) {
+    val est = remember(quote) { PavingCalculator.calculate(quote) }
+    Card(
+        shape = RoundedCornerShape(12.dp),
+        colors = CardDefaults.cardColors(
+            containerColor = MaterialTheme.colorScheme.surfaceContainerLow,
+        ),
+    ) {
+        Row(
+            modifier = Modifier
+                .fillMaxWidth()
+                .padding(12.dp),
+            horizontalArrangement = Arrangement.SpaceBetween,
+            verticalAlignment = Alignment.CenterVertically,
+        ) {
+            Column(modifier = Modifier.weight(1f)) {
+                Text(
+                    text = quote.title,
+                    style = MaterialTheme.typography.titleSmall,
+                )
+                Text(
+                    text = String.format(
+                        Locale.US,
+                        "%.0f sq ft • %.2f t HMA • $%,.0f",
+                        est.totalAreaSqFt,
+                        est.totalHmaTons,
+                        est.clientTotal,
+                    ),
+                    style = TabularMonoMedium,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                )
+            }
+            Row(horizontalArrangement = Arrangement.spacedBy(4.dp)) {
+                FilledTonalButton(
+                    onClick = onOpen,
+                    modifier = Modifier.heightIn(min = 48.dp),
+                ) {
+                    Text(stringResource(R.string.btn_load_bid))
+                }
+                TextButton(
+                    onClick = onRequestDelete,
+                    modifier = Modifier.heightIn(min = 48.dp),
+                ) {
+                    Text(
+                        text = stringResource(R.string.btn_delete_bid),
+                        color = MaterialTheme.colorScheme.error,
+                    )
+                }
+            }
+        }
+    }
+}
+
+@Composable
+private fun DeleteQuoteConfirmDialog(
+    quoteTitle: String,
+    onConfirm: () -> Unit,
+    onDismiss: () -> Unit,
+) {
+    AlertDialog(
+        onDismissRequest = onDismiss,
+        title = {
+            Text(
+                text = stringResource(R.string.confirm_delete_title),
+                modifier = Modifier.semantics { testTagsAsResourceId = true },
+            )
+        },
+        text = {
+            Text(stringResource(R.string.confirm_delete_body, quoteTitle))
+        },
+        confirmButton = {
+            Button(
+                onClick = onConfirm,
+                modifier = Modifier.semantics { testTagsAsResourceId = true },
+            ) {
+                Text(stringResource(R.string.btn_confirm))
+            }
+        },
+        dismissButton = {
+            TextButton(
+                onClick = onDismiss,
+                modifier = Modifier.semantics { testTagsAsResourceId = true },
+            ) {
+                Text(stringResource(R.string.btn_cancel))
+            }
+        },
+    )
 }
 
 @OptIn(ExperimentalMaterial3Api::class)
@@ -553,159 +579,22 @@ fun SettingsSheet(
             )
 
             // Pro Upgrade & Offline QA Switch
-            Card(
-                shape = RoundedCornerShape(12.dp),
-                colors = CardDefaults.cardColors(
-                    containerColor = MaterialTheme.colorScheme.surfaceContainer,
-                ),
-            ) {
-                Column(
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .padding(12.dp),
-                    verticalArrangement = Arrangement.spacedBy(8.dp),
-                ) {
-                    Text(
-                        text = stringResource(R.string.section_pro_upgrade),
-                        style = MaterialTheme.typography.titleMedium,
-                    )
-                    Button(
-                        onClick = {
-                            onDismiss()
-                            onOpenPaywall()
-                        },
-                        modifier = Modifier
-                            .fillMaxWidth()
-                            .heightIn(min = 48.dp)
-                            .testTag("btn_open_paywall"),
-                    ) {
-                        Text(
-                            text = stringResource(
-                                if (preferences.isPro) R.string.paywall_pro_active else R.string.btn_open_paywall,
-                            ),
-                        )
-                    }
-                    Row(
-                        modifier = Modifier
-                            .fillMaxWidth()
-                            .heightIn(min = 48.dp),
-                        horizontalArrangement = Arrangement.SpaceBetween,
-                        verticalAlignment = Alignment.CenterVertically,
-                    ) {
-                        Text(
-                            text = stringResource(R.string.toggle_qa_pro_preview),
-                            style = MaterialTheme.typography.bodyMedium,
-                            modifier = Modifier.weight(1f),
-                        )
-                        Switch(
-                            checked = preferences.proPreviewEnabled,
-                            onCheckedChange = onSetProPreview,
-                            modifier = Modifier.testTag("switch_qa_pro_preview"),
-                        )
-                    }
-                }
-            }
+            SettingsProCard(
+                preferences = preferences,
+                onSetProPreview = onSetProPreview,
+                onOpenPaywall = {
+                    onDismiss()
+                    onOpenPaywall()
+                },
+            )
 
             // Units & Appearance
-            Text(
-                text = stringResource(R.string.section_appearance),
-                style = MaterialTheme.typography.titleMedium,
+            SettingsAppearanceSection(
+                preferences = preferences,
+                onUpdateUnitSystem = onUpdateUnitSystem,
+                onUpdateDynamicColor = onUpdateDynamicColor,
+                onUpdateThemeMode = onUpdateThemeMode,
             )
-            Row(
-                modifier = Modifier.fillMaxWidth(),
-                horizontalArrangement = Arrangement.spacedBy(8.dp),
-            ) {
-                val isImp = preferences.unitSystem == UnitSystem.IMPERIAL
-                if (isImp) {
-                    Button(
-                        onClick = { onUpdateUnitSystem(UnitSystem.IMPERIAL) },
-                        modifier = Modifier
-                            .weight(1f)
-                            .heightIn(min = 48.dp)
-                            .testTag("btn_unit_imperial"),
-                    ) {
-                        Text(stringResource(R.string.unit_imperial))
-                    }
-                    OutlinedButton(
-                        onClick = { onUpdateUnitSystem(UnitSystem.METRIC) },
-                        modifier = Modifier
-                            .weight(1f)
-                            .heightIn(min = 48.dp)
-                            .testTag("btn_unit_metric"),
-                    ) {
-                        Text(stringResource(R.string.unit_metric))
-                    }
-                } else {
-                    OutlinedButton(
-                        onClick = { onUpdateUnitSystem(UnitSystem.IMPERIAL) },
-                        modifier = Modifier
-                            .weight(1f)
-                            .heightIn(min = 48.dp)
-                            .testTag("btn_unit_imperial"),
-                    ) {
-                        Text(stringResource(R.string.unit_imperial))
-                    }
-                    Button(
-                        onClick = { onUpdateUnitSystem(UnitSystem.METRIC) },
-                        modifier = Modifier
-                            .weight(1f)
-                            .heightIn(min = 48.dp)
-                            .testTag("btn_unit_metric"),
-                    ) {
-                        Text(stringResource(R.string.unit_metric))
-                    }
-                }
-            }
-
-            Row(
-                modifier = Modifier.fillMaxWidth(),
-                horizontalArrangement = Arrangement.spacedBy(8.dp),
-            ) {
-                listOf(
-                    ThemeModePreference.SYSTEM to R.string.theme_system,
-                    ThemeModePreference.LIGHT to R.string.theme_light,
-                    ThemeModePreference.DARK to R.string.theme_dark,
-                ).forEach { (mode, labelRes) ->
-                    val selected = preferences.themeMode == mode
-                    if (selected) {
-                        Button(
-                            onClick = { onUpdateThemeMode(mode) },
-                            modifier = Modifier
-                                .weight(1f)
-                                .heightIn(min = 48.dp),
-                        ) {
-                            Text(stringResource(labelRes))
-                        }
-                    } else {
-                        OutlinedButton(
-                            onClick = { onUpdateThemeMode(mode) },
-                            modifier = Modifier
-                                .weight(1f)
-                                .heightIn(min = 48.dp),
-                        ) {
-                            Text(stringResource(labelRes))
-                        }
-                    }
-                }
-            }
-
-            Row(
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .heightIn(min = 48.dp),
-                horizontalArrangement = Arrangement.SpaceBetween,
-                verticalAlignment = Alignment.CenterVertically,
-            ) {
-                Text(
-                    text = stringResource(R.string.toggle_dynamic_color),
-                    style = MaterialTheme.typography.bodyMedium,
-                    modifier = Modifier.weight(1f),
-                )
-                Switch(
-                    checked = preferences.useDynamicColor,
-                    onCheckedChange = onUpdateDynamicColor,
-                )
-            }
 
             // Proposal Branding
             Text(
@@ -749,58 +638,13 @@ fun SettingsSheet(
             }
 
             // Optional Cloud Sync
-            Text(
-                text = stringResource(R.string.section_cloud_sync),
-                style = MaterialTheme.typography.titleMedium,
+            SettingsCloudSyncSection(
+                cloudAuthState = cloudAuthState,
+                activity = activity,
+                onGoogleSignIn = onGoogleSignIn,
+                onSyncNow = onSyncNow,
+                onSignOut = onSignOut,
             )
-            if (cloudAuthState.uid == null) {
-                Text(
-                    text = stringResource(R.string.cloud_sync_signed_out),
-                    style = MaterialTheme.typography.bodyMedium,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant,
-                )
-                OutlinedButton(
-                    onClick = { if (activity != null) onGoogleSignIn(activity) },
-                    enabled = cloudAuthState.isAvailable && activity != null,
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .heightIn(min = 48.dp)
-                        .testTag("btn_google_signin"),
-                ) {
-                    Text(stringResource(R.string.btn_google_signin))
-                }
-            } else {
-                Text(
-                    text = stringResource(
-                        R.string.cloud_sync_signed_in,
-                        cloudAuthState.email ?: cloudAuthState.uid,
-                    ),
-                    style = MaterialTheme.typography.bodyMedium,
-                )
-                Row(
-                    modifier = Modifier.fillMaxWidth(),
-                    horizontalArrangement = Arrangement.spacedBy(8.dp),
-                ) {
-                    Button(
-                        onClick = onSyncNow,
-                        enabled = !cloudAuthState.isSyncing,
-                        modifier = Modifier
-                            .weight(1f)
-                            .heightIn(min = 48.dp)
-                            .testTag("btn_sync_now"),
-                    ) {
-                        Text(stringResource(R.string.btn_sync_now))
-                    }
-                    OutlinedButton(
-                        onClick = onSignOut,
-                        modifier = Modifier
-                            .weight(1f)
-                            .heightIn(min = 48.dp),
-                    ) {
-                        Text(stringResource(R.string.btn_sign_out))
-                    }
-                }
-            }
 
             OutlinedButton(
                 onClick = onDismiss,
@@ -809,6 +653,233 @@ fun SettingsSheet(
                     .heightIn(min = 48.dp),
             ) {
                 Text(stringResource(R.string.btn_close))
+            }
+        }
+    }
+}
+
+@Composable
+private fun SettingsProCard(
+    preferences: AppPreferencesState,
+    onSetProPreview: (Boolean) -> Unit,
+    onOpenPaywall: () -> Unit,
+) {
+    Card(
+        shape = RoundedCornerShape(12.dp),
+        colors = CardDefaults.cardColors(
+            containerColor = MaterialTheme.colorScheme.surfaceContainer,
+        ),
+    ) {
+        Column(
+            modifier = Modifier
+                .fillMaxWidth()
+                .padding(12.dp),
+            verticalArrangement = Arrangement.spacedBy(8.dp),
+        ) {
+            Text(
+                text = stringResource(R.string.section_pro_upgrade),
+                style = MaterialTheme.typography.titleMedium,
+            )
+            Button(
+                onClick = onOpenPaywall,
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .heightIn(min = 48.dp)
+                    .testTag("btn_open_paywall"),
+            ) {
+                Text(
+                    text = stringResource(
+                        if (preferences.isPro) R.string.paywall_pro_active else R.string.btn_open_paywall,
+                    ),
+                )
+            }
+            Row(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .heightIn(min = 48.dp),
+                horizontalArrangement = Arrangement.SpaceBetween,
+                verticalAlignment = Alignment.CenterVertically,
+            ) {
+                Text(
+                    text = stringResource(R.string.toggle_qa_pro_preview),
+                    style = MaterialTheme.typography.bodyMedium,
+                    modifier = Modifier.weight(1f),
+                )
+                Switch(
+                    checked = preferences.proPreviewEnabled,
+                    onCheckedChange = onSetProPreview,
+                    modifier = Modifier.testTag("switch_qa_pro_preview"),
+                )
+            }
+        }
+    }
+}
+
+@Composable
+private fun SettingsAppearanceSection(
+    preferences: AppPreferencesState,
+    onUpdateUnitSystem: (UnitSystem) -> Unit,
+    onUpdateDynamicColor: (Boolean) -> Unit,
+    onUpdateThemeMode: (ThemeModePreference) -> Unit,
+) {
+    Text(
+        text = stringResource(R.string.section_appearance),
+        style = MaterialTheme.typography.titleMedium,
+    )
+    Row(
+        modifier = Modifier.fillMaxWidth(),
+        horizontalArrangement = Arrangement.spacedBy(8.dp),
+    ) {
+        val isImp = preferences.unitSystem == UnitSystem.IMPERIAL
+        if (isImp) {
+            Button(
+                onClick = { onUpdateUnitSystem(UnitSystem.IMPERIAL) },
+                modifier = Modifier
+                    .weight(1f)
+                    .heightIn(min = 48.dp)
+                    .testTag("btn_unit_imperial"),
+            ) {
+                Text(stringResource(R.string.unit_imperial))
+            }
+            OutlinedButton(
+                onClick = { onUpdateUnitSystem(UnitSystem.METRIC) },
+                modifier = Modifier
+                    .weight(1f)
+                    .heightIn(min = 48.dp)
+                    .testTag("btn_unit_metric"),
+            ) {
+                Text(stringResource(R.string.unit_metric))
+            }
+        } else {
+            OutlinedButton(
+                onClick = { onUpdateUnitSystem(UnitSystem.IMPERIAL) },
+                modifier = Modifier
+                    .weight(1f)
+                    .heightIn(min = 48.dp)
+                    .testTag("btn_unit_imperial"),
+            ) {
+                Text(stringResource(R.string.unit_imperial))
+            }
+            Button(
+                onClick = { onUpdateUnitSystem(UnitSystem.METRIC) },
+                modifier = Modifier
+                    .weight(1f)
+                    .heightIn(min = 48.dp)
+                    .testTag("btn_unit_metric"),
+            ) {
+                Text(stringResource(R.string.unit_metric))
+            }
+        }
+    }
+
+    Row(
+        modifier = Modifier.fillMaxWidth(),
+        horizontalArrangement = Arrangement.spacedBy(8.dp),
+    ) {
+        listOf(
+            ThemeModePreference.SYSTEM to R.string.theme_system,
+            ThemeModePreference.LIGHT to R.string.theme_light,
+            ThemeModePreference.DARK to R.string.theme_dark,
+        ).forEach { (mode, labelRes) ->
+            val selected = preferences.themeMode == mode
+            if (selected) {
+                Button(
+                    onClick = { onUpdateThemeMode(mode) },
+                    modifier = Modifier
+                        .weight(1f)
+                        .heightIn(min = 48.dp),
+                ) {
+                    Text(stringResource(labelRes))
+                }
+            } else {
+                OutlinedButton(
+                    onClick = { onUpdateThemeMode(mode) },
+                    modifier = Modifier
+                        .weight(1f)
+                        .heightIn(min = 48.dp),
+                ) {
+                    Text(stringResource(labelRes))
+                }
+            }
+        }
+    }
+
+    Row(
+        modifier = Modifier
+            .fillMaxWidth()
+            .heightIn(min = 48.dp),
+        horizontalArrangement = Arrangement.SpaceBetween,
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
+        Text(
+            text = stringResource(R.string.toggle_dynamic_color),
+            style = MaterialTheme.typography.bodyMedium,
+            modifier = Modifier.weight(1f),
+        )
+        Switch(
+            checked = preferences.useDynamicColor,
+            onCheckedChange = onUpdateDynamicColor,
+        )
+    }
+}
+
+@Composable
+private fun SettingsCloudSyncSection(
+    cloudAuthState: CloudAuthState,
+    activity: Activity?,
+    onGoogleSignIn: (Activity) -> Unit,
+    onSyncNow: () -> Unit,
+    onSignOut: () -> Unit,
+) {
+    Text(
+        text = stringResource(R.string.section_cloud_sync),
+        style = MaterialTheme.typography.titleMedium,
+    )
+    if (cloudAuthState.uid == null) {
+        Text(
+            text = stringResource(R.string.cloud_sync_signed_out),
+            style = MaterialTheme.typography.bodyMedium,
+            color = MaterialTheme.colorScheme.onSurfaceVariant,
+        )
+        OutlinedButton(
+            onClick = { if (activity != null) onGoogleSignIn(activity) },
+            enabled = cloudAuthState.isAvailable && activity != null,
+            modifier = Modifier
+                .fillMaxWidth()
+                .heightIn(min = 48.dp)
+                .testTag("btn_google_signin"),
+        ) {
+            Text(stringResource(R.string.btn_google_signin))
+        }
+    } else {
+        Text(
+            text = stringResource(
+                R.string.cloud_sync_signed_in,
+                cloudAuthState.email ?: cloudAuthState.uid,
+            ),
+            style = MaterialTheme.typography.bodyMedium,
+        )
+        Row(
+            modifier = Modifier.fillMaxWidth(),
+            horizontalArrangement = Arrangement.spacedBy(8.dp),
+        ) {
+            Button(
+                onClick = onSyncNow,
+                enabled = !cloudAuthState.isSyncing,
+                modifier = Modifier
+                    .weight(1f)
+                    .heightIn(min = 48.dp)
+                    .testTag("btn_sync_now"),
+            ) {
+                Text(stringResource(R.string.btn_sync_now))
+            }
+            OutlinedButton(
+                onClick = onSignOut,
+                modifier = Modifier
+                    .weight(1f)
+                    .heightIn(min = 48.dp),
+            ) {
+                Text(stringResource(R.string.btn_sign_out))
             }
         }
     }

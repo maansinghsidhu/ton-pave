@@ -142,7 +142,10 @@ fun Step4LivePdfScreen(
                 PdfPreviewLine(
                     label = stringResource(R.string.label_saw_cut_total),
                     value = if (isMetric) {
-                        stringResource(R.string.unit_m_format, estimate.sawCutLinearFt * PavingCalculator.FEET_TO_METERS)
+                        stringResource(
+                            R.string.unit_m_format,
+                            estimate.sawCutLinearFt * PavingCalculator.FEET_TO_METERS,
+                        )
                     } else {
                         stringResource(R.string.unit_ft_format, estimate.sawCutLinearFt)
                     },

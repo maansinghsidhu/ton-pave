@@ -102,38 +102,10 @@ fun TonPaveRoot(
                 )
             },
             bottomBar = {
-                Surface(tonalElevation = 3.dp) {
-                    Row(
-                        modifier = Modifier
-                            .fillMaxWidth()
-                            .navigationBarsPadding()
-                            .padding(horizontal = 12.dp, vertical = 8.dp),
-                        horizontalArrangement = Arrangement.spacedBy(8.dp),
-                    ) {
-                        if (state.currentStep > 0) {
-                            OutlinedButton(
-                                onClick = { viewModel.setStep(state.currentStep - 1) },
-                                modifier = Modifier
-                                    .weight(1f)
-                                    .heightIn(min = 48.dp)
-                                    .testTag("btn_prev_step"),
-                            ) {
-                                Text(stringResource(R.string.btn_prev_step))
-                            }
-                        }
-                        if (state.currentStep < 3) {
-                            Button(
-                                onClick = { viewModel.setStep(state.currentStep + 1) },
-                                modifier = Modifier
-                                    .weight(1f)
-                                    .heightIn(min = 48.dp)
-                                    .testTag("btn_next_step"),
-                            ) {
-                                Text(stringResource(R.string.btn_next_step))
-                            }
-                        }
-                    }
-                }
+                TonPaveBottomBar(
+                    currentStep = state.currentStep,
+                    onSelectStep = viewModel::setStep,
+                )
             },
         ) { innerPadding ->
             Column(
@@ -144,92 +116,167 @@ fun TonPaveRoot(
                     .verticalScroll(rememberScrollState())
                     .padding(horizontal = 12.dp, vertical = 10.dp),
             ) {
-                when (state.currentStep) {
-                    0 -> Step1GeometryScreen(
-                        quote = state.activeQuote,
-                        estimate = state.estimate,
-                        onUpdateProjectInfo = viewModel::updateProjectInfo,
-                        onAddSegment = viewModel::addSegment,
-                        onUpdateSegment = viewModel::updateSegment,
-                        onRemoveSegment = viewModel::removeSegment,
-                    )
-                    1 -> Step2LayersScreen(
-                        layerSpec = state.activeQuote.layerSpec,
-                        unitSystem = state.preferences.unitSystem,
-                        estimate = state.estimate,
-                        onUpdateLayerSpec = viewModel::updateLayerSpec,
-                        onOpenMixLibrary = { activeSheet = ActiveSheet.MIX_LIBRARY },
-                        onOpenAiScan = { activeSheet = ActiveSheet.AI_SCANNER },
-                    )
-                    2 -> Step3HaulCostScreen(
-                        pricingSpec = state.activeQuote.pricingSpec,
-                        layerSpec = state.activeQuote.layerSpec,
-                        estimate = state.estimate,
-                        onSelectTruckType = viewModel::selectTruckType,
-                        onUpdatePricing = viewModel::updatePricingSpec,
-                        onUpdateLayerSpec = viewModel::updateLayerSpec,
-                    )
-                    else -> Step4LivePdfScreen(
-                        quote = state.activeQuote,
-                        estimate = state.estimate,
-                        preferences = state.preferences,
-                        onUpdateLegalNotes = viewModel::updateLegalNotes,
-                        onSaveQuote = viewModel::saveCurrentQuote,
-                        onExportPdf = viewModel::exportBrandedPdf,
-                        onShareDispatch = viewModel::sharePlainTextDispatch,
-                        onExportCsv = viewModel::exportCsvBreakdown,
-                    )
-                }
+                TonPaveStepBody(
+                    state = state,
+                    viewModel = viewModel,
+                    onOpenMixLibrary = { activeSheet = ActiveSheet.MIX_LIBRARY },
+                    onOpenAiScan = { activeSheet = ActiveSheet.AI_SCANNER },
+                )
             }
         }
 
-        when (activeSheet) {
-            ActiveSheet.SAVED_BIDS -> SavedBidsSheet(
-                savedQuotes = state.savedQuotes,
-                onLoadQuote = viewModel::loadQuote,
-                onDeleteQuote = viewModel::deleteQuote,
-                onDismiss = { activeSheet = ActiveSheet.NONE },
-            )
-            ActiveSheet.MIX_LIBRARY -> QuarryMixSheet(
-                mixes = state.quarryMixes,
-                onApplyMix = viewModel::applyQuarryMix,
-                onSaveCustomMix = viewModel::saveCurrentAsCustomMix,
-                onDismiss = { activeSheet = ActiveSheet.NONE },
-            )
-            ActiveSheet.AI_SCANNER -> AiScannerSheet(
-                loading = state.aiLoading,
-                result = state.aiResult,
-                error = state.aiError,
-                onPickPhotoUri = viewModel::parseScaleTicketUri,
-                onRunSampleParse = viewModel::runSampleAiParse,
-                onApplyResult = viewModel::applyAiParseResult,
-                onDismiss = { activeSheet = ActiveSheet.NONE },
-            )
-            ActiveSheet.SETTINGS -> SettingsSheet(
-                preferences = state.preferences,
-                cloudAuthState = state.cloudAuthState,
-                onUpdateUnitSystem = viewModel::updateUnitSystem,
-                onUpdateDynamicColor = viewModel::updateDynamicColor,
-                onUpdateThemeMode = viewModel::updateThemeMode,
-                onUpdateContractorProfile = viewModel::updateContractorProfile,
-                onSetProPreview = viewModel::setProPreviewEnabled,
-                onOpenPaywall = { showPaywall = true },
-                onGoogleSignIn = viewModel::signInWithGoogle,
-                onSyncNow = viewModel::syncQuotesNow,
-                onSignOut = viewModel::signOut,
-                onDismiss = { activeSheet = ActiveSheet.NONE },
-            )
-            ActiveSheet.NONE -> Unit
-        }
+        TonPaveSheetHost(
+            activeSheet = activeSheet,
+            showPaywall = showPaywall,
+            state = state,
+            viewModel = viewModel,
+            onDismissSheet = { activeSheet = ActiveSheet.NONE },
+            onOpenPaywall = { showPaywall = true },
+            onDismissPaywall = { showPaywall = false },
+        )
+    }
+}
 
-        if (showPaywall) {
-            ProPaywallDialog(
-                billingState = state.billingState,
-                isPro = state.preferences.isPro,
-                onPurchaseOffer = viewModel::launchBillingPurchase,
-                onRestorePurchases = viewModel::restorePurchases,
-                onDismiss = { showPaywall = false },
-            )
+@Composable
+private fun TonPaveBottomBar(
+    currentStep: Int,
+    onSelectStep: (Int) -> Unit,
+) {
+    Surface(tonalElevation = 3.dp) {
+        Row(
+            modifier = Modifier
+                .fillMaxWidth()
+                .navigationBarsPadding()
+                .padding(horizontal = 12.dp, vertical = 8.dp),
+            horizontalArrangement = Arrangement.spacedBy(8.dp),
+        ) {
+            if (currentStep > 0) {
+                OutlinedButton(
+                    onClick = { onSelectStep(currentStep - 1) },
+                    modifier = Modifier
+                        .weight(1f)
+                        .heightIn(min = 48.dp)
+                        .testTag("btn_prev_step"),
+                ) {
+                    Text(stringResource(R.string.btn_prev_step))
+                }
+            }
+            if (currentStep < 3) {
+                Button(
+                    onClick = { onSelectStep(currentStep + 1) },
+                    modifier = Modifier
+                        .weight(1f)
+                        .heightIn(min = 48.dp)
+                        .testTag("btn_next_step"),
+                ) {
+                    Text(stringResource(R.string.btn_next_step))
+                }
+            }
         }
+    }
+}
+
+@Composable
+private fun TonPaveStepBody(
+    state: TonPaveUiState,
+    viewModel: TonPaveViewModel,
+    onOpenMixLibrary: () -> Unit,
+    onOpenAiScan: () -> Unit,
+) {
+    when (state.currentStep) {
+        0 -> Step1GeometryScreen(
+            quote = state.activeQuote,
+            estimate = state.estimate,
+            onUpdateProjectInfo = viewModel::updateProjectInfo,
+            onAddSegment = viewModel::addSegment,
+            onUpdateSegment = viewModel::updateSegment,
+            onRemoveSegment = viewModel::removeSegment,
+        )
+        1 -> Step2LayersScreen(
+            layerSpec = state.activeQuote.layerSpec,
+            unitSystem = state.preferences.unitSystem,
+            estimate = state.estimate,
+            onUpdateLayerSpec = viewModel::updateLayerSpec,
+            onOpenMixLibrary = onOpenMixLibrary,
+            onOpenAiScan = onOpenAiScan,
+        )
+        2 -> Step3HaulCostScreen(
+            pricingSpec = state.activeQuote.pricingSpec,
+            layerSpec = state.activeQuote.layerSpec,
+            estimate = state.estimate,
+            onSelectTruckType = viewModel::selectTruckType,
+            onUpdatePricing = viewModel::updatePricingSpec,
+            onUpdateLayerSpec = viewModel::updateLayerSpec,
+        )
+        else -> Step4LivePdfScreen(
+            quote = state.activeQuote,
+            estimate = state.estimate,
+            preferences = state.preferences,
+            onUpdateLegalNotes = viewModel::updateLegalNotes,
+            onSaveQuote = viewModel::saveCurrentQuote,
+            onExportPdf = viewModel::exportBrandedPdf,
+            onShareDispatch = viewModel::sharePlainTextDispatch,
+            onExportCsv = viewModel::exportCsvBreakdown,
+        )
+    }
+}
+
+@Composable
+private fun TonPaveSheetHost(
+    activeSheet: ActiveSheet,
+    showPaywall: Boolean,
+    state: TonPaveUiState,
+    viewModel: TonPaveViewModel,
+    onDismissSheet: () -> Unit,
+    onOpenPaywall: () -> Unit,
+    onDismissPaywall: () -> Unit,
+) {
+    when (activeSheet) {
+        ActiveSheet.SAVED_BIDS -> SavedBidsSheet(
+            savedQuotes = state.savedQuotes,
+            onLoadQuote = viewModel::loadQuote,
+            onDeleteQuote = viewModel::deleteQuote,
+            onDismiss = onDismissSheet,
+        )
+        ActiveSheet.MIX_LIBRARY -> QuarryMixSheet(
+            mixes = state.quarryMixes,
+            onApplyMix = viewModel::applyQuarryMix,
+            onSaveCustomMix = viewModel::saveCurrentAsCustomMix,
+            onDismiss = onDismissSheet,
+        )
+        ActiveSheet.AI_SCANNER -> AiScannerSheet(
+            loading = state.aiLoading,
+            result = state.aiResult,
+            error = state.aiError,
+            onPickPhotoUri = viewModel::parseScaleTicketUri,
+            onRunSampleParse = viewModel::runSampleAiParse,
+            onApplyResult = viewModel::applyAiParseResult,
+            onDismiss = onDismissSheet,
+        )
+        ActiveSheet.SETTINGS -> SettingsSheet(
+            preferences = state.preferences,
+            cloudAuthState = state.cloudAuthState,
+            onUpdateUnitSystem = viewModel::updateUnitSystem,
+            onUpdateDynamicColor = viewModel::updateDynamicColor,
+            onUpdateThemeMode = viewModel::updateThemeMode,
+            onUpdateContractorProfile = viewModel::updateContractorProfile,
+            onSetProPreview = viewModel::setProPreviewEnabled,
+            onOpenPaywall = onOpenPaywall,
+            onGoogleSignIn = viewModel::signInWithGoogle,
+            onSyncNow = viewModel::syncQuotesNow,
+            onSignOut = viewModel::signOut,
+            onDismiss = onDismissSheet,
+        )
+        ActiveSheet.NONE -> Unit
+    }
+
+    if (showPaywall) {
+        ProPaywallDialog(
+            billingState = state.billingState,
+            isPro = state.preferences.isPro,
+            onPurchaseOffer = viewModel::launchBillingPurchase,
+            onRestorePurchases = viewModel::restorePurchases,
+            onDismiss = onDismissPaywall,
+        )
     }
 }

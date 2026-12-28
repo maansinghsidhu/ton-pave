@@ -51,7 +51,6 @@ import com.northfield.tonpave.domain.UnitSystem
 import com.northfield.tonpave.ui.theme.TabularMonoMedium
 import java.util.Locale
 
-@OptIn(ExperimentalLayoutApi::class)
 @Composable
 fun TelemetryHeaderAndStepRail(
     quoteTitle: String,
@@ -66,15 +65,6 @@ fun TelemetryHeaderAndStepRail(
     onOpenAiScan: () -> Unit,
     onOpenSettings: () -> Unit,
 ) {
-    val isMetric = unitSystem == UnitSystem.METRIC
-    val weightFactor = if (isMetric) PavingCalculator.SHORT_TON_TO_METRIC_TONNE else 1.0
-    val stepTitles = listOf(
-        stringResource(R.string.step_geometry),
-        stringResource(R.string.step_layers),
-        stringResource(R.string.step_haul),
-        stringResource(R.string.step_pdf),
-    )
-
     Surface(
         color = MaterialTheme.colorScheme.surfaceContainerLow,
         tonalElevation = 2.dp,
@@ -87,200 +77,235 @@ fun TelemetryHeaderAndStepRail(
                 .padding(horizontal = 12.dp, vertical = 8.dp),
             verticalArrangement = Arrangement.spacedBy(8.dp),
         ) {
+            HeaderBrandAndActions(
+                quoteTitle = quoteTitle,
+                isPro = isPro,
+                onNewBid = onNewBid,
+                onOpenSavedBids = onOpenSavedBids,
+                onOpenMixLibrary = onOpenMixLibrary,
+                onOpenAiScan = onOpenAiScan,
+                onOpenSettings = onOpenSettings,
+            )
+            StepProgressRail(
+                currentStep = currentStep,
+                onSelectStep = onSelectStep,
+            )
+            KpiTelemetryStrip(
+                unitSystem = unitSystem,
+                estimate = estimate,
+            )
+        }
+    }
+}
+
+@Composable
+private fun HeaderBrandAndActions(
+    quoteTitle: String,
+    isPro: Boolean,
+    onNewBid: () -> Unit,
+    onOpenSavedBids: () -> Unit,
+    onOpenMixLibrary: () -> Unit,
+    onOpenAiScan: () -> Unit,
+    onOpenSettings: () -> Unit,
+) {
+    Row(
+        modifier = Modifier.fillMaxWidth(),
+        horizontalArrangement = Arrangement.SpaceBetween,
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
+        Column(modifier = Modifier.weight(1f)) {
             Row(
-                modifier = Modifier.fillMaxWidth(),
-                horizontalArrangement = Arrangement.SpaceBetween,
                 verticalAlignment = Alignment.CenterVertically,
+                horizontalArrangement = Arrangement.spacedBy(8.dp),
             ) {
-                Column(modifier = Modifier.weight(1f)) {
-                    Row(
-                        verticalAlignment = Alignment.CenterVertically,
-                        horizontalArrangement = Arrangement.spacedBy(8.dp),
-                    ) {
-                        Text(
-                            text = stringResource(R.string.app_name),
-                            style = MaterialTheme.typography.titleLarge,
-                            color = MaterialTheme.colorScheme.onSurface,
+                Text(
+                    text = stringResource(R.string.app_name),
+                    style = MaterialTheme.typography.titleLarge,
+                    color = MaterialTheme.colorScheme.onSurface,
+                )
+                Box(
+                    modifier = Modifier
+                        .clip(RoundedCornerShape(6.dp))
+                        .background(
+                            if (isPro) {
+                                MaterialTheme.colorScheme.primaryContainer
+                            } else {
+                                MaterialTheme.colorScheme.secondaryContainer
+                            },
                         )
-                        Box(
-                            modifier = Modifier
-                                .clip(RoundedCornerShape(6.dp))
-                                .background(
-                                    if (isPro) {
-                                        MaterialTheme.colorScheme.primaryContainer
-                                    } else {
-                                        MaterialTheme.colorScheme.secondaryContainer
-                                    },
-                                )
-                                .padding(horizontal = 6.dp, vertical = 2.dp)
-                                .testTag("badge_tier"),
-                        ) {
-                            Text(
-                                text = stringResource(if (isPro) R.string.badge_pro else R.string.badge_free),
-                                style = MaterialTheme.typography.labelMedium,
-                                color = if (isPro) {
-                                    MaterialTheme.colorScheme.onPrimaryContainer
-                                } else {
-                                    MaterialTheme.colorScheme.onSecondaryContainer
-                                },
-                            )
-                        }
-                    }
+                        .padding(horizontal = 6.dp, vertical = 2.dp)
+                        .testTag("badge_tier"),
+                ) {
                     Text(
-                        text = quoteTitle.ifBlank { stringResource(R.string.default_quote_title) },
-                        style = MaterialTheme.typography.bodyMedium,
-                        color = MaterialTheme.colorScheme.onSurfaceVariant,
-                        maxLines = 1,
-                        overflow = TextOverflow.Ellipsis,
+                        text = stringResource(if (isPro) R.string.badge_pro else R.string.badge_free),
+                        style = MaterialTheme.typography.labelMedium,
+                        color = if (isPro) {
+                            MaterialTheme.colorScheme.onPrimaryContainer
+                        } else {
+                            MaterialTheme.colorScheme.onSecondaryContainer
+                        },
                     )
                 }
-
-                Row(verticalAlignment = Alignment.CenterVertically) {
-                    IconButton(
-                        onClick = onNewBid,
-                        modifier = Modifier
-                            .size(48.dp)
-                            .testTag("btn_new_bid"),
-                    ) {
-                        Icon(
-                            imageVector = Icons.Default.Add,
-                            contentDescription = stringResource(R.string.btn_new_bid),
-                        )
-                    }
-                    IconButton(
-                        onClick = onOpenSavedBids,
-                        modifier = Modifier
-                            .size(48.dp)
-                            .testTag("btn_saved_bids"),
-                    ) {
-                        Icon(
-                            imageVector = Icons.Default.FolderOpen,
-                            contentDescription = stringResource(R.string.btn_saved_bids),
-                        )
-                    }
-                    IconButton(
-                        onClick = onOpenMixLibrary,
-                        modifier = Modifier
-                            .size(48.dp)
-                            .testTag("btn_mix_library"),
-                    ) {
-                        Icon(
-                            imageVector = Icons.Default.Layers,
-                            contentDescription = stringResource(R.string.btn_mix_library),
-                        )
-                    }
-                    IconButton(
-                        onClick = onOpenAiScan,
-                        modifier = Modifier
-                            .size(48.dp)
-                            .testTag("btn_ai_scan"),
-                    ) {
-                        Icon(
-                            imageVector = Icons.Default.AutoAwesome,
-                            contentDescription = stringResource(R.string.btn_ai_scan),
-                        )
-                    }
-                    IconButton(
-                        onClick = onOpenSettings,
-                        modifier = Modifier
-                            .size(48.dp)
-                            .testTag("btn_settings"),
-                    ) {
-                        Icon(
-                            imageVector = Icons.Default.Settings,
-                            contentDescription = stringResource(R.string.btn_settings),
-                        )
-                    }
-                }
             }
+            Text(
+                text = quoteTitle.ifBlank { stringResource(R.string.default_quote_title) },
+                style = MaterialTheme.typography.bodyMedium,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                maxLines = 1,
+                overflow = TextOverflow.Ellipsis,
+            )
+        }
 
-            // 4-Step Guided Rail
-            Row(
-                modifier = Modifier.fillMaxWidth(),
-                horizontalArrangement = Arrangement.spacedBy(6.dp),
+        Row(verticalAlignment = Alignment.CenterVertically) {
+            IconButton(
+                onClick = onNewBid,
+                modifier = Modifier
+                    .size(48.dp)
+                    .testTag("btn_new_bid"),
             ) {
-                stepTitles.forEachIndexed { index, title ->
-                    val selected = index == currentStep
-                    val bg = if (selected) {
-                        MaterialTheme.colorScheme.primary
-                    } else {
-                        MaterialTheme.colorScheme.surfaceContainerHigh
-                    }
-                    val fg = if (selected) {
-                        MaterialTheme.colorScheme.onPrimary
-                    } else {
-                        MaterialTheme.colorScheme.onSurfaceVariant
-                    }
-                    Box(
-                        modifier = Modifier
-                            .weight(1f)
-                            .heightIn(min = 48.dp)
-                            .clip(RoundedCornerShape(10.dp))
-                            .background(bg)
-                            .clickable { onSelectStep(index) }
-                            .padding(horizontal = 6.dp, vertical = 6.dp)
-                            .testTag("step_tab_$index"),
-                        contentAlignment = Alignment.Center,
-                    ) {
-                        Text(
-                            text = "${index + 1}. $title",
-                            style = MaterialTheme.typography.labelMedium.copy(fontWeight = FontWeight.SemiBold),
-                            color = fg,
-                            maxLines = 2,
-                            overflow = TextOverflow.Ellipsis,
-                        )
-                    }
-                }
+                Icon(Icons.Default.Add, contentDescription = stringResource(R.string.btn_new_bid))
             }
-
-            // Live 4-KPI Telemetry Strip
-            FlowRow(
-                modifier = Modifier.fillMaxWidth(),
-                horizontalArrangement = Arrangement.spacedBy(6.dp),
-                verticalArrangement = Arrangement.spacedBy(6.dp),
-                maxItemsInEachRow = 4,
+            IconButton(
+                onClick = onOpenSavedBids,
+                modifier = Modifier
+                    .size(48.dp)
+                    .testTag("btn_saved_bids"),
             ) {
-                KpiChip(
-                    label = stringResource(R.string.metric_total_area),
-                    value = if (isMetric) {
-                        stringResource(R.string.unit_sqm_format, estimate.totalAreaSqM)
-                    } else {
-                        stringResource(R.string.unit_sqft_format, estimate.totalAreaSqFt)
-                    },
-                    modifier = Modifier
-                        .weight(1f)
-                        .testTag("kpi_area"),
-                )
-                KpiChip(
-                    label = stringResource(R.string.metric_hma_tons),
-                    value = stringResource(
-                        if (isMetric) R.string.unit_tonnes_format else R.string.unit_tons_format,
-                        estimate.totalHmaTons * weightFactor,
-                    ),
-                    modifier = Modifier
-                        .weight(1f)
-                        .testTag("kpi_hma_tons"),
-                )
-                KpiChip(
-                    label = stringResource(R.string.metric_gravel_tons),
-                    value = stringResource(
-                        if (isMetric) R.string.unit_tonnes_format else R.string.unit_tons_format,
-                        estimate.subBaseLooseTons * weightFactor,
-                    ),
-                    modifier = Modifier
-                        .weight(1f)
-                        .testTag("kpi_gravel_tons"),
-                )
-                KpiChip(
-                    label = stringResource(R.string.metric_client_total),
-                    value = stringResource(R.string.unit_currency_format, estimate.clientTotal),
-                    highlight = true,
-                    modifier = Modifier
-                        .weight(1f)
-                        .testTag("kpi_client_total"),
+                Icon(Icons.Default.FolderOpen, contentDescription = stringResource(R.string.btn_saved_bids))
+            }
+            IconButton(
+                onClick = onOpenMixLibrary,
+                modifier = Modifier
+                    .size(48.dp)
+                    .testTag("btn_mix_library"),
+            ) {
+                Icon(Icons.Default.Layers, contentDescription = stringResource(R.string.btn_mix_library))
+            }
+            IconButton(
+                onClick = onOpenAiScan,
+                modifier = Modifier
+                    .size(48.dp)
+                    .testTag("btn_ai_scan"),
+            ) {
+                Icon(Icons.Default.AutoAwesome, contentDescription = stringResource(R.string.btn_ai_scan))
+            }
+            IconButton(
+                onClick = onOpenSettings,
+                modifier = Modifier
+                    .size(48.dp)
+                    .testTag("btn_settings"),
+            ) {
+                Icon(Icons.Default.Settings, contentDescription = stringResource(R.string.btn_settings))
+            }
+        }
+    }
+}
+
+@Composable
+private fun StepProgressRail(
+    currentStep: Int,
+    onSelectStep: (Int) -> Unit,
+) {
+    val stepTitles = listOf(
+        stringResource(R.string.step_geometry),
+        stringResource(R.string.step_layers),
+        stringResource(R.string.step_haul),
+        stringResource(R.string.step_pdf),
+    )
+
+    Row(
+        modifier = Modifier.fillMaxWidth(),
+        horizontalArrangement = Arrangement.spacedBy(6.dp),
+    ) {
+        stepTitles.forEachIndexed { index, title ->
+            val selected = index == currentStep
+            val bg = if (selected) {
+                MaterialTheme.colorScheme.primary
+            } else {
+                MaterialTheme.colorScheme.surfaceContainerHigh
+            }
+            val fg = if (selected) {
+                MaterialTheme.colorScheme.onPrimary
+            } else {
+                MaterialTheme.colorScheme.onSurfaceVariant
+            }
+            Box(
+                modifier = Modifier
+                    .weight(1f)
+                    .heightIn(min = 48.dp)
+                    .clip(RoundedCornerShape(10.dp))
+                    .background(bg)
+                    .clickable { onSelectStep(index) }
+                    .padding(horizontal = 6.dp, vertical = 6.dp)
+                    .testTag("step_tab_$index"),
+                contentAlignment = Alignment.Center,
+            ) {
+                Text(
+                    text = "${index + 1}. $title",
+                    style = MaterialTheme.typography.labelMedium.copy(fontWeight = FontWeight.SemiBold),
+                    color = fg,
+                    maxLines = 2,
+                    overflow = TextOverflow.Ellipsis,
                 )
             }
         }
+    }
+}
+
+@OptIn(ExperimentalLayoutApi::class)
+@Composable
+private fun KpiTelemetryStrip(
+    unitSystem: UnitSystem,
+    estimate: PavingEstimateResult,
+) {
+    val isMetric = unitSystem == UnitSystem.METRIC
+    val weightFactor = if (isMetric) PavingCalculator.SHORT_TON_TO_METRIC_TONNE else 1.0
+
+    FlowRow(
+        modifier = Modifier.fillMaxWidth(),
+        horizontalArrangement = Arrangement.spacedBy(6.dp),
+        verticalArrangement = Arrangement.spacedBy(6.dp),
+        maxItemsInEachRow = 4,
+    ) {
+        KpiChip(
+            label = stringResource(R.string.metric_total_area),
+            value = if (isMetric) {
+                stringResource(R.string.unit_sqm_format, estimate.totalAreaSqM)
+            } else {
+                stringResource(R.string.unit_sqft_format, estimate.totalAreaSqFt)
+            },
+            modifier = Modifier
+                .weight(1f)
+                .testTag("kpi_area"),
+        )
+        KpiChip(
+            label = stringResource(R.string.metric_hma_tons),
+            value = stringResource(
+                if (isMetric) R.string.unit_tonnes_format else R.string.unit_tons_format,
+                estimate.totalHmaTons * weightFactor,
+            ),
+            modifier = Modifier
+                .weight(1f)
+                .testTag("kpi_hma_tons"),
+        )
+        KpiChip(
+            label = stringResource(R.string.metric_gravel_tons),
+            value = stringResource(
+                if (isMetric) R.string.unit_tonnes_format else R.string.unit_tons_format,
+                estimate.subBaseLooseTons * weightFactor,
+            ),
+            modifier = Modifier
+                .weight(1f)
+                .testTag("kpi_gravel_tons"),
+        )
+        KpiChip(
+            label = stringResource(R.string.metric_client_total),
+            value = stringResource(R.string.unit_currency_format, estimate.clientTotal),
+            highlight = true,
+            modifier = Modifier
+                .weight(1f)
+                .testTag("kpi_client_total"),
+        )
     }
 }
 
