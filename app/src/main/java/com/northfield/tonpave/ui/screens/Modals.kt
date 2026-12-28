@@ -966,53 +966,11 @@ fun ProPaywallDialog(
                 }
 
                 billingState.offers.forEach { offer ->
-                    val isSelected = offer.productId == selectedOffer.productId
-                    val titleRes = when (offer.planType) {
-                        ProPlanType.YEARLY -> R.string.plan_yearly_title
-                        ProPlanType.MONTHLY -> R.string.plan_monthly_title
-                        ProPlanType.LIFETIME -> R.string.plan_lifetime_title
-                    }
-                    Card(
-                        shape = RoundedCornerShape(12.dp),
-                        border = BorderStroke(
-                            width = if (isSelected) 2.dp else 1.dp,
-                            color = if (isSelected) {
-                                MaterialTheme.colorScheme.primary
-                            } else {
-                                MaterialTheme.colorScheme.outline.copy(alpha = 0.3f)
-                            },
-                        ),
-                        modifier = Modifier
-                            .fillMaxWidth()
-                            .clickable { selectedOfferId = offer.productId }
-                            .testTag("plan_${offer.productId}"),
-                    ) {
-                        Row(
-                            modifier = Modifier
-                                .fillMaxWidth()
-                                .padding(12.dp),
-                            horizontalArrangement = Arrangement.SpaceBetween,
-                            verticalAlignment = Alignment.CenterVertically,
-                        ) {
-                            Column {
-                                if (offer.planType == ProPlanType.YEARLY) {
-                                    Text(
-                                        text = stringResource(R.string.plan_yearly_badge),
-                                        style = MaterialTheme.typography.labelMedium,
-                                        color = MaterialTheme.colorScheme.primary,
-                                    )
-                                }
-                                Text(
-                                    text = stringResource(titleRes),
-                                    style = MaterialTheme.typography.titleSmall,
-                                )
-                            }
-                            Text(
-                                text = offer.formattedPrice,
-                                style = TabularMonoMedium.copy(fontWeight = FontWeight.Bold),
-                            )
-                        }
-                    }
+                    PaywallOfferCard(
+                        offer = offer,
+                        isSelected = offer.productId == selectedOffer.productId,
+                        onSelect = { selectedOfferId = offer.productId },
+                    )
                 }
 
                 if (!billingState.statusMessage.isNullOrBlank()) {
@@ -1063,4 +1021,58 @@ fun ProPaywallDialog(
             }
         },
     )
+}
+
+@Composable
+private fun PaywallOfferCard(
+    offer: BillingPlanOffer,
+    isSelected: Boolean,
+    onSelect: () -> Unit,
+) {
+    val titleRes = when (offer.planType) {
+        ProPlanType.YEARLY -> R.string.plan_yearly_title
+        ProPlanType.MONTHLY -> R.string.plan_monthly_title
+        ProPlanType.LIFETIME -> R.string.plan_lifetime_title
+    }
+    Card(
+        shape = RoundedCornerShape(12.dp),
+        border = BorderStroke(
+            width = if (isSelected) 2.dp else 1.dp,
+            color = if (isSelected) {
+                MaterialTheme.colorScheme.primary
+            } else {
+                MaterialTheme.colorScheme.outline.copy(alpha = 0.3f)
+            },
+        ),
+        modifier = Modifier
+            .fillMaxWidth()
+            .clickable(onClick = onSelect)
+            .testTag("plan_${offer.productId}"),
+    ) {
+        Row(
+            modifier = Modifier
+                .fillMaxWidth()
+                .padding(12.dp),
+            horizontalArrangement = Arrangement.SpaceBetween,
+            verticalAlignment = Alignment.CenterVertically,
+        ) {
+            Column {
+                if (offer.planType == ProPlanType.YEARLY) {
+                    Text(
+                        text = stringResource(R.string.plan_yearly_badge),
+                        style = MaterialTheme.typography.labelMedium,
+                        color = MaterialTheme.colorScheme.primary,
+                    )
+                }
+                Text(
+                    text = stringResource(titleRes),
+                    style = MaterialTheme.typography.titleSmall,
+                )
+            }
+            Text(
+                text = offer.formattedPrice,
+                style = TabularMonoMedium.copy(fontWeight = FontWeight.Bold),
+            )
+        }
+    }
 }
