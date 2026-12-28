@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<shortcuts xmlns:android="http://schemas.android.com/apk/res/android">
+    <shortcut
+        android:enabled="true"
+        android:icon="@mipmap/ic_launcher"
+        android:shortcutId="quick_tonnage"
+        android:shortcutLongLabel="@string/shortcut_quick_tonnage_long"
+        android:shortcutShortLabel="@string/shortcut_quick_tonnage_short">
+        <intent
+            android:action="com.northfield.tonpave.SHORTCUT_QUICK_TONNAGE"
+            android:targetClass="com.northfield.tonpave.MainActivity"
+            android:targetPackage="com.northfield.tonpave" />
+    </shortcut>
+    <shortcut
+        android:enabled="true"
+        android:icon="@mipmap/ic_launcher"
+        android:shortcutId="gravel_base_calc"
+        android:shortcutLongLabel="@string/shortcut_gravel_base_long"
+        android:shortcutShortLabel="@string/shortcut_gravel_base_short">
+        <intent
+            android:action="com.northfield.tonpave.SHORTCUT_GRAVEL_BASE"
+            android:targetClass="com.northfield.tonpave.MainActivity"
+            android:targetPackage="com.northfield.tonpave" />
+    </shortcut>
+    <shortcut
+        android:enabled="true"
+        android:icon="@mipmap/ic_launcher"
+        android:shortcutId="new_driveway_bid"
+        android:shortcutLongLabel="@string/shortcut_new_bid_long"
+        android:shortcutShortLabel="@string/shortcut_new_bid_short">
+        <intent
+            android:action="com.northfield.tonpave.SHORTCUT_NEW_BID"
+            android:targetClass="com.northfield.tonpave.MainActivity"
+            android:targetPackage="com.northfield.tonpave" />
+    </shortcut>
+</shortcuts>

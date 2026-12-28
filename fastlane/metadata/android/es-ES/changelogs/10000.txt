@@ -1,0 +1,5 @@
+Versión inicial 1.0.0:
+- Plano de entrada compuesta y capas de asfalto
+- Calculador de densidad HMA y compactación
+- Matriz de camiones volquete
+- Generador PDF y escáner IA de tickets

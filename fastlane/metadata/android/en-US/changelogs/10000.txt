@@ -1,0 +1,5 @@
+Initial release v1.0.0:
+- Interactive composite driveway blueprint & layer-stack canvas
+- Custom HMA quarry density, gravel compaction swell & tack coat calculator
+- 10-ton single-axle vs 20-ton tri-axle haul matrix
+- Offline vector PDF proposal generator & AI scale-ticket scanner (Pro)

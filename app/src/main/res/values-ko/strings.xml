@@ -1,0 +1,206 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">TonPave</string>
+    <string name="app_tagline">아스팔트 톤수, 기층 및 포장 견적기</string>
+
+    <!-- App Shortcuts -->
+    <string name="shortcut_quick_tonnage_short">빠른 톤수</string>
+    <string name="shortcut_quick_tonnage_long">HMA 리프트 톤수 계산기 열기</string>
+    <string name="shortcut_gravel_base_short">골재 기층</string>
+    <string name="shortcut_gravel_base_long">쇄석 보조기층 및 다짐 계산</string>
+    <string name="shortcut_new_bid_short">새 견적</string>
+    <string name="shortcut_new_bid_long">빈 복합 진입로 견적 시작</string>
+
+    <!-- Top Rail & Step Navigation -->
+    <string name="step_geometry">지형</string>
+    <string name="step_layers">레이어 및 혼합물</string>
+    <string name="step_haul">운송 및 비용</string>
+    <string name="step_pdf">실시간 PDF</string>
+    <string name="btn_next_step">다음 단계</string>
+    <string name="btn_prev_step">뒤로</string>
+    <string name="btn_new_bid">새 견적</string>
+    <string name="btn_saved_bids">저장된 견적</string>
+    <string name="btn_settings">설정 &amp; Pro</string>
+    <string name="btn_ai_scan">계량표 / 스케치 스캔</string>
+    <string name="btn_mix_library">플랜트 혼합물</string>
+    <string name="badge_pro">PRO</string>
+    <string name="badge_free">FREE</string>
+
+    <!-- Summary Telemetry Bar -->
+    <string name="metric_total_area">포장 면적</string>
+    <string name="metric_hma_tons">HMA 주문량</string>
+    <string name="metric_gravel_tons">기층 느슨한 상태</string>
+    <string name="metric_client_total">고객 견적가</string>
+    <string name="unit_sqft_format">%.0f sq ft</string>
+    <string name="unit_sqyd_format">%.1f sq yd</string>
+    <string name="unit_sqm_format">%.1f m²</string>
+    <string name="unit_tons_format">%.2f 톤</string>
+    <string name="unit_tonnes_format">%.2f t</string>
+    <string name="unit_inches_format">%.2f 인치</string>
+    <string name="unit_mm_format">%.0f mm</string>
+    <string name="unit_currency_format">$%,.2f</string>
+    <string name="unit_gallons_format">%.1f 갤런</string>
+    <string name="unit_liters_format">%.1f L</string>
+    <string name="unit_ft_format">%.1f ft</string>
+    <string name="unit_m_format">%.1f m</string>
+
+    <!-- Step 1: Composite Driveway Geometry -->
+    <string name="section_project_info">공사 현장 &amp; 고객</string>
+    <string name="label_quote_title">견적 제목</string>
+    <string name="label_client_name">고객 성함</string>
+    <string name="label_client_address">현장 주소</string>
+    <string name="section_geometry_canvas">복합 진입로 도면</string>
+    <string name="canvas_legend_driveway">HMA 표층 영역</string>
+    <string name="canvas_legend_sawcut">절단 이음부</string>
+    <string name="section_segments">진입로 세그먼트</string>
+    <string name="btn_add_straight">직선 구간 추가</string>
+    <string name="btn_add_apron">확장 에이프런 추가</string>
+    <string name="btn_add_turnaround">회전 구역 추가</string>
+    <string name="shape_rectangle">직선 구간</string>
+    <string name="shape_trapezoid_apron">사다리꼴 에이프런</string>
+    <string name="shape_hammerhead">방사형 회전 구역</string>
+    <string name="label_segment_name">구간 이름</string>
+    <string name="label_length_ft">길이 (ft)</string>
+    <string name="label_width_ft">너비 (ft)</string>
+    <string name="label_flare_width_ft">도로 접속부 너비 (ft)</string>
+    <string name="label_turnaround_radius_ft">회전 구역 반경 (ft)</string>
+    <string name="label_length_m">길이 (m)</string>
+    <string name="label_width_m">너비 (m)</string>
+    <string name="label_flare_width_m">도로 접속부 너비 (m)</string>
+    <string name="label_turnaround_radius_m">회전 구역 반경 (m)</string>
+    <string name="toggle_saw_cut">절단 이음부 / 맞대기 이음 포함</string>
+    <string name="label_saw_cut_total">절단 이음부 총 길이</string>
+    <string name="btn_remove_segment">삭제</string>
+    <string name="empty_segments_title">진입로 구간이 없습니다</string>
+    <string name="empty_segments_body">직선 구간, 확장 에이프런 또는 회전 구역을 추가하여 실시간 톤수를 산출하세요.</string>
+
+    <!-- Step 2: Pavement Layer Stack & Quarry Mix -->
+    <string name="section_layer_stack_canvas">다져진 포장 레이어 스택</string>
+    <string name="layer_wearing">표층 코트</string>
+    <string name="layer_binder">HMA 바인더 코스</string>
+    <string name="layer_tack">택 코트 유제</string>
+    <string name="layer_subbase">쇄석 기층</string>
+    <string name="toggle_include_subbase">쇄석 / ABC 보조기층 포함</string>
+    <string name="toggle_include_binder">독립된 바인더 코스 포함</string>
+    <string name="label_wearing_thickness">표층 리프트 두께</string>
+    <string name="label_binder_thickness">바인더 리프트 두께</string>
+    <string name="label_subbase_thickness">쇄석 보조기층 두께</string>
+    <string name="label_hma_density">플랜트 HMA 밀도 (lb/cu ft)</string>
+    <string name="label_gravel_density">골재 밀도 (lb/cu ft)</string>
+    <string name="label_compaction_swell" formatted="false">기층 다짐 팽창 계수 (%)</string>
+    <string name="label_waste_factor" formatted="false">아스팔트 로스율 (%)</string>
+    <string name="label_tack_rate">택 코트 살포율 (gal/sq yd)</string>
+    <string name="summary_compacted_vs_loose">다져진 기층 vs 느슨한 주문량</string>
+    <string name="label_compacted_tons">다져진 기층</string>
+    <string name="label_loose_tons">느슨한 기층 주문량</string>
+    <string name="label_binder_tons">바인더 HMA</string>
+    <string name="label_wearing_tons">표층 HMA</string>
+    <string name="label_tack_gallons">택 코트 유제</string>
+
+    <!-- Step 3: Truck Haul Matrix & Pricing -->
+    <string name="section_truck_matrix">덤프트럭 적재량 매트릭스</string>
+    <string name="truck_single_axle">10톤 단축 트럭</string>
+    <string name="truck_tri_axle">20톤 삼축 트럭</string>
+    <string name="label_loads_count">%d회 운송</string>
+    <string name="label_recommended_haul">권장 운송</string>
+    <string name="section_unit_rates">자재 &amp; 시공 단가</string>
+    <string name="label_hma_rate">HMA 플랜트 단가 ($/ton)</string>
+    <string name="label_gravel_rate">골재 단가 ($/ton)</string>
+    <string name="label_labor_rate">인력 &amp; 페이버 ($/sq ft)</string>
+    <string name="label_mobilization_fee">동원 비용 ($)</string>
+    <string name="label_single_haul_fee">단축 운송비 ($/load)</string>
+    <string name="label_tri_haul_fee">삼축 운송비 ($/load)</string>
+    <string name="label_target_margin" formatted="false">목표 이익률 (%)</string>
+    <string name="label_tax_rate" formatted="false">판매세 (%)</string>
+    <string name="toggle_sealcoat_option">실코트 추가 옵션 제안</string>
+    <string name="section_cost_breakdown">견적 내역 텔레메트리</string>
+    <string name="cost_materials">자재 (HMA + 기층 + 택)</string>
+    <string name="cost_haul">트럭 운송 &amp; 하울링</string>
+    <string name="cost_labor_mob">인력, 장비 &amp; 동원</string>
+    <string name="cost_margin">시공사 마진</string>
+    <string name="cost_tax">예상 세금</string>
+    <string name="cost_sealcoat_addon">옵션 실코트 (60일 양생)</string>
+    <string name="cost_per_sqft">실효 단가 / sq ft</string>
+
+    <!-- Step 4: Live Vector PDF Proposal & Exports -->
+    <string name="section_pdf_preview">실시간 고객 제안서 미리보기</string>
+    <string name="label_warranty_notes">포장 보증 조건</string>
+    <string name="label_drainage_disclaimer">배수 &amp; 노상 면책 조항</string>
+    <string name="btn_export_pdf">브랜드 벡터 PDF 내보내기 (Pro)</string>
+    <string name="btn_share_dispatch">플랜트 배차표 공유</string>
+    <string name="btn_export_csv">CSV 내역 내보내기</string>
+    <string name="btn_save_quote">견적 저장</string>
+    <string name="msg_quote_saved">견적이 로컬에 저장되었습니다</string>
+    <string name="msg_pdf_exported">공유 가능한 PDF 제안서가 준비되었습니다</string>
+    <string name="msg_csv_exported">공유 가능한 CSV 배차표가 준비되었습니다</string>
+    <string name="msg_error_export">내보내기 파일을 생성할 수 없습니다. 다시 시도하세요.</string>
+
+    <!-- Saved Bids & Quarry Mix Library & Analytics -->
+    <string name="title_saved_bids">저장된 포장 견적</string>
+    <string name="empty_saved_bids">저장된 견적이 없습니다. 단계 4에서 '견적 저장'을 눌러 작업을 보관하세요.</string>
+    <string name="btn_load_bid">열기</string>
+    <string name="btn_delete_bid">삭제</string>
+    <string name="confirm_delete_title">견적을 삭제하시겠습니까?</string>
+    <string name="confirm_delete_body">\"%s\"을(를) 이 기기에서 영구적으로 삭제하시겠습니까?</string>
+    <string name="btn_confirm">확인</string>
+    <string name="btn_cancel">취소</string>
+    <string name="title_mix_library">플랜트 혼합물 &amp; 밀도 라이브러리</string>
+    <string name="btn_apply_mix">혼합물 적용</string>
+    <string name="btn_add_custom_mix">현재 값을 커스텀 혼합물로 저장 (Pro)</string>
+    <string name="title_analytics_summary">다중 현장 톤수 &amp; 이익률 텔레메트리</string>
+    
+    <!-- AI Scale-Ticket & Sketch Parser -->
+    <string name="title_ai_scanner">AI 계량표 &amp; 스케치 파서</string>
+    <string name="desc_ai_scanner">플랜트 계량표나 손으로 그린 진입로 스케치 사진을 선택하여 혼합물 밀도, 플랜트 단가, 치수를 자동으로 추출하세요.</string>
+    <string name="btn_pick_photo">갤러리에서 사진 선택</string>
+    <string name="btn_run_sample_scan">샘플 계량표 파싱 실행</string>
+    <string name="btn_apply_ai_result">추출된 사양을 견적에 적용</string>
+    <string name="ai_status_analyzing">Gemini 2.5 Flash로 계량표 및 스케치 분석 중…</string>
+    <string name="ai_status_preview_mode">오프라인 / 미리보기 파서 활성화 (네트워크 및 Firebase 미설정)</string>
+    <string name="ai_error_retry">파싱 재시도</string>
+
+    <!-- Settings, Cloud Sync & Pro Paywall -->
+    <string name="title_settings">시공사 프로필 &amp; 동기화</string>
+    <string name="section_contractor_profile">제안서 브랜딩</string>
+    <string name="label_company_name">회사명</string>
+    <string name="label_company_phone">배차 연락처</string>
+    <string name="label_company_license">건설업 면허 번호</string>
+    <string name="section_appearance">단위 &amp; 디스플레이</string>
+    <string name="label_unit_system">측정 단위계</string>
+    <string name="unit_imperial">미터법 / 영국식 (ft / in / short tons)</string>
+    <string name="unit_metric">미터법 (m / mm / tonnes)</string>
+    <string name="toggle_dynamic_color">Material You 다이내믹 컬러</string>
+    <string name="label_theme_mode">테마 모드</string>
+    <string name="theme_system">시스템 설정</string>
+    <string name="theme_light">라이트</string>
+    <string name="theme_dark">다크</string>
+    <string name="section_cloud_sync">선택적 멀티 디바이스 클라우드 동기화</string>
+    <string name="cloud_sync_signed_out">오프라인 우선 모드가 활성화되었습니다. Google로 로그인하여 기기 간에 견적을 동기화하세요 (Pro).</string>
+    <string name="cloud_sync_signed_in">%s(으)로 로그인됨</string>
+    <string name="btn_google_signin">Google로 로그인</string>
+    <string name="btn_sync_now">지금 견적 동기화</string>
+    <string name="btn_sign_out">로그아웃</string>
+    <string name="section_pro_upgrade">TonPave Pro</string>
+    <string name="btn_open_paywall">TonPave Pro로 업그레이드</string>
+    <string name="toggle_qa_pro_preview">오프라인 / QA Pro 미리보기 모드</string>
+    <string name="paywall_title">상업용 포장 제안서 잠금 해제</string>
+    <string name="paywall_subtitle">현장 측정값을 보증 조건 및 2% 배수 면책 조항이 포함된 고객용 PDF, AI 계량표 파싱, 멀티 디바이스 백업으로 전환하세요.</string>
+    <string name="paywall_feat_pdf">보증 및 배수 면책 조항이 포함된 브랜드 벡터 PDF 제안서</string>
+    <string name="paywall_feat_ai">Gemini 2.5 Flash 플랜트 계량표 및 진입로 스케치 파서</string>
+    <string name="paywall_feat_sync">현장 관리자와 사무실 기기 간의 선택적 암호화 클라우드 동기화</string>
+    <string name="paywall_feat_analytics">커스텀 골재 밀도 라이브러리 &amp; 다중 현장 이익률 텔레메트리</string>
+    <string name="plan_yearly_title">연간 Pro</string>
+    <string name="plan_yearly_badge">최고 가성비</string>
+    <string name="plan_monthly_title">월간 Pro</string>
+    <string name="plan_lifetime_title">평생 Pro</string>
+    <string name="btn_subscribe_format">계속 — %s</string>
+    <string name="btn_restore_purchases">구매 복원</string>
+    <string name="paywall_pro_active">TonPave Pro가 활성화되었습니다</string>
+    <string name="paywall_pending">Google Play의 구매 확인을 기다리는 중…</string>
+    <string name="btn_close">닫기</string>
+
+    <!-- Default Proposal Legal Templates -->
+    <string name="default_quote_title">오크리지 진입로 재포장</string>
+    <string name="default_warranty_notes">일반 승용차 통행 조건 하에서 골재 탈락 또는 기층 침하에 대해 시공 후 12개월간 품질을 보증합니다. 대형 상용차 축중은 제외됩니다.</string>
+    <string name="default_drainage_disclaimer" formatted="false">완공된 포장면은 구조물로부터 2% 이상의 배수 경사를 확보해야 합니다. 1.5% 미만 경사의 노상에 존재하는 기존 고인 물에 대해 시공사는 책임을 지지 않습니다.</string>
+</resources>

@@ -1,0 +1,18 @@
+Estimate asphalt paving tonnage, crushed gravel sub-base compaction, tack coat emulsion, and dump-truck haul loads in seconds—100% offline on the job site.
+
+TonPave is built for paving foremen, driveway contractors, and site estimators who cannot afford tonnage shortages caused by fixed regional HMA densities or missing sub-base swell math.
+
+FREE OFFLINE ESTIMATOR FEATURES:
+• Composite Driveway Blueprint Canvas: Combine straight runs, flared trapezoidal street aprons, and radial hammerhead turnarounds with saw-cut tie-in linear footage.
+• Pavement Layer-Stack Telemetry: Interactive thickness sliders for Wearing Top Coat, HMA Binder Course, Tack Coat emulsion (gal/sq yd), and Crushed Gravel / ABC Sub-Base.
+• Custom Quarry Mix Densities: Adjust Hot Mix Asphalt density (default 145 lb/cu ft) and crushed gravel density (105–135 lb/cu ft) with 15–25% compaction swell factors.
+• Dump Truck Payload Matrix: Compare 10-ton single-axle vs 20-ton tri-axle haul counts and delivery costs instantly.
+• Instant Quarry Dispatch & CSV Export: Share plain-text haul schedules or itemized CSV breakdowns.
+
+TONPAVE PRO COMMERCIAL FEATURES:
+• Branded Vector PDF Proposals: Export client-ready driveway quotes with warranty terms, 2% drainage slope disclaimers, and optional sealcoat packages.
+• AI Scale-Ticket & Sketch Parser: Pick a photo of a quarry weigh ticket or hand-drawn sketch to extract plant rates, densities, and segment dimensions.
+• Multi-Device Cloud Sync: Optional Google Sign-In backup across foreman and office devices.
+• Custom Quarry Mix Library & Multi-Job Telemetry.
+
+Zero ads. Zero forced login. Works offline in Imperial or Metric units.

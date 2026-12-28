@@ -1,0 +1,206 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">TonPave</string>
+    <string name="app_tagline">アスファルト・路盤・舗装見積りアプリ</string>
+
+    <!-- App Shortcuts -->
+    <string name="shortcut_quick_tonnage_short">クイック数量</string>
+    <string name="shortcut_quick_tonnage_long">HMAリフト数量計算機を開く</string>
+    <string name="shortcut_gravel_base_short">砕石路盤</string>
+    <string name="shortcut_gravel_base_long">砕石下層路盤と締固めを計算</string>
+    <string name="shortcut_new_bid_short">新規見積り</string>
+    <string name="shortcut_new_bid_long">空の複合ドライブウェイ見積りを開始</string>
+
+    <!-- Top Rail & Step Navigation -->
+    <string name="step_geometry">形状</string>
+    <string name="step_layers">レイヤー・混合物</string>
+    <string name="step_haul">運搬・費用</string>
+    <string name="step_pdf">ライブPDF</string>
+    <string name="btn_next_step">次のステップ</string>
+    <string name="btn_prev_step">戻る</string>
+    <string name="btn_new_bid">新規見積り</string>
+    <string name="btn_saved_bids">保存済み見積り</string>
+    <string name="btn_settings">設定 &amp; Pro</string>
+    <string name="btn_ai_scan">伝票・スケッチ読取</string>
+    <string name="btn_mix_library">プラント混合物</string>
+    <string name="badge_pro">PRO</string>
+    <string name="badge_free">FREE</string>
+
+    <!-- Summary Telemetry Bar -->
+    <string name="metric_total_area">舗装面積</string>
+    <string name="metric_hma_tons">HMA発注量</string>
+    <string name="metric_gravel_tons">路盤（緩い状態）</string>
+    <string name="metric_client_total">クライアント見積り</string>
+    <string name="unit_sqft_format">%.0f sq ft</string>
+    <string name="unit_sqyd_format">%.1f sq yd</string>
+    <string name="unit_sqm_format">%.1f m²</string>
+    <string name="unit_tons_format">%.2f トン</string>
+    <string name="unit_tonnes_format">%.2f t</string>
+    <string name="unit_inches_format">%.2f インチ</string>
+    <string name="unit_mm_format">%.0f mm</string>
+    <string name="unit_currency_format">$%,.2f</string>
+    <string name="unit_gallons_format">%.1f ガロン</string>
+    <string name="unit_liters_format">%.1f L</string>
+    <string name="unit_ft_format">%.1f ft</string>
+    <string name="unit_m_format">%.1f m</string>
+
+    <!-- Step 1: Composite Driveway Geometry -->
+    <string name="section_project_info">現場 &amp; クライアント</string>
+    <string name="label_quote_title">見積り件名</string>
+    <string name="label_client_name">クライアント名</string>
+    <string name="label_client_address">現場住所</string>
+    <string name="section_geometry_canvas">複合ドライブウェイ図面</string>
+    <string name="canvas_legend_driveway">HMA表層部</string>
+    <string name="canvas_legend_sawcut">切断目地タイイン</string>
+    <string name="section_segments">ドライブウェイ区間</string>
+    <string name="btn_add_straight">直線区間を追加</string>
+    <string name="btn_add_apron">広がりエプロンを追加</string>
+    <string name="btn_add_turnaround">転回所を追加</string>
+    <string name="shape_rectangle">直線区間</string>
+    <string name="shape_trapezoid_apron">台形エプロン</string>
+    <string name="shape_hammerhead">ラジアル転回所</string>
+    <string name="label_segment_name">区間名</string>
+    <string name="label_length_ft">長さ (ft)</string>
+    <string name="label_width_ft">幅 (ft)</string>
+    <string name="label_flare_width_ft">道路接続部幅 (ft)</string>
+    <string name="label_turnaround_radius_ft">転回所半径 (ft)</string>
+    <string name="label_length_m">長さ (m)</string>
+    <string name="label_width_m">幅 (m)</string>
+    <string name="label_flare_width_m">道路接続部幅 (m)</string>
+    <string name="label_turnaround_radius_m">転回所半径 (m)</string>
+    <string name="toggle_saw_cut">切断目地 / バットジョイントを含める</string>
+    <string name="label_saw_cut_total">切断目地総延長</string>
+    <string name="btn_remove_segment">削除</string>
+    <string name="empty_segments_title">ドライブウェイ区間がありません</string>
+    <string name="empty_segments_body">直線、広がりエプロン、または転回所を追加して、ライブ数量を算出します。</string>
+
+    <!-- Step 2: Pavement Layer Stack & Quarry Mix -->
+    <string name="section_layer_stack_canvas">締固め済み舗装レイヤースタック</string>
+    <string name="layer_wearing">表層トップコート</string>
+    <string name="layer_binder">HMAバインダー層</string>
+    <string name="layer_tack">タックコート乳剤</string>
+    <string name="layer_subbase">砕石路盤</string>
+    <string name="toggle_include_subbase">砕石 / ABC下層路盤を含める</string>
+    <string name="toggle_include_binder">独立したバインダー層を含める</string>
+    <string name="label_wearing_thickness">表層リフト厚さ</string>
+    <string name="label_binder_thickness">バインダーリフト厚さ</string>
+    <string name="label_subbase_thickness">砕石下層路盤厚さ</string>
+    <string name="label_hma_density">プラントHMA密度 (lb/cu ft)</string>
+    <string name="label_gravel_density">砕石密度 (lb/cu ft)</string>
+    <string name="label_compaction_swell" formatted="false">路盤締固め膨張係数 (%)</string>
+    <string name="label_waste_factor" formatted="false">アスファルト歩留りロス (%)</string>
+    <string name="label_tack_rate">タックコート散布率 (gal/sq yd)</string>
+    <string name="summary_compacted_vs_loose">締固め路盤 vs 緩い発注量</string>
+    <string name="label_compacted_tons">締固め路盤</string>
+    <string name="label_loose_tons">緩い路盤発注量</string>
+    <string name="label_binder_tons">バインダーHMA</string>
+    <string name="label_wearing_tons">表層HMA</string>
+    <string name="label_tack_gallons">タックコート乳剤</string>
+
+    <!-- Step 3: Truck Haul Matrix & Pricing -->
+    <string name="section_truck_matrix">ダンプトラック積載マトリックス</string>
+    <string name="truck_single_axle">10トン単軸車</string>
+    <string name="truck_tri_axle">20トン3軸車</string>
+    <string name="label_loads_count">%d回運搬</string>
+    <string name="label_recommended_haul">推奨運搬</string>
+    <string name="section_unit_rates">材料 &amp; 施工単価</string>
+    <string name="label_hma_rate">HMAプラント単価 ($/ton)</string>
+    <string name="label_gravel_rate">砕石単価 ($/ton)</string>
+    <string name="label_labor_rate">作業員 &amp; フィニッシャー ($/sq ft)</string>
+    <string name="label_mobilization_fee">動員費用 ($)</string>
+    <string name="label_single_haul_fee">単軸車運搬費 ($/load)</string>
+    <string name="label_tri_haul_fee">3軸車運搬費 ($/load)</string>
+    <string name="label_target_margin" formatted="false">目標利益率 (%)</string>
+    <string name="label_tax_rate" formatted="false">売上税 (%)</string>
+    <string name="toggle_sealcoat_option">シールコート追加オプションを提案</string>
+    <string name="section_cost_breakdown">見積り内訳テレメトリ</string>
+    <string name="cost_materials">材料 (HMA + 路盤 + タック)</string>
+    <string name="cost_haul">運送 &amp; 運搬</string>
+    <string name="cost_labor_mob">労務、重機 &amp; 動員</string>
+    <string name="cost_margin">施工業者利益</string>
+    <string name="cost_tax">推定税額</string>
+    <string name="cost_sealcoat_addon">オプション・シールコート (60日養生)</string>
+    <string name="cost_per_sqft">実効単価 / sq ft</string>
+
+    <!-- Step 4: Live Vector PDF Proposal & Exports -->
+    <string name="section_pdf_preview">ライブ顧客提案書プレビュー</string>
+    <string name="label_warranty_notes">舗装保証条件</string>
+    <string name="label_drainage_disclaimer">排水 &amp; 路床免責事項</string>
+    <string name="btn_export_pdf">ブランド付きPDF出力 (Pro)</string>
+    <string name="btn_share_dispatch">プラント配車票を共有</string>
+    <string name="btn_export_csv">CSV内訳を出力</string>
+    <string name="btn_save_quote">見積りを保存</string>
+    <string name="msg_quote_saved">見積りをローカルに保存しました</string>
+    <string name="msg_pdf_exported">共有可能なPDF提案書の準備ができました</string>
+    <string name="msg_csv_exported">共有可能なCSV配車票の準備ができました</string>
+    <string name="msg_error_export">エクスポートファイルを生成できませんでした。再試行してください。</string>
+
+    <!-- Saved Bids & Quarry Mix Library & Analytics -->
+    <string name="title_saved_bids">保存済み舗装見積り</string>
+    <string name="empty_saved_bids">保存された見積りはありません。ステップ4で「見積りを保存」をタップしてジョブをアーカイブしてください。</string>
+    <string name="btn_load_bid">開く</string>
+    <string name="btn_delete_bid">削除</string>
+    <string name="confirm_delete_title">見積りを削除しますか？</string>
+    <string name="confirm_delete_body">\"%s\" をこのデバイスから完全に削除しますか？</string>
+    <string name="btn_confirm">確認</string>
+    <string name="btn_cancel">キャンセル</string>
+    <string name="title_mix_library">プラント混合物 &amp; 密度ライブラリ</string>
+    <string name="btn_apply_mix">混合物を適用</string>
+    <string name="btn_add_custom_mix">現在値をカスタム混合物として保存 (Pro)</string>
+    <string name="title_analytics_summary">複数現場の数量 &amp; 利益率テレメトリ</string>
+    
+    <!-- AI Scale-Ticket & Sketch Parser -->
+    <string name="title_ai_scanner">AI計量伝票 &amp; スケッチパーサー</string>
+    <string name="desc_ai_scanner">プラント計量伝票または手描きドライブウェイの写真を撮影・選択して、混合物密度、プラント単価、寸法を自動抽出します。</string>
+    <string name="btn_pick_photo">ギャラリーから写真を選択</string>
+    <string name="btn_run_sample_scan">サンプル伝票の解析を実行</string>
+    <string name="btn_apply_ai_result">抽出仕様を見積りに適用</string>
+    <string name="ai_status_analyzing">Gemini 2.5 Flashで計量伝票とスケッチを解析中…</string>
+    <string name="ai_status_preview_mode">オフライン / プレビューパーサー有効 (ネットワーク・Firebase未設定)</string>
+    <string name="ai_error_retry">解析を再試行</string>
+
+    <!-- Settings, Cloud Sync & Pro Paywall -->
+    <string name="title_settings">施工業者プロフィール &amp; 同期</string>
+    <string name="section_contractor_profile">提案書ブランディング</string>
+    <string name="label_company_name">会社名</string>
+    <string name="label_company_phone">配車連絡先電話番号</string>
+    <string name="label_company_license">建設業許可番号</string>
+    <string name="section_appearance">単位 &amp; 表示</string>
+    <string name="label_unit_system">測定単位系</string>
+    <string name="unit_imperial">帝国単位 (ft / インチ / ショートトン)</string>
+    <string name="unit_metric">メートル法 (m / mm / トン)</string>
+    <string name="toggle_dynamic_color">Material You ダイナミックカラー</string>
+    <string name="label_theme_mode">テーマモード</string>
+    <string name="theme_system">システム設定</string>
+    <string name="theme_light">ライト</string>
+    <string name="theme_dark">ダーク</string>
+    <string name="section_cloud_sync">オプションのマルチデバイスクラウド同期</string>
+    <string name="cloud_sync_signed_out">オフラインファーストモード有効。Googleでサインインすると、デバイス間で同期できます (Pro)。</string>
+    <string name="cloud_sync_signed_in">%s としてサインイン中</string>
+    <string name="btn_google_signin">Googleでサインイン</string>
+    <string name="btn_sync_now">今すぐ見積りを同期</string>
+    <string name="btn_sign_out">サインアウト</string>
+    <string name="section_pro_upgrade">TonPave Pro</string>
+    <string name="btn_open_paywall">TonPave Proにアップグレード</string>
+    <string name="toggle_qa_pro_preview">オフライン / QA Proプレビューモード</string>
+    <string name="paywall_title">商業舗装提案書のロックを解除</string>
+    <string name="paywall_subtitle">現場の測定値を、保証書・排水免責事項付きの顧客用PDF、AI計量伝票解析、マルチデバイスバックアップに変換します。</string>
+    <string name="paywall_feat_pdf">保証・排水免責事項付きブランドベクトルPDF提案書</string>
+    <string name="paywall_feat_ai">Gemini 2.5 Flash プラント計量伝票・手描きスケッチパーサー</string>
+    <string name="paywall_feat_sync">現場監督・オフィス端末間のオプション暗号化クラウド同期</string>
+    <string name="paywall_feat_analytics">カスタムプラント密度ライブラリ &amp; 複数現場の利益率テレメトリ</string>
+    <string name="plan_yearly_title">年間Pro</string>
+    <string name="plan_yearly_badge">ベストバリュー</string>
+    <string name="plan_monthly_title">月間Pro</string>
+    <string name="plan_lifetime_title">永久Pro</string>
+    <string name="btn_subscribe_format">続行 — %s</string>
+    <string name="btn_restore_purchases">購入を復元</string>
+    <string name="paywall_pro_active">TonPave Proは有効です</string>
+    <string name="paywall_pending">Google Playからの購入確認を待っています…</string>
+    <string name="btn_close">閉じる</string>
+
+    <!-- Default Proposal Legal Templates -->
+    <string name="default_quote_title">オークリッジ ドライブウェイ再舗装</string>
+    <string name="default_warranty_notes">通常の乗用車通行における骨材脱落や路盤沈下に対し、施工後12ヶ月間 workmanship を保証します。大型商用車の軸重は対象外です。</string>
+    <string name="default_drainage_disclaimer" formatted="false">仕上り舗装面は構造物から2%以上の勾配を確保する必要があります。1.5%未満の勾配の路床における既存の水たまりについて、施工業者は責任を負いません。</string>
+</resources>

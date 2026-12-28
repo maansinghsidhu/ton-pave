@@ -1,0 +1,18 @@
+Hitung tonase pengaspalan jalan, pemadatan sub-base kerikil pecah, emulsi perekat, dan beban angkut truk dump dalam hitungan detik—100% offline di lokasi kerja.
+
+TonPave dibuat untuk foreman pengaspalan, kontraktor jalan masuk, dan estimator lapangan yang tidak boleh mengalami kekurangan tonase akibat densitas aspal regional yang kaku atau perhitungan pemuaian sub-base yang terlewat.
+
+FITUR ESTIMATOR OFFLINE GRATIS:
+• Kanvas Denah Jalan Masuk Komposit: Gabungkan jalur lurus, apron jalan trapezium melebar, dan area putar radial dengan panjang potongan gergaji.
+• Telemetri Tumpukan Lapisan Perkerasan: Geser ketebalan untuk Lapis Permukaan, Lapis Pengikat HMA, emulsi Perekat (gal/sq yd), dan Sub-Base Kerikil Pecah/ABC.
+• Densitas Campuran Quarry Kustom: Sesuaikan densitas HMA (default 145 lb/cu ft) dan densitas kerikil (105–135 lb/cu ft) dengan faktor pemuaian 15–25%.
+• Matriks Muatan Truk Dump: Bandingkan jumlah muatan dan biaya pengiriman truk gandar tunggal 10 ton vs gandar tiga 20 ton secara berdampingan.
+• Pengiriman Quarry Instan & Ekspor CSV: Bagikan jadwal pengangkutan teks atau rincian CSV.
+
+FITUR KOMERSIAL TONPAVE PRO:
+• Proposal PDF Vektor Bermerek: Ekspor penawaran jalan masuk siap klien dengan ketentuan garansi, sanggahan kemiringan drainase 2%, dan paket sealcoat opsional.
+• Parser Tiket Timbangan & Sketsa AI: Pilih foto tiket timbangan pabrik atau sketsa tangan menggunakan Android Photo Picker untuk mengekstrak tarif dan dimensi.
+• Cloud Sync Multi-Perangkat Opsional: Cadangan masuk Google di perangkat pengawas dan kantor.
+• Pustaka Densitas Quarry Kustom & Telemetri Multi-Pekerjaan.
+
+Tanpa iklan. Tanpa login wajib. Bekerja offline dalam unit Imperial atau Metrik.

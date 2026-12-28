@@ -1,0 +1,5 @@
+Sürüm 1.0.0:
+- İnteraktif kompozit garaj yolu ve tabaka istifi
+- HMA ocak yoğunluğu ve çakıl sıkıştırma hesaplayıcı
+- Tek dingil ve üç dingil nakliye matrisi
+- Çevrimdışı PDF teklif ve AI fiş tarayıcı (Pro)

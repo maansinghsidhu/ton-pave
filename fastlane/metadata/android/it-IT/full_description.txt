@@ -1,0 +1,10 @@
+TonPave è l'applicazione professionale per impresari stradali, capocantieri e geometri che necessitano di calcolare con precisione millimetrica il tonnellaggio di asfalto (HMA), la compattazione di sottofondi in pietrisco, le emulsioni di attacco e i viaggi dei camion ribaltabili direttamente in cantiere, 100% offline.
+
+CARATTERISTICHE PRINCIPALI:
+• Piano di pavimentazione composito: Unisci tratti rettilinei, svasature d'imbocco e tornanti con metriche di taglio sega.
+• Strati di pavimentazione compattati: Gestisci spessori di tappeto d'usura, binder, emulsione e fondazione.
+• Densità di cava personalizzabili: Regola le densità dell'asfalto e i fattori di costipamento.
+• Matrice di carico autocarri: Confronta camion a 2 assi (10t) rispetto a 3 o 4 assi (20t) all'istante.
+• Preventivi PDF professionali e scanner IA per bolle di pesa (Pro).
+
+Senza pubblicità. Senza registrazione obbligatoria. Funziona offline in unità imperiali o metriche.

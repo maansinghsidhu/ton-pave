@@ -1,0 +1,5 @@
+Erste Version 1.0.0:
+- Einfahrtsplan und Asphaltschichten
+- HMA-Dichte- und Verdichtungsrechner
+- LKW-Frachtmatrix
+- PDF-Angebotsersteller und KI-Scanner

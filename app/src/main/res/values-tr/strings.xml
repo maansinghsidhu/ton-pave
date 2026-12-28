@@ -1,0 +1,206 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">TonPave</string>
+    <string name="app_tagline">Asfalt Tonaj, Temel ve Kaplama Teklifi</string>
+
+    <!-- App Shortcuts -->
+    <string name="shortcut_quick_tonnage_short">Hızlı Tonaj</string>
+    <string name="shortcut_quick_tonnage_long">HMA tabaka tonaj hesaplayıcıyı aç</string>
+    <string name="shortcut_gravel_base_short">Çakıl Temel</string>
+    <string name="shortcut_gravel_base_long">Kırmataş alt temel ve sıkıştırma hesapla</string>
+    <string name="shortcut_new_bid_short">Yeni Garaj Yolu</string>
+    <string name="shortcut_new_bid_long">Boş karma garaj yolu teklifi başlat</string>
+
+    <!-- Top Rail & Step Navigation -->
+    <string name="step_geometry">Geometri</string>
+    <string name="step_layers">Katman ve Karışım</string>
+    <string name="step_haul">Nakliye ve Maliyet</string>
+    <string name="step_pdf">Canlı PDF</string>
+    <string name="btn_next_step">Sonraki Adım</string>
+    <string name="btn_prev_step">Geri</string>
+    <string name="btn_new_bid">Yeni Teklif</string>
+    <string name="btn_saved_bids">Kayıtlı Teklifler</string>
+    <string name="btn_settings">Ayarlar ve Pro</string>
+    <string name="btn_ai_scan">Fiş / Çizim Tara</string>
+    <string name="btn_mix_library">Ocak Karışımları</string>
+    <string name="badge_pro">PRO</string>
+    <string name="badge_free">ÜCRETSİZ</string>
+
+    <!-- Summary Telemetry Bar -->
+    <string name="metric_total_area">Kaplama Alanı</string>
+    <string name="metric_hma_tons">HMA Siparişi</string>
+    <string name="metric_gravel_tons">Gevşek Temel</string>
+    <string name="metric_client_total">Müşteri Teklifi</string>
+    <string name="unit_sqft_format">%.0f sq ft</string>
+    <string name="unit_sqyd_format">%.1f sq yd</string>
+    <string name="unit_sqm_format">%.1f m²</string>
+    <string name="unit_tons_format">%.2f ton</string>
+    <string name="unit_tonnes_format">%.2f t</string>
+    <string name="unit_inches_format">%.2f inç</string>
+    <string name="unit_mm_format">%.0f mm</string>
+    <string name="unit_currency_format">$%,.2f</string>
+    <string name="unit_gallons_format">%.1f gal</string>
+    <string name="unit_liters_format">%.1f L</string>
+    <string name="unit_ft_format">%.1f ft</string>
+    <string name="unit_m_format">%.1f m</string>
+
+    <!-- Step 1: Composite Driveway Geometry -->
+    <string name="section_project_info">Şantiye ve Müşteri</string>
+    <string name="label_quote_title">Teklif Başlığı</string>
+    <string name="label_client_name">Müşteri Adı</string>
+    <string name="label_client_address">Şantiye Adresi</string>
+    <string name="section_geometry_canvas">Karma Garaj Yolu Planı</string>
+    <string name="canvas_legend_driveway">HMA Aşınma Alanı</string>
+    <string name="canvas_legend_sawcut">Testere Kesim Derzi</string>
+    <string name="section_segments">Garaj Yolu Bölümleri</string>
+    <string name="btn_add_straight">Düz Bölüm Ekle</string>
+    <string name="btn_add_apron">Genişleyen Giriş Ekle</string>
+    <string name="btn_add_turnaround">Dönüş Alanı Ekle</string>
+    <string name="shape_rectangle">Düz Hat</string>
+    <string name="shape_trapezoid_apron">Yamuk Giriş</string>
+    <string name="shape_hammerhead">Dairesel Dönüş</string>
+    <string name="label_segment_name">Bölüm Adı</string>
+    <string name="label_length_ft">Uzunluk (ft)</string>
+    <string name="label_width_ft">Genişlik (ft)</string>
+    <string name="label_flare_width_ft">Cadde Açılım Genişliği (ft)</string>
+    <string name="label_turnaround_radius_ft">Dönüş Yarıçapı (ft)</string>
+    <string name="label_length_m">Uzunluk (m)</string>
+    <string name="label_width_m">Genişlik (m)</string>
+    <string name="label_flare_width_m">Cadde Açılım Genişliği (m)</string>
+    <string name="label_turnaround_radius_m">Dönüş Yarıçapı (m)</string>
+    <string name="toggle_saw_cut">Testere Kesimi / Ek Derz Dahil Et</string>
+    <string name="label_saw_cut_total">Testere Kesim Uzunluğu</string>
+    <string name="btn_remove_segment">Kaldır</string>
+    <string name="empty_segments_title">Henüz Yol Bölümü Yok</string>
+    <string name="empty_segments_body">Canlı tonaj hesaplamak için düz hat, genişleyen giriş veya dönüş alanı ekleyin.</string>
+
+    <!-- Step 2: Pavement Layer Stack & Quarry Mix -->
+    <string name="section_layer_stack_canvas">Sıkıştırılmış Kaplama Katman Yığını</string>
+    <string name="layer_wearing">Aşınma Üst Tabakası</string>
+    <string name="layer_binder">HMA Binder Tabakası</string>
+    <string name="layer_tack">Yapıştırma Emülsiyonu</string>
+    <string name="layer_subbase">Kırmataş Çakıl Temel</string>
+    <string name="toggle_include_subbase">Kırmataş / ABC Alt Temel Dahil Et</string>
+    <string name="toggle_include_binder">Ayrı Binder Tabakası Dahil Et</string>
+    <string name="label_wearing_thickness">Aşınma Tabakası Kalınlığı</string>
+    <string name="label_binder_thickness">Binder Tabakası Kalınlığı</string>
+    <string name="label_subbase_thickness">Çakıl Alt Temel Kalınlığı</string>
+    <string name="label_hma_density">Plent HMA Yoğunluğu (lb/cu ft)</string>
+    <string name="label_gravel_density">Çakıl Yoğunluğu (lb/cu ft)</string>
+    <string name="label_compaction_swell" formatted="false">Temel Sıkışma Kabarma Faktörü (%)</string>
+    <string name="label_waste_factor" formatted="false">Asfalt Fire Oranı (%)</string>
+    <string name="label_tack_rate">Yapıştırma Oranı (gal/sq yd)</string>
+    <string name="summary_compacted_vs_loose">Sıkıştırılmış vs Gevşek Temel Siparişi</string>
+    <string name="label_compacted_tons">Sıkıştırılmış Temel</string>
+    <string name="label_loose_tons">Gevşek Temel Siparişi</string>
+    <string name="label_binder_tons">Binder HMA</string>
+    <string name="label_wearing_tons">Aşınma HMA</string>
+    <string name="label_tack_gallons">Yapıştırma Emülsiyonu</string>
+
+    <!-- Step 3: Truck Haul Matrix & Pricing -->
+    <string name="section_truck_matrix">Damperli Kamyon Yük Matrisi</string>
+    <string name="truck_single_axle">10-Ton Tek Dingil</string>
+    <string name="truck_tri_axle">20-Ton Üç Dingil</string>
+    <string name="label_loads_count">%d sefer</string>
+    <string name="label_recommended_haul">Önerilen Nakliye</string>
+    <string name="section_unit_rates">Malzeme ve Ekip Fiyatlandırması</string>
+    <string name="label_hma_rate">HMA Plent Fiyatı ($/ton)</string>
+    <string name="label_gravel_rate">Çakıl Fiyatı ($/ton)</string>
+    <string name="label_labor_rate">Ekip ve Finişer ($/sq ft)</string>
+    <string name="label_mobilization_fee">Mobilizasyon Ücreti ($)</string>
+    <string name="label_single_haul_fee">Tek Dingil Nakliye ($/sefer)</string>
+    <string name="label_tri_haul_fee">Üç Dingil Nakliye ($/sefer)</string>
+    <string name="label_target_margin" formatted="false">Hedef Kâr Marjı (%)</string>
+    <string name="label_tax_rate" formatted="false">Satış Vergisi (%)</string>
+    <string name="toggle_sealcoat_option">İsteğe Bağlı Yüzey Koruma Paketi Sun</string>
+    <string name="section_cost_breakdown">Teklif Maliyet Dökümü</string>
+    <string name="cost_materials">Malzemeler (HMA + Temel + Emülsiyon)</string>
+    <string name="cost_haul">Kamyon ve Nakliye</string>
+    <string name="cost_labor_mob">İşçilik, Ekipman ve Kurulum</string>
+    <string name="cost_margin">Müteahhit Kârı</string>
+    <string name="cost_tax">Tahmini Vergi</string>
+    <string name="cost_sealcoat_addon">İsteğe Bağlı Kaplama Koruyucu (60 Gün)</string>
+    <string name="cost_per_sqft">Birim Fiyat / sq ft</string>
+
+    <!-- Step 4: Live Vector PDF Proposal & Exports -->
+    <string name="section_pdf_preview">Canlı Müşteri Teklifi Önizleme</string>
+    <string name="label_warranty_notes">Kaplama Garanti Şartları</string>
+    <string name="label_drainage_disclaimer">Drenaj ve Zemin Sorumluluk Reddi</string>
+    <string name="btn_export_pdf">Markalı PDF Dışa Aktar (Pro)</string>
+    <string name="btn_share_dispatch">Ocak Sevkiyatını Paylaş</string>
+    <string name="btn_export_csv">CSV Dökümü Dışa Aktar</string>
+    <string name="btn_save_quote">Teklifi Kaydet</string>
+    <string name="msg_quote_saved">Teklif cihaza kaydedildi</string>
+    <string name="msg_pdf_exported">PDF teklifi paylaşıma hazır</string>
+    <string name="msg_csv_exported">CSV sevkiyatı paylaşıma hazır</string>
+    <string name="msg_error_export">Dışa aktarma dosyası oluşturulamadı. Tekrar deneyin.</string>
+
+    <!-- Saved Bids & Quarry Mix Library & Analytics -->
+    <string name="title_saved_bids">Kayıtlı Asfalt Teklifleri</string>
+    <string name="empty_saved_bids">Henüz kayıtlı teklif yok. İşleri arşivlemek için Adım 4\'te Teklifi Kaydet\'e dokunun.</string>
+    <string name="btn_load_bid">Aç</string>
+    <string name="btn_delete_bid">Sil</string>
+    <string name="confirm_delete_title">Teklif Silinsin mi?</string>
+    <string name="confirm_delete_body">\"%s\" bu cihazdan kalıcı olarak kaldırılsın mı?</string>
+    <string name="btn_confirm">Onayla</string>
+    <string name="btn_cancel">İptal</string>
+    <string name="title_mix_library">Ocak Karışımı ve Yoğunluk Kütüphanesi</string>
+    <string name="btn_apply_mix">Karışımı Uygula</string>
+    <string name="btn_add_custom_mix">Mevcut Karışımı Özel Kaydet (Pro)</string>
+    <string name="title_analytics_summary">Çoklu İş Tonaj ve Kâr Telemetrisi</string>
+
+    <!-- AI Scale-Ticket & Sketch Parser -->
+    <string name="title_ai_scanner">AI Kantar Fişi ve Çizim Tarayıcı</string>
+    <string name="desc_ai_scanner">Karışım yoğunluğunu, plent fiyatlarını ve bölüm ölçülerini çıkarmak için kantar fişi veya el çizimi fotoğrafı seçin.</string>
+    <string name="btn_pick_photo">Galeriden Fotoğraf Seç</string>
+    <string name="btn_run_sample_scan">Örnek Fiş Tarama Çalıştır</string>
+    <string name="btn_apply_ai_result">Çıkarılan Özellikleri Teklife Uygula</string>
+    <string name="ai_status_analyzing">Kantar fişi ve çizim Gemini 2.5 Flash ile analiz ediliyor…</string>
+    <string name="ai_status_preview_mode">Çevrimdışı / önizleme ayrıştırıcı etkin</string>
+    <string name="ai_error_retry">Yeniden Tara</string>
+
+    <!-- Settings, Cloud Sync & Pro Paywall -->
+    <string name="title_settings">Müteahhit Profili ve Senkronizasyon</string>
+    <string name="section_contractor_profile">Teklif Markalaması</string>
+    <string name="label_company_name">Şirket Adı</string>
+    <string name="label_company_phone">Sevkiyat Telefonu</string>
+    <string name="label_company_license">Müteahhit Lisans No</string>
+    <string name="section_appearance">Birimler ve Görünüm</string>
+    <string name="label_unit_system">Ölçü Sistemi</string>
+    <string name="unit_imperial">İngiliz (ft / inç / kısa ton)</string>
+    <string name="unit_metric">Metrik (m / mm / ton)</string>
+    <string name="toggle_dynamic_color">Material You Dinamik Renk</string>
+    <string name="label_theme_mode">Tema Modu</string>
+    <string name="theme_system">Sistem</string>
+    <string name="theme_light">Açık</string>
+    <string name="theme_dark">Koyu</string>
+    <string name="section_cloud_sync">İsteğe Bağlı Bulut Senkronizasyonu</string>
+    <string name="cloud_sync_signed_out">Çevrimdışı mod etkin. Cihazlar arasında yedekleme için Google ile oturum açın (Pro).</string>
+    <string name="cloud_sync_signed_in">%s olarak oturum açıldı</string>
+    <string name="btn_google_signin">Google ile Oturum Aç</string>
+    <string name="btn_sync_now">Teklifleri Şimdi Eşitle</string>
+    <string name="btn_sign_out">Oturumu Kapat</string>
+    <string name="section_pro_upgrade">TonPave Pro</string>
+    <string name="btn_open_paywall">TonPave Pro\'ya Yükselt</string>
+    <string name="toggle_qa_pro_preview">Çevrimdışı / QA Pro Önizleme Modu</string>
+    <string name="paywall_title">Ticari Asfalt Tekliflerinin Kilidini Açın</string>
+    <string name="paywall_subtitle">Saha ölçümlerini imzalı PDF tekliflere, AI kantar fişi taramalarına ve bulut yedeklere dönüştürün.</string>
+    <string name="paywall_feat_pdf">Garanti ve drenaj şartlı markalı vektör PDF teklifleri</string>
+    <string name="paywall_feat_ai">Gemini 2.5 Flash plent kantar fişi ve garaj çizimi ayrıştırıcı</string>
+    <string name="paywall_feat_sync">Şantiye ve ofis cihazları arasında şifreli bulut senkronizasyonu</string>
+    <string name="paywall_feat_analytics">Özel ocak yoğunluk kütüphanesi ve çoklu iş kâr telemetrisi</string>
+    <string name="plan_yearly_title">Yıllık Pro</string>
+    <string name="plan_yearly_badge">EN İYİ DEĞER</string>
+    <string name="plan_monthly_title">Aylık Pro</string>
+    <string name="plan_lifetime_title">Ömür Boyu Pro</string>
+    <string name="btn_subscribe_format">Devam Et — %s</string>
+    <string name="btn_restore_purchases">Satın Alımları Geri Yükle</string>
+    <string name="paywall_pro_active">TonPave Pro Etkin</string>
+    <string name="paywall_pending">Satın alma Google Play onayı bekliyor…</string>
+    <string name="btn_close">Kapat</string>
+
+    <!-- Default Proposal Legal Templates -->
+    <string name="default_quote_title">Oak Ridge Garaj Yolu Yenileme</string>
+    <string name="default_warranty_notes">Normal binek araç trafiği altında dağılma veya temel oturmasına karşı 12 ay işçilik garantisi. Ağır ticari dingil yükleri hariçtir.</string>
+    <string name="default_drainage_disclaimer" formatted="false">Kaplama yüzeyi yapılardan uzağa en az %2 pozitif eğim gerektirir. %1.5 altı eğimdeki mevcut su birikintilerinden yüklenici sorumlu değildir.</string>
+</resources>

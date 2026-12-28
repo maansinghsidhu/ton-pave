@@ -1,0 +1,206 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">TonPave</string>
+    <string name="app_tagline">Asphalt Tonnage, Base &amp; Paving Quoter</string>
+
+    <!-- App Shortcuts -->
+    <string name="shortcut_quick_tonnage_short">Quick Tonnage</string>
+    <string name="shortcut_quick_tonnage_long">Open HMA lift tonnage calculator</string>
+    <string name="shortcut_gravel_base_short">Gravel Base</string>
+    <string name="shortcut_gravel_base_long">Calculate crushed stone sub-base &amp; compaction</string>
+    <string name="shortcut_new_bid_short">New Driveway Bid</string>
+    <string name="shortcut_new_bid_long">Start a blank composite driveway bid</string>
+
+    <!-- Top Rail & Step Navigation -->
+    <string name="step_geometry">Geometry</string>
+    <string name="step_layers">Layers &amp; Mix</string>
+    <string name="step_haul">Haul &amp; Cost</string>
+    <string name="step_pdf">Live PDF</string>
+    <string name="btn_next_step">Next Step</string>
+    <string name="btn_prev_step">Back</string>
+    <string name="btn_new_bid">New Bid</string>
+    <string name="btn_saved_bids">Saved Bids</string>
+    <string name="btn_settings">Settings &amp; Pro</string>
+    <string name="btn_ai_scan">Scan Ticket / Sketch</string>
+    <string name="btn_mix_library">Quarry Mixes</string>
+    <string name="badge_pro">PRO</string>
+    <string name="badge_free">FREE</string>
+
+    <!-- Summary Telemetry Bar -->
+    <string name="metric_total_area">Paved Area</string>
+    <string name="metric_hma_tons">HMA Order</string>
+    <string name="metric_gravel_tons">Base Loose</string>
+    <string name="metric_client_total">Client Bid</string>
+    <string name="unit_sqft_format">%.0f sq ft</string>
+    <string name="unit_sqyd_format">%.1f sq yd</string>
+    <string name="unit_sqm_format">%.1f m²</string>
+    <string name="unit_tons_format">%.2f tons</string>
+    <string name="unit_tonnes_format">%.2f t</string>
+    <string name="unit_inches_format">%.2f in</string>
+    <string name="unit_mm_format">%.0f mm</string>
+    <string name="unit_currency_format">$%,.2f</string>
+    <string name="unit_gallons_format">%.1f gal</string>
+    <string name="unit_liters_format">%.1f L</string>
+    <string name="unit_ft_format">%.1f ft</string>
+    <string name="unit_m_format">%.1f m</string>
+
+    <!-- Step 1: Composite Driveway Geometry -->
+    <string name="section_project_info">Job Site &amp; Client</string>
+    <string name="label_quote_title">Bid Title</string>
+    <string name="label_client_name">Client Name</string>
+    <string name="label_client_address">Job Site Address</string>
+    <string name="section_geometry_canvas">Composite Driveway Blueprint</string>
+    <string name="canvas_legend_driveway">HMA Wearing Area</string>
+    <string name="canvas_legend_sawcut">Saw-Cut Tie-In</string>
+    <string name="section_segments">Driveway Segments</string>
+    <string name="btn_add_straight">Add Straight Run</string>
+    <string name="btn_add_apron">Add Flared Apron</string>
+    <string name="btn_add_turnaround">Add Turnaround</string>
+    <string name="shape_rectangle">Straight Run</string>
+    <string name="shape_trapezoid_apron">Trapezoid Apron</string>
+    <string name="shape_hammerhead">Radial Turnaround</string>
+    <string name="label_segment_name">Segment Name</string>
+    <string name="label_length_ft">Length (ft)</string>
+    <string name="label_width_ft">Width (ft)</string>
+    <string name="label_flare_width_ft">Street Flare Width (ft)</string>
+    <string name="label_turnaround_radius_ft">Turnaround Radius (ft)</string>
+    <string name="label_length_m">Length (m)</string>
+    <string name="label_width_m">Width (m)</string>
+    <string name="label_flare_width_m">Street Flare Width (m)</string>
+    <string name="label_turnaround_radius_m">Turnaround Radius (m)</string>
+    <string name="toggle_saw_cut">Include Saw-Cut / Butt-Joint</string>
+    <string name="label_saw_cut_total">Saw-Cut Linear Footage</string>
+    <string name="btn_remove_segment">Remove</string>
+    <string name="empty_segments_title">No Driveway Segments Yet</string>
+    <string name="empty_segments_body">Add a straight run, flared street apron, or turnaround to generate live tonnage.</string>
+
+    <!-- Step 2: Pavement Layer Stack & Quarry Mix -->
+    <string name="section_layer_stack_canvas">Compacted Pavement Layer Stack</string>
+    <string name="layer_wearing">Wearing Top Coat</string>
+    <string name="layer_binder">HMA Binder Course</string>
+    <string name="layer_tack">Tack Coat Emulsion</string>
+    <string name="layer_subbase">Crushed Gravel Base</string>
+    <string name="toggle_include_subbase">Include Crushed Gravel / ABC Sub-Base</string>
+    <string name="toggle_include_binder">Include Separate Binder Course</string>
+    <string name="label_wearing_thickness">Wearing Lift Thickness</string>
+    <string name="label_binder_thickness">Binder Lift Thickness</string>
+    <string name="label_subbase_thickness">Gravel Sub-Base Thickness</string>
+    <string name="label_hma_density">Plant HMA Density (lb/cu ft)</string>
+    <string name="label_gravel_density">Gravel Density (lb/cu ft)</string>
+    <string name="label_compaction_swell" formatted="false">Base Compaction Swell Factor (%)</string>
+    <string name="label_waste_factor" formatted="false">Asphalt Yield Waste (%)</string>
+    <string name="label_tack_rate">Tack Coat Rate (gal/sq yd)</string>
+    <string name="summary_compacted_vs_loose">Compacted Base vs Loose Order</string>
+    <string name="label_compacted_tons">Compacted Base</string>
+    <string name="label_loose_tons">Loose Base Order</string>
+    <string name="label_binder_tons">Binder HMA</string>
+    <string name="label_wearing_tons">Wearing HMA</string>
+    <string name="label_tack_gallons">Tack Coat Emulsion</string>
+
+    <!-- Step 3: Truck Haul Matrix & Pricing -->
+    <string name="section_truck_matrix">Dump Truck Payload Matrix</string>
+    <string name="truck_single_axle">10-Ton Single Axle</string>
+    <string name="truck_tri_axle">20-Ton Tri-Axle</string>
+    <string name="label_loads_count">%d loads</string>
+    <string name="label_recommended_haul">Recommended Haul</string>
+    <string name="section_unit_rates">Material &amp; Crew Pricing</string>
+    <string name="label_hma_rate">HMA Plant Rate ($/ton)</string>
+    <string name="label_gravel_rate">Gravel Rate ($/ton)</string>
+    <string name="label_labor_rate">Crew &amp; Paver ($/sq ft)</string>
+    <string name="label_mobilization_fee">Mobilization Fee ($)</string>
+    <string name="label_single_haul_fee">Single-Axle Haul ($/load)</string>
+    <string name="label_tri_haul_fee">Tri-Axle Haul ($/load)</string>
+    <string name="label_target_margin" formatted="false">Target Margin (%)</string>
+    <string name="label_tax_rate" formatted="false">Sales Tax (%)</string>
+    <string name="toggle_sealcoat_option">Offer Optional Sealcoat Add-On</string>
+    <string name="section_cost_breakdown">Bid Telemetry Breakdown</string>
+    <string name="cost_materials">Materials (HMA + Base + Tack)</string>
+    <string name="cost_haul">Trucking &amp; Haulage</string>
+    <string name="cost_labor_mob">Labor, Equipment &amp; Mob</string>
+    <string name="cost_margin">Contractor Margin</string>
+    <string name="cost_tax">Estimated Tax</string>
+    <string name="cost_sealcoat_addon">Optional Sealcoat (60-Day Cure)</string>
+    <string name="cost_per_sqft">Effective Price / sq ft</string>
+
+    <!-- Step 4: Live Vector PDF Proposal & Exports -->
+    <string name="section_pdf_preview">Live Client Proposal Preview</string>
+    <string name="label_warranty_notes">Paving Warranty Terms</string>
+    <string name="label_drainage_disclaimer">Drainage &amp; Subgrade Disclaimer</string>
+    <string name="btn_export_pdf">Export Branded PDF (Pro)</string>
+    <string name="btn_share_dispatch">Share Quarry Dispatch</string>
+    <string name="btn_export_csv">Export CSV Breakdown</string>
+    <string name="btn_save_quote">Save Bid</string>
+    <string name="msg_quote_saved">Bid saved locally</string>
+    <string name="msg_pdf_exported">PDF proposal ready to share</string>
+    <string name="msg_csv_exported">CSV dispatch ready to share</string>
+    <string name="msg_error_export">Could not generate export file. Retry.</string>
+
+    <!-- Saved Bids & Quarry Mix Library & Analytics -->
+    <string name="title_saved_bids">Saved Paving Bids</string>
+    <string name="empty_saved_bids">No saved bids yet. Tap Save Bid on Step 4 to archive jobs.</string>
+    <string name="btn_load_bid">Open</string>
+    <string name="btn_delete_bid">Delete</string>
+    <string name="confirm_delete_title">Delete Bid?</string>
+    <string name="confirm_delete_body">Remove \"%s\" permanently from this device?</string>
+    <string name="btn_confirm">Confirm</string>
+    <string name="btn_cancel">Cancel</string>
+    <string name="title_mix_library">Quarry Mix &amp; Density Library</string>
+    <string name="btn_apply_mix">Apply Mix</string>
+    <string name="btn_add_custom_mix">Save Current as Custom Mix (Pro)</string>
+    <string name="title_analytics_summary">Multi-Job Tonnage &amp; Margin Telemetry</string>
+
+    <!-- AI Scale-Ticket & Sketch Parser -->
+    <string name="title_ai_scanner">AI Scale-Ticket &amp; Sketch Parser</string>
+    <string name="desc_ai_scanner">Pick a photo of a quarry plant weigh ticket or hand-drawn driveway sketch to extract mix density, plant rates, and dimensions.</string>
+    <string name="btn_pick_photo">Pick Photo from Gallery</string>
+    <string name="btn_run_sample_scan">Run Sample Ticket Parse</string>
+    <string name="btn_apply_ai_result">Apply Extracted Spec to Bid</string>
+    <string name="ai_status_analyzing">Analyzing scale ticket &amp; sketch with Gemini 2.5 Flash…</string>
+    <string name="ai_status_preview_mode">Offline / Preview parser active (no network or Firebase config)</string>
+    <string name="ai_error_retry">Retry Parse</string>
+
+    <!-- Settings, Cloud Sync & Pro Paywall -->
+    <string name="title_settings">Contractor Profile &amp; Sync</string>
+    <string name="section_contractor_profile">Proposal Branding</string>
+    <string name="label_company_name">Company Name</string>
+    <string name="label_company_phone">Dispatch Phone</string>
+    <string name="label_company_license">Contractor License #</string>
+    <string name="section_appearance">Units &amp; Display</string>
+    <string name="label_unit_system">Measurement System</string>
+    <string name="unit_imperial">Imperial (ft / in / short tons)</string>
+    <string name="unit_metric">Metric (m / mm / tonnes)</string>
+    <string name="toggle_dynamic_color">Material You Dynamic Color</string>
+    <string name="label_theme_mode">Theme Mode</string>
+    <string name="theme_system">System</string>
+    <string name="theme_light">Light</string>
+    <string name="theme_dark">Dark</string>
+    <string name="section_cloud_sync">Optional Multi-Device Cloud Sync</string>
+    <string name="cloud_sync_signed_out">Offline-first mode active. Sign in with Google to sync bids across devices (Pro).</string>
+    <string name="cloud_sync_signed_in">Signed in as %s</string>
+    <string name="btn_google_signin">Sign In with Google</string>
+    <string name="btn_sync_now">Sync Bids Now</string>
+    <string name="btn_sign_out">Sign Out</string>
+    <string name="section_pro_upgrade">TonPave Pro</string>
+    <string name="btn_open_paywall">Upgrade to TonPave Pro</string>
+    <string name="toggle_qa_pro_preview">Offline / QA Pro Preview Mode</string>
+    <string name="paywall_title">Unlock Commercial Paving Proposals</string>
+    <string name="paywall_subtitle">Turn field measurements into signed client PDFs, AI-parsed scale tickets, and multi-device backups.</string>
+    <string name="paywall_feat_pdf">Branded vector PDF proposals with warranty &amp; drainage disclaimers</string>
+    <string name="paywall_feat_ai">Gemini 2.5 Flash plant weigh-ticket &amp; driveway sketch parser</string>
+    <string name="paywall_feat_sync">Optional encrypted cloud sync across foreman &amp; office devices</string>
+    <string name="paywall_feat_analytics">Custom quarry density library &amp; multi-job margin telemetry</string>
+    <string name="plan_yearly_title">Annual Pro</string>
+    <string name="plan_yearly_badge">BEST VALUE</string>
+    <string name="plan_monthly_title">Monthly Pro</string>
+    <string name="plan_lifetime_title">Lifetime Pro</string>
+    <string name="btn_subscribe_format">Continue — %s</string>
+    <string name="btn_restore_purchases">Restore Purchases</string>
+    <string name="paywall_pro_active">TonPave Pro is Active</string>
+    <string name="paywall_pending">Purchase pending confirmation from Google Play…</string>
+    <string name="btn_close">Close</string>
+
+    <!-- Default Proposal Legal Templates -->
+    <string name="default_quote_title">Oak Ridge Driveway Resurface</string>
+    <string name="default_warranty_notes">Workmanship warranted for 12 months against raveling or base settlement under normal residential passenger traffic. Heavy commercial axle loads excluded.</string>
+    <string name="default_drainage_disclaimer" formatted="false">Finished pavement grade requires minimum 2% positive slope away from structures. Contractor is not liable for pre-existing standing water on sub-grade below 1.5% slope.</string>
+</resources>

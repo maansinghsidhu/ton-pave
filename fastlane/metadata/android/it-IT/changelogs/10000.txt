@@ -1,0 +1,5 @@
+Versione iniziale 1.0.0:
+- Piano geometrico e strati di asfalto
+- Calcolatore di densità HMA e costipamento
+- Matrice di trasporto autocarri
+- Generatore PDF e scanner IA bolle
