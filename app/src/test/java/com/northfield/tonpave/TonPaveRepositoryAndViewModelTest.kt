@@ -7,7 +7,6 @@ import com.northfield.tonpave.domain.SegmentShape
 import com.northfield.tonpave.domain.TruckType
 import com.northfield.tonpave.domain.UnitSystem
 import com.northfield.tonpave.ui.TonPaveViewModel
-import java.io.File
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
@@ -19,6 +18,7 @@ import org.junit.Test
 import org.junit.runner.RunWith
 import org.robolectric.RobolectricTestRunner
 import org.robolectric.Shadows.shadowOf
+import java.io.File
 
 @RunWith(RobolectricTestRunner::class)
 class TonPaveRepositoryAndViewModelTest {
