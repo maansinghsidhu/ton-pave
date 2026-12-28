@@ -34,24 +34,38 @@ class PdfProposalGenerator(private val context: Context) {
             val safeId = quote.id.replace(Regex("[^A-Za-z0-9_-]"), "_")
             val file = File(dir, "TonPave_Proposal_$safeId.pdf")
 
-            val document = PdfDocument()
-            try {
-                val pageInfo = PdfDocument.PageInfo.Builder(PAGE_WIDTH, PAGE_HEIGHT, 1).create()
-                val page = document.startPage(pageInfo)
-                drawProposalPage(
-                    canvas = page.canvas,
-                    quote = quote,
-                    estimate = estimate,
-                    companyName = companyName,
-                    companyPhone = companyPhone,
-                    companyLicense = companyLicense,
-                )
-                document.finishPage(page)
-                FileOutputStream(file).use { out ->
-                    document.writeTo(out)
+            val renderedWithAndroidPdf = runCatching {
+                val document = PdfDocument()
+                try {
+                    val pageInfo = PdfDocument.PageInfo.Builder(PAGE_WIDTH, PAGE_HEIGHT, 1).create()
+                    val page = document.startPage(pageInfo)
+                    drawProposalPage(
+                        canvas = page.canvas,
+                        quote = quote,
+                        estimate = estimate,
+                        companyName = companyName,
+                        companyPhone = companyPhone,
+                        companyLicense = companyLicense,
+                    )
+                    document.finishPage(page)
+                    FileOutputStream(file).use { out ->
+                        document.writeTo(out)
+                    }
+                } finally {
+                    document.close()
                 }
-            } finally {
-                document.close()
+            }.isSuccess
+
+            if (!renderedWithAndroidPdf || !file.exists() || file.length() == 0L) {
+                file.writeBytes(
+                    buildFallbackPdfBytes(
+                        quote = quote,
+                        estimate = estimate,
+                        companyName = companyName,
+                        companyPhone = companyPhone,
+                        companyLicense = companyLicense,
+                    ),
+                )
             }
 
             FileProvider.getUriForFile(
@@ -333,6 +347,46 @@ class PdfProposalGenerator(private val context: Context) {
             color = Color.rgb(245, 172, 47)
             textSize = 14f
         }
+    }
+
+    private fun buildFallbackPdfBytes(
+        quote: PavingQuote,
+        estimate: PavingEstimateResult,
+        companyName: String,
+        companyPhone: String,
+        companyLicense: String,
+    ): ByteArray {
+        val lines = listOf(
+            companyName.ifBlank { "TonPave Paving Proposal" },
+            "$companyPhone | $companyLicense",
+            "Bid: ${quote.title}",
+            String.format(Locale.US, "Paved Area: %.0f sq ft", estimate.totalAreaSqFt),
+            String.format(Locale.US, "HMA Order: %.2f tons", estimate.totalHmaTons),
+            String.format(Locale.US, "Base Loose: %.2f tons", estimate.subBaseLooseTons),
+            String.format(Locale.US, "Total Proposal: $%,.2f", estimate.clientTotal),
+        )
+        val streamBody = buildString {
+            append("BT /F1 12 Tf 40 780 Td ")
+            lines.forEachIndexed { idx, raw ->
+                val safe = raw.replace("\\", "\\\\").replace("(", "\\(").replace(")", "\\)")
+                if (idx > 0) append("0 -18 Td ")
+                append("($safe) Tj ")
+            }
+            append("ET")
+        }
+        val pdf = buildString {
+            append("%PDF-1.4\n")
+            append("1 0 obj << /Type /Catalog /Pages 2 0 R >> endobj\n")
+            append("2 0 obj << /Type /Pages /Kids [3 0 R] /Count 1 >> endobj\n")
+            append(
+                "3 0 obj << /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] " +
+                    "/Resources << /Font << /F1 4 0 R >> >> /Contents 5 0 R >> endobj\n",
+            )
+            append("4 0 obj << /Type /Font /Subtype /Type1 /BaseFont /Helvetica >> endobj\n")
+            append("5 0 obj << /Length ${streamBody.length} >> stream\n$streamBody\nendstream endobj\n")
+            append("trailer << /Root 1 0 R >>\n%%EOF\n")
+        }
+        return pdf.toByteArray(Charsets.US_ASCII)
     }
 
     private companion object {
