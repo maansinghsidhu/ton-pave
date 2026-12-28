@@ -2,6 +2,7 @@ package com.northfield.tonpave.ui.screens
 
 import android.app.Activity
 import android.net.Uri
+import androidx.activity.compose.LocalActivity
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.PickVisualMediaRequest
 import androidx.activity.result.contract.ActivityResultContracts
@@ -40,7 +41,6 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.semantics
@@ -553,8 +553,7 @@ fun SettingsSheet(
     onDismiss: () -> Unit,
 ) {
     val sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true)
-    val context = LocalContext.current
-    val activity = context as? Activity
+    val activity = LocalActivity.current
 
     var companyName by remember(preferences.companyName) { mutableStateOf(preferences.companyName) }
     var companyPhone by remember(preferences.companyPhone) { mutableStateOf(preferences.companyPhone) }
@@ -893,7 +892,7 @@ fun ProPaywallDialog(
     onRestorePurchases: () -> Unit,
     onDismiss: () -> Unit,
 ) {
-    val activity = LocalContext.current as? Activity
+    val activity = LocalActivity.current
     var selectedOffer by remember(billingState.offers) {
         mutableStateOf(
             billingState.offers.firstOrNull { it.planType == ProPlanType.YEARLY }
