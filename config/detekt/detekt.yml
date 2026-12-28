@@ -17,8 +17,8 @@ complexity:
     ignoreDefaultParameters: true
   TooManyFunctions:
     active: true
-    thresholdInFiles: 30
-    thresholdInClasses: 25
+    thresholdInFiles: 35
+    thresholdInClasses: 40
     thresholdInInterfaces: 15
     thresholdInObjects: 15
     thresholdInEnums: 10

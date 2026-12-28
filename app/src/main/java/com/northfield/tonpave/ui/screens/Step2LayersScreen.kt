@@ -53,14 +53,7 @@ fun Step2LayersScreen(
     onOpenMixLibrary: () -> Unit,
     onOpenAiScan: () -> Unit,
 ) {
-    val haptics = LocalHapticFeedback.current
     val isMetric = unitSystem == UnitSystem.METRIC
-    val weightFactor = if (isMetric) PavingCalculator.SHORT_TON_TO_METRIC_TONNE else 1.0
-    val weightUnitRes = if (isMetric) R.string.unit_tonnes_format else R.string.unit_tons_format
-    val volFactor = if (isMetric) PavingCalculator.GALLONS_TO_LITERS else 1.0
-    val volUnitRes = if (isMetric) R.string.unit_liters_format else R.string.unit_gallons_format
-
-    var lastHapticTick by remember { mutableIntStateOf(-1) }
 
     Column(
         modifier = Modifier.fillMaxWidth(),
@@ -99,249 +92,276 @@ fun Step2LayersScreen(
             }
         }
 
-        // Lift Thickness Controls
-        Card(
-            shape = RoundedCornerShape(14.dp),
-            colors = CardDefaults.cardColors(
-                containerColor = MaterialTheme.colorScheme.surfaceContainerLow,
-            ),
+        ThicknessSlidersCard(
+            layerSpec = layerSpec,
+            isMetric = isMetric,
+            onUpdateLayerSpec = onUpdateLayerSpec,
+        )
+        DensityAndYieldCard(
+            layerSpec = layerSpec,
+            onUpdateLayerSpec = onUpdateLayerSpec,
+        )
+        CompactedVsLooseCard(
+            estimate = estimate,
+            isMetric = isMetric,
+        )
+    }
+}
+
+@Composable
+private fun ThicknessSlidersCard(
+    layerSpec: PavementLayerSpec,
+    isMetric: Boolean,
+    onUpdateLayerSpec: ((PavementLayerSpec) -> PavementLayerSpec) -> Unit,
+) {
+    val haptics = LocalHapticFeedback.current
+    var lastHapticTick by remember { mutableIntStateOf(-1) }
+
+    fun triggerTick(tick: Int) {
+        if (tick != lastHapticTick) {
+            lastHapticTick = tick
+            haptics.performHapticFeedback(HapticFeedbackType.TextHandleMove)
+        }
+    }
+
+    Card(
+        shape = RoundedCornerShape(14.dp),
+        colors = CardDefaults.cardColors(
+            containerColor = MaterialTheme.colorScheme.surfaceContainerLow,
+        ),
+    ) {
+        Column(
+            modifier = Modifier
+                .fillMaxWidth()
+                .padding(12.dp),
+            verticalArrangement = Arrangement.spacedBy(10.dp),
         ) {
-            Column(
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .padding(12.dp),
-                verticalArrangement = Arrangement.spacedBy(10.dp),
-            ) {
+            ThicknessSliderRow(
+                label = stringResource(R.string.label_wearing_thickness),
+                inches = layerSpec.wearingThicknessIn,
+                isMetric = isMetric,
+                minIn = 1.0f,
+                maxIn = 4.0f,
+                sliderTag = "slider_wearing_thickness",
+                onValueChange = { newVal ->
+                    val tick = (newVal * 4).roundToInt()
+                    triggerTick(tick)
+                    onUpdateLayerSpec { it.copy(wearingThicknessIn = tick / 4.0) }
+                },
+            )
+
+            LayerToggleRow(
+                label = stringResource(R.string.toggle_include_binder),
+                checked = layerSpec.binderEnabled,
+                tag = "switch_include_binder",
+                onCheckedChange = { enabled -> onUpdateLayerSpec { it.copy(binderEnabled = enabled) } },
+            )
+
+            if (layerSpec.binderEnabled) {
                 ThicknessSliderRow(
-                    label = stringResource(R.string.label_wearing_thickness),
-                    inches = layerSpec.wearingThicknessIn,
+                    label = stringResource(R.string.label_binder_thickness),
+                    inches = layerSpec.binderThicknessIn,
                     isMetric = isMetric,
                     minIn = 1.0f,
-                    maxIn = 4.0f,
-                    sliderTag = "slider_wearing_thickness",
+                    maxIn = 5.0f,
+                    sliderTag = "slider_binder_thickness",
                     onValueChange = { newVal ->
                         val tick = (newVal * 4).roundToInt()
-                        if (tick != lastHapticTick) {
-                            lastHapticTick = tick
-                            haptics.performHapticFeedback(HapticFeedbackType.TextHandleMove)
-                        }
-                        onUpdateLayerSpec { it.copy(wearingThicknessIn = (newVal * 4).roundToInt() / 4.0) }
+                        triggerTick(tick)
+                        onUpdateLayerSpec { it.copy(binderThicknessIn = tick / 4.0) }
+                    },
+                )
+            }
+
+            LayerToggleRow(
+                label = stringResource(R.string.toggle_include_subbase),
+                checked = layerSpec.subBaseEnabled,
+                tag = "switch_include_subbase",
+                onCheckedChange = { enabled -> onUpdateLayerSpec { it.copy(subBaseEnabled = enabled) } },
+            )
+
+            if (layerSpec.subBaseEnabled) {
+                ThicknessSliderRow(
+                    label = stringResource(R.string.label_subbase_thickness),
+                    inches = layerSpec.subBaseThicknessIn,
+                    isMetric = isMetric,
+                    minIn = 2.0f,
+                    maxIn = 12.0f,
+                    sliderTag = "slider_subbase_thickness",
+                    onValueChange = { newVal ->
+                        val tick = (newVal * 2).roundToInt()
+                        triggerTick(tick)
+                        onUpdateLayerSpec { it.copy(subBaseThicknessIn = tick / 2.0) }
                     },
                 )
 
                 Row(
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .heightIn(min = 48.dp),
+                    modifier = Modifier.fillMaxWidth(),
                     horizontalArrangement = Arrangement.SpaceBetween,
                     verticalAlignment = Alignment.CenterVertically,
                 ) {
                     Text(
-                        text = stringResource(R.string.toggle_include_binder),
+                        text = stringResource(R.string.label_compaction_swell),
                         style = MaterialTheme.typography.bodyMedium,
                         modifier = Modifier.weight(1f),
                     )
-                    Switch(
-                        checked = layerSpec.binderEnabled,
-                        onCheckedChange = { enabled ->
-                            onUpdateLayerSpec { it.copy(binderEnabled = enabled) }
-                        },
-                        modifier = Modifier.testTag("switch_include_binder"),
-                    )
-                }
-
-                if (layerSpec.binderEnabled) {
-                    ThicknessSliderRow(
-                        label = stringResource(R.string.label_binder_thickness),
-                        inches = layerSpec.binderThicknessIn,
-                        isMetric = isMetric,
-                        minIn = 1.0f,
-                        maxIn = 5.0f,
-                        sliderTag = "slider_binder_thickness",
-                        onValueChange = { newVal ->
-                            val tick = (newVal * 4).roundToInt()
-                            if (tick != lastHapticTick) {
-                                lastHapticTick = tick
-                                haptics.performHapticFeedback(HapticFeedbackType.TextHandleMove)
-                            }
-                            onUpdateLayerSpec { it.copy(binderThicknessIn = (newVal * 4).roundToInt() / 4.0) }
-                        },
-                    )
-                }
-
-                Row(
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .heightIn(min = 48.dp),
-                    horizontalArrangement = Arrangement.SpaceBetween,
-                    verticalAlignment = Alignment.CenterVertically,
-                ) {
                     Text(
-                        text = stringResource(R.string.toggle_include_subbase),
-                        style = MaterialTheme.typography.bodyMedium,
-                        modifier = Modifier.weight(1f),
-                    )
-                    Switch(
-                        checked = layerSpec.subBaseEnabled,
-                        onCheckedChange = { enabled ->
-                            onUpdateLayerSpec { it.copy(subBaseEnabled = enabled) }
-                        },
-                        modifier = Modifier.testTag("switch_include_subbase"),
+                        text = "${layerSpec.gravelCompactionSwellPct.roundToInt()}%",
+                        style = TabularMonoMedium,
+                        color = MaterialTheme.colorScheme.primary,
                     )
                 }
-
-                if (layerSpec.subBaseEnabled) {
-                    ThicknessSliderRow(
-                        label = stringResource(R.string.label_subbase_thickness),
-                        inches = layerSpec.subBaseThicknessIn,
-                        isMetric = isMetric,
-                        minIn = 2.0f,
-                        maxIn = 12.0f,
-                        sliderTag = "slider_subbase_thickness",
-                        onValueChange = { newVal ->
-                            val tick = (newVal * 2).roundToInt()
-                            if (tick != lastHapticTick) {
-                                lastHapticTick = tick
-                                haptics.performHapticFeedback(HapticFeedbackType.TextHandleMove)
-                            }
-                            onUpdateLayerSpec { it.copy(subBaseThicknessIn = (newVal * 2).roundToInt() / 2.0) }
-                        },
-                    )
-
-                    Row(
-                        modifier = Modifier.fillMaxWidth(),
-                        horizontalArrangement = Arrangement.SpaceBetween,
-                        verticalAlignment = Alignment.CenterVertically,
-                    ) {
-                        Text(
-                            text = stringResource(R.string.label_compaction_swell),
-                            style = MaterialTheme.typography.bodyMedium,
-                            modifier = Modifier.weight(1f),
-                        )
-                        Text(
-                            text = "${layerSpec.gravelCompactionSwellPct.roundToInt()}%",
-                            style = TabularMonoMedium,
-                            color = MaterialTheme.colorScheme.primary,
-                        )
-                    }
-                    Slider(
-                        value = layerSpec.gravelCompactionSwellPct.toFloat().coerceIn(10f, 30f),
-                        onValueChange = { pct ->
-                            onUpdateLayerSpec { it.copy(gravelCompactionSwellPct = pct.roundToInt().toDouble()) }
-                        },
-                        valueRange = 10f..30f,
-                        modifier = Modifier.testTag("slider_compaction_swell"),
-                    )
-                }
+                Slider(
+                    value = layerSpec.gravelCompactionSwellPct.toFloat().coerceIn(10f, 30f),
+                    onValueChange = { pct ->
+                        onUpdateLayerSpec { it.copy(gravelCompactionSwellPct = pct.roundToInt().toDouble()) }
+                    },
+                    valueRange = 10f..30f,
+                    modifier = Modifier.testTag("slider_compaction_swell"),
+                )
             }
         }
+    }
+}
 
-        // Plant Mix Density & Yield Factors
-        Card(
-            shape = RoundedCornerShape(14.dp),
-            colors = CardDefaults.cardColors(
-                containerColor = MaterialTheme.colorScheme.surfaceContainerLow,
-            ),
+@Composable
+private fun LayerToggleRow(
+    label: String,
+    checked: Boolean,
+    tag: String,
+    onCheckedChange: (Boolean) -> Unit,
+) {
+    Row(
+        modifier = Modifier
+            .fillMaxWidth()
+            .heightIn(min = 48.dp),
+        horizontalArrangement = Arrangement.SpaceBetween,
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
+        Text(
+            text = label,
+            style = MaterialTheme.typography.bodyMedium,
+            modifier = Modifier.weight(1f),
+        )
+        Switch(
+            checked = checked,
+            onCheckedChange = onCheckedChange,
+            modifier = Modifier.testTag(tag),
+        )
+    }
+}
+
+@Composable
+private fun DensityAndYieldCard(
+    layerSpec: PavementLayerSpec,
+    onUpdateLayerSpec: ((PavementLayerSpec) -> PavementLayerSpec) -> Unit,
+) {
+    Card(
+        shape = RoundedCornerShape(14.dp),
+        colors = CardDefaults.cardColors(
+            containerColor = MaterialTheme.colorScheme.surfaceContainerLow,
+        ),
+    ) {
+        Column(
+            modifier = Modifier
+                .fillMaxWidth()
+                .padding(12.dp),
+            verticalArrangement = Arrangement.spacedBy(8.dp),
         ) {
-            Column(
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .padding(12.dp),
-                verticalArrangement = Arrangement.spacedBy(8.dp),
+            Row(
+                modifier = Modifier.fillMaxWidth(),
+                horizontalArrangement = Arrangement.spacedBy(8.dp),
             ) {
-                Row(
-                    modifier = Modifier.fillMaxWidth(),
-                    horizontalArrangement = Arrangement.spacedBy(8.dp),
-                ) {
-                    DecimalField(
-                        label = stringResource(R.string.label_hma_density),
-                        value = layerSpec.hmaDensityLbPerCuFt,
-                        onValueChange = { v ->
-                            onUpdateLayerSpec { it.copy(hmaDensityLbPerCuFt = v) }
-                        },
-                        modifier = Modifier
-                            .weight(1f)
-                            .testTag("field_hma_density"),
-                    )
-                    DecimalField(
-                        label = stringResource(R.string.label_gravel_density),
-                        value = layerSpec.gravelDensityLbPerCuFt,
-                        onValueChange = { v ->
-                            onUpdateLayerSpec { it.copy(gravelDensityLbPerCuFt = v) }
-                        },
-                        modifier = Modifier
-                            .weight(1f)
-                            .testTag("field_gravel_density"),
-                    )
-                }
-                Row(
-                    modifier = Modifier.fillMaxWidth(),
-                    horizontalArrangement = Arrangement.spacedBy(8.dp),
-                ) {
-                    DecimalField(
-                        label = stringResource(R.string.label_waste_factor),
-                        value = layerSpec.asphaltWasteFactorPct,
-                        onValueChange = { v ->
-                            onUpdateLayerSpec { it.copy(asphaltWasteFactorPct = v) }
-                        },
-                        modifier = Modifier
-                            .weight(1f)
-                            .testTag("field_waste_factor"),
-                    )
-                    DecimalField(
-                        label = stringResource(R.string.label_tack_rate),
-                        value = layerSpec.tackCoatRateGalPerSqYd,
-                        onValueChange = { v ->
-                            onUpdateLayerSpec { it.copy(tackCoatRateGalPerSqYd = v) }
-                        },
-                        decimals = 2,
-                        modifier = Modifier
-                            .weight(1f)
-                            .testTag("field_tack_rate"),
-                    )
-                }
+                DecimalField(
+                    label = stringResource(R.string.label_hma_density),
+                    value = layerSpec.hmaDensityLbPerCuFt,
+                    onValueChange = { v -> onUpdateLayerSpec { it.copy(hmaDensityLbPerCuFt = v) } },
+                    modifier = Modifier
+                        .weight(1f)
+                        .testTag("field_hma_density"),
+                )
+                DecimalField(
+                    label = stringResource(R.string.label_gravel_density),
+                    value = layerSpec.gravelDensityLbPerCuFt,
+                    onValueChange = { v -> onUpdateLayerSpec { it.copy(gravelDensityLbPerCuFt = v) } },
+                    modifier = Modifier
+                        .weight(1f)
+                        .testTag("field_gravel_density"),
+                )
+            }
+            Row(
+                modifier = Modifier.fillMaxWidth(),
+                horizontalArrangement = Arrangement.spacedBy(8.dp),
+            ) {
+                DecimalField(
+                    label = stringResource(R.string.label_waste_factor),
+                    value = layerSpec.asphaltWasteFactorPct,
+                    onValueChange = { v -> onUpdateLayerSpec { it.copy(asphaltWasteFactorPct = v) } },
+                    modifier = Modifier
+                        .weight(1f)
+                        .testTag("field_waste_factor"),
+                )
+                DecimalField(
+                    label = stringResource(R.string.label_tack_rate),
+                    value = layerSpec.tackCoatRateGalPerSqYd,
+                    onValueChange = { v -> onUpdateLayerSpec { it.copy(tackCoatRateGalPerSqYd = v) } },
+                    decimals = 2,
+                    modifier = Modifier
+                        .weight(1f)
+                        .testTag("field_tack_rate"),
+                )
             }
         }
+    }
+}
 
-        // Compacted vs Loose & Lift Breakdown
-        Card(
-            shape = RoundedCornerShape(14.dp),
-            colors = CardDefaults.cardColors(
-                containerColor = MaterialTheme.colorScheme.surfaceContainer,
-            ),
+@Composable
+private fun CompactedVsLooseCard(
+    estimate: PavingEstimateResult,
+    isMetric: Boolean,
+) {
+    val weightFactor = if (isMetric) PavingCalculator.SHORT_TON_TO_METRIC_TONNE else 1.0
+    val weightUnitRes = if (isMetric) R.string.unit_tonnes_format else R.string.unit_tons_format
+    val volFactor = if (isMetric) PavingCalculator.GALLONS_TO_LITERS else 1.0
+    val volUnitRes = if (isMetric) R.string.unit_liters_format else R.string.unit_gallons_format
+
+    Card(
+        shape = RoundedCornerShape(14.dp),
+        colors = CardDefaults.cardColors(
+            containerColor = MaterialTheme.colorScheme.surfaceContainer,
+        ),
+    ) {
+        Column(
+            modifier = Modifier
+                .fillMaxWidth()
+                .padding(12.dp),
+            verticalArrangement = Arrangement.spacedBy(4.dp),
         ) {
-            Column(
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .padding(12.dp),
-                verticalArrangement = Arrangement.spacedBy(4.dp),
-            ) {
-                Text(
-                    text = stringResource(R.string.summary_compacted_vs_loose),
-                    style = MaterialTheme.typography.titleMedium,
-                )
-                KeyValueRow(
-                    label = stringResource(R.string.label_wearing_tons),
-                    value = stringResource(weightUnitRes, estimate.wearingHmaTons * weightFactor),
-                )
-                KeyValueRow(
-                    label = stringResource(R.string.label_binder_tons),
-                    value = stringResource(weightUnitRes, estimate.binderHmaTons * weightFactor),
-                )
-                KeyValueRow(
-                    label = stringResource(R.string.label_compacted_tons),
-                    value = stringResource(weightUnitRes, estimate.subBaseCompactedTons * weightFactor),
-                )
-                KeyValueRow(
-                    label = stringResource(R.string.label_loose_tons),
-                    value = stringResource(weightUnitRes, estimate.subBaseLooseTons * weightFactor),
-                    emphasized = true,
-                )
-                KeyValueRow(
-                    label = stringResource(R.string.label_tack_gallons),
-                    value = stringResource(volUnitRes, estimate.tackCoatGallons * volFactor),
-                )
-            }
+            Text(
+                text = stringResource(R.string.summary_compacted_vs_loose),
+                style = MaterialTheme.typography.titleMedium,
+            )
+            KeyValueRow(
+                label = stringResource(R.string.label_wearing_tons),
+                value = stringResource(weightUnitRes, estimate.wearingHmaTons * weightFactor),
+            )
+            KeyValueRow(
+                label = stringResource(R.string.label_binder_tons),
+                value = stringResource(weightUnitRes, estimate.binderHmaTons * weightFactor),
+            )
+            KeyValueRow(
+                label = stringResource(R.string.label_compacted_tons),
+                value = stringResource(weightUnitRes, estimate.subBaseCompactedTons * weightFactor),
+            )
+            KeyValueRow(
+                label = stringResource(R.string.label_loose_tons),
+                value = stringResource(weightUnitRes, estimate.subBaseLooseTons * weightFactor),
+                emphasized = true,
+            )
+            KeyValueRow(
+                label = stringResource(R.string.label_tack_gallons),
+                value = stringResource(volUnitRes, estimate.tackCoatGallons * volFactor),
+            )
         }
     }
 }

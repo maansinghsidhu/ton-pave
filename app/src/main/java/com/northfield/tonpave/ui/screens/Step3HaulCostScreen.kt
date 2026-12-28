@@ -44,217 +44,249 @@ fun Step3HaulCostScreen(
         modifier = Modifier.fillMaxWidth(),
         verticalArrangement = Arrangement.spacedBy(12.dp),
     ) {
-        // Dump Truck Matrix
-        Text(
-            text = stringResource(R.string.section_truck_matrix),
-            style = MaterialTheme.typography.titleMedium,
+        TruckMatrixSection(
+            pricingSpec = pricingSpec,
+            estimate = estimate,
+            onSelectTruckType = onSelectTruckType,
         )
+        UnitRatesCard(
+            pricingSpec = pricingSpec,
+            layerSpec = layerSpec,
+            onUpdatePricing = onUpdatePricing,
+            onUpdateLayerSpec = onUpdateLayerSpec,
+        )
+        BidTelemetryBreakdownCard(
+            layerSpec = layerSpec,
+            estimate = estimate,
+        )
+    }
+}
 
-        Row(
-            modifier = Modifier.fillMaxWidth(),
-            horizontalArrangement = Arrangement.spacedBy(8.dp),
-        ) {
-            TruckOptionCard(
-                title = stringResource(R.string.truck_single_axle),
-                loads = estimate.totalSingleAxleLoads,
-                hmaLoads = estimate.singleAxleHmaLoads,
-                gravelLoads = estimate.singleAxleGravelLoads,
-                haulCost = estimate.singleAxleHaulCost,
-                selected = pricingSpec.selectedTruckType == TruckType.SINGLE_AXLE,
-                recommended = estimate.recommendedTruckType == TruckType.SINGLE_AXLE,
-                onClick = { onSelectTruckType(TruckType.SINGLE_AXLE) },
-                modifier = Modifier
-                    .weight(1f)
-                    .testTag("card_truck_single"),
-            )
-            TruckOptionCard(
-                title = stringResource(R.string.truck_tri_axle),
-                loads = estimate.totalTriAxleLoads,
-                hmaLoads = estimate.triAxleHmaLoads,
-                gravelLoads = estimate.triAxleGravelLoads,
-                haulCost = estimate.triAxleHaulCost,
-                selected = pricingSpec.selectedTruckType == TruckType.TRI_AXLE,
-                recommended = estimate.recommendedTruckType == TruckType.TRI_AXLE,
-                onClick = { onSelectTruckType(TruckType.TRI_AXLE) },
-                modifier = Modifier
-                    .weight(1f)
-                    .testTag("card_truck_tri"),
-            )
-        }
+@Composable
+private fun TruckMatrixSection(
+    pricingSpec: PricingAndHaulSpec,
+    estimate: PavingEstimateResult,
+    onSelectTruckType: (TruckType) -> Unit,
+) {
+    Text(
+        text = stringResource(R.string.section_truck_matrix),
+        style = MaterialTheme.typography.titleMedium,
+    )
 
-        // Unit Rates
-        Card(
-            shape = RoundedCornerShape(14.dp),
-            colors = CardDefaults.cardColors(
-                containerColor = MaterialTheme.colorScheme.surfaceContainerLow,
-            ),
+    Row(
+        modifier = Modifier.fillMaxWidth(),
+        horizontalArrangement = Arrangement.spacedBy(8.dp),
+    ) {
+        TruckOptionCard(
+            title = stringResource(R.string.truck_single_axle),
+            loads = estimate.totalSingleAxleLoads,
+            hmaLoads = estimate.singleAxleHmaLoads,
+            gravelLoads = estimate.singleAxleGravelLoads,
+            haulCost = estimate.singleAxleHaulCost,
+            selected = pricingSpec.selectedTruckType == TruckType.SINGLE_AXLE,
+            recommended = estimate.recommendedTruckType == TruckType.SINGLE_AXLE,
+            onClick = { onSelectTruckType(TruckType.SINGLE_AXLE) },
+            modifier = Modifier
+                .weight(1f)
+                .testTag("card_truck_single"),
+        )
+        TruckOptionCard(
+            title = stringResource(R.string.truck_tri_axle),
+            loads = estimate.totalTriAxleLoads,
+            hmaLoads = estimate.triAxleHmaLoads,
+            gravelLoads = estimate.triAxleGravelLoads,
+            haulCost = estimate.triAxleHaulCost,
+            selected = pricingSpec.selectedTruckType == TruckType.TRI_AXLE,
+            recommended = estimate.recommendedTruckType == TruckType.TRI_AXLE,
+            onClick = { onSelectTruckType(TruckType.TRI_AXLE) },
+            modifier = Modifier
+                .weight(1f)
+                .testTag("card_truck_tri"),
+        )
+    }
+}
+
+@Composable
+private fun UnitRatesCard(
+    pricingSpec: PricingAndHaulSpec,
+    layerSpec: PavementLayerSpec,
+    onUpdatePricing: ((PricingAndHaulSpec) -> PricingAndHaulSpec) -> Unit,
+    onUpdateLayerSpec: ((PavementLayerSpec) -> PavementLayerSpec) -> Unit,
+) {
+    Card(
+        shape = RoundedCornerShape(14.dp),
+        colors = CardDefaults.cardColors(
+            containerColor = MaterialTheme.colorScheme.surfaceContainerLow,
+        ),
+    ) {
+        Column(
+            modifier = Modifier
+                .fillMaxWidth()
+                .padding(12.dp),
+            verticalArrangement = Arrangement.spacedBy(8.dp),
         ) {
-            Column(
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .padding(12.dp),
-                verticalArrangement = Arrangement.spacedBy(8.dp),
+            Text(
+                text = stringResource(R.string.section_unit_rates),
+                style = MaterialTheme.typography.titleMedium,
+            )
+            Row(
+                modifier = Modifier.fillMaxWidth(),
+                horizontalArrangement = Arrangement.spacedBy(8.dp),
             ) {
-                Text(
-                    text = stringResource(R.string.section_unit_rates),
-                    style = MaterialTheme.typography.titleMedium,
-                )
-                Row(
-                    modifier = Modifier.fillMaxWidth(),
-                    horizontalArrangement = Arrangement.spacedBy(8.dp),
-                ) {
-                    DecimalField(
-                        label = stringResource(R.string.label_hma_rate),
-                        value = pricingSpec.hmaRatePerTon,
-                        onValueChange = { v -> onUpdatePricing { it.copy(hmaRatePerTon = v) } },
-                        modifier = Modifier
-                            .weight(1f)
-                            .testTag("field_hma_rate"),
-                    )
-                    DecimalField(
-                        label = stringResource(R.string.label_gravel_rate),
-                        value = pricingSpec.gravelRatePerTon,
-                        onValueChange = { v -> onUpdatePricing { it.copy(gravelRatePerTon = v) } },
-                        modifier = Modifier
-                            .weight(1f)
-                            .testTag("field_gravel_rate"),
-                    )
-                }
-                Row(
-                    modifier = Modifier.fillMaxWidth(),
-                    horizontalArrangement = Arrangement.spacedBy(8.dp),
-                ) {
-                    DecimalField(
-                        label = stringResource(R.string.label_labor_rate),
-                        value = pricingSpec.laborAndEquipmentRatePerSqFt,
-                        onValueChange = { v ->
-                            onUpdatePricing { it.copy(laborAndEquipmentRatePerSqFt = v) }
-                        },
-                        decimals = 2,
-                        modifier = Modifier
-                            .weight(1f)
-                            .testTag("field_labor_rate"),
-                    )
-                    DecimalField(
-                        label = stringResource(R.string.label_mobilization_fee),
-                        value = pricingSpec.mobilizationFee,
-                        onValueChange = { v -> onUpdatePricing { it.copy(mobilizationFee = v) } },
-                        modifier = Modifier
-                            .weight(1f)
-                            .testTag("field_mobilization_fee"),
-                    )
-                }
-                Row(
-                    modifier = Modifier.fillMaxWidth(),
-                    horizontalArrangement = Arrangement.spacedBy(8.dp),
-                ) {
-                    DecimalField(
-                        label = stringResource(R.string.label_single_haul_fee),
-                        value = pricingSpec.singleAxleHaulFeePerLoad,
-                        onValueChange = { v -> onUpdatePricing { it.copy(singleAxleHaulFeePerLoad = v) } },
-                        modifier = Modifier.weight(1f),
-                    )
-                    DecimalField(
-                        label = stringResource(R.string.label_tri_haul_fee),
-                        value = pricingSpec.triAxleHaulFeePerLoad,
-                        onValueChange = { v -> onUpdatePricing { it.copy(triAxleHaulFeePerLoad = v) } },
-                        modifier = Modifier.weight(1f),
-                    )
-                }
-                Row(
-                    modifier = Modifier.fillMaxWidth(),
-                    horizontalArrangement = Arrangement.spacedBy(8.dp),
-                ) {
-                    DecimalField(
-                        label = stringResource(R.string.label_target_margin),
-                        value = pricingSpec.targetMarginPct,
-                        onValueChange = { v -> onUpdatePricing { it.copy(targetMarginPct = v) } },
-                        modifier = Modifier
-                            .weight(1f)
-                            .testTag("field_target_margin"),
-                    )
-                    DecimalField(
-                        label = stringResource(R.string.label_tax_rate),
-                        value = pricingSpec.taxRatePct,
-                        onValueChange = { v -> onUpdatePricing { it.copy(taxRatePct = v) } },
-                        modifier = Modifier
-                            .weight(1f)
-                            .testTag("field_tax_rate"),
-                    )
-                }
-
-                Row(
+                DecimalField(
+                    label = stringResource(R.string.label_hma_rate),
+                    value = pricingSpec.hmaRatePerTon,
+                    onValueChange = { v -> onUpdatePricing { it.copy(hmaRatePerTon = v) } },
                     modifier = Modifier
-                        .fillMaxWidth()
-                        .heightIn(min = 48.dp),
-                    horizontalArrangement = Arrangement.SpaceBetween,
-                    verticalAlignment = Alignment.CenterVertically,
-                ) {
-                    Text(
-                        text = stringResource(R.string.toggle_sealcoat_option),
-                        style = MaterialTheme.typography.bodyMedium,
-                        modifier = Modifier.weight(1f),
-                    )
-                    Switch(
-                        checked = layerSpec.includeSealcoatOption,
-                        onCheckedChange = { checked ->
-                            onUpdateLayerSpec { it.copy(includeSealcoatOption = checked) }
-                        },
-                        modifier = Modifier.testTag("switch_sealcoat_option"),
-                    )
-                }
+                        .weight(1f)
+                        .testTag("field_hma_rate"),
+                )
+                DecimalField(
+                    label = stringResource(R.string.label_gravel_rate),
+                    value = pricingSpec.gravelRatePerTon,
+                    onValueChange = { v -> onUpdatePricing { it.copy(gravelRatePerTon = v) } },
+                    modifier = Modifier
+                        .weight(1f)
+                        .testTag("field_gravel_rate"),
+                )
             }
-        }
+            Row(
+                modifier = Modifier.fillMaxWidth(),
+                horizontalArrangement = Arrangement.spacedBy(8.dp),
+            ) {
+                DecimalField(
+                    label = stringResource(R.string.label_labor_rate),
+                    value = pricingSpec.laborAndEquipmentRatePerSqFt,
+                    onValueChange = { v -> onUpdatePricing { it.copy(laborAndEquipmentRatePerSqFt = v) } },
+                    decimals = 2,
+                    modifier = Modifier
+                        .weight(1f)
+                        .testTag("field_labor_rate"),
+                )
+                DecimalField(
+                    label = stringResource(R.string.label_mobilization_fee),
+                    value = pricingSpec.mobilizationFee,
+                    onValueChange = { v -> onUpdatePricing { it.copy(mobilizationFee = v) } },
+                    modifier = Modifier
+                        .weight(1f)
+                        .testTag("field_mobilization_fee"),
+                )
+            }
+            Row(
+                modifier = Modifier.fillMaxWidth(),
+                horizontalArrangement = Arrangement.spacedBy(8.dp),
+            ) {
+                DecimalField(
+                    label = stringResource(R.string.label_single_haul_fee),
+                    value = pricingSpec.singleAxleHaulFeePerLoad,
+                    onValueChange = { v -> onUpdatePricing { it.copy(singleAxleHaulFeePerLoad = v) } },
+                    modifier = Modifier.weight(1f),
+                )
+                DecimalField(
+                    label = stringResource(R.string.label_tri_haul_fee),
+                    value = pricingSpec.triAxleHaulFeePerLoad,
+                    onValueChange = { v -> onUpdatePricing { it.copy(triAxleHaulFeePerLoad = v) } },
+                    modifier = Modifier.weight(1f),
+                )
+            }
+            Row(
+                modifier = Modifier.fillMaxWidth(),
+                horizontalArrangement = Arrangement.spacedBy(8.dp),
+            ) {
+                DecimalField(
+                    label = stringResource(R.string.label_target_margin),
+                    value = pricingSpec.targetMarginPct,
+                    onValueChange = { v -> onUpdatePricing { it.copy(targetMarginPct = v) } },
+                    modifier = Modifier
+                        .weight(1f)
+                        .testTag("field_target_margin"),
+                )
+                DecimalField(
+                    label = stringResource(R.string.label_tax_rate),
+                    value = pricingSpec.taxRatePct,
+                    onValueChange = { v -> onUpdatePricing { it.copy(taxRatePct = v) } },
+                    modifier = Modifier
+                        .weight(1f)
+                        .testTag("field_tax_rate"),
+                )
+            }
 
-        // Bid Telemetry Breakdown
-        Card(
-            shape = RoundedCornerShape(14.dp),
-            colors = CardDefaults.cardColors(
-                containerColor = MaterialTheme.colorScheme.surfaceContainer,
-            ),
-        ) {
-            Column(
+            Row(
                 modifier = Modifier
                     .fillMaxWidth()
-                    .padding(12.dp),
-                verticalArrangement = Arrangement.spacedBy(4.dp),
+                    .heightIn(min = 48.dp),
+                horizontalArrangement = Arrangement.SpaceBetween,
+                verticalAlignment = Alignment.CenterVertically,
             ) {
                 Text(
-                    text = stringResource(R.string.section_cost_breakdown),
-                    style = MaterialTheme.typography.titleMedium,
+                    text = stringResource(R.string.toggle_sealcoat_option),
+                    style = MaterialTheme.typography.bodyMedium,
+                    modifier = Modifier.weight(1f),
                 )
-                KeyValueRow(
-                    label = stringResource(R.string.cost_materials),
-                    value = stringResource(R.string.unit_currency_format, estimate.totalMaterialCost),
-                )
-                KeyValueRow(
-                    label = stringResource(R.string.cost_haul),
-                    value = stringResource(R.string.unit_currency_format, estimate.activeHaulCost),
-                )
-                KeyValueRow(
-                    label = stringResource(R.string.cost_labor_mob),
-                    value = stringResource(R.string.unit_currency_format, estimate.laborAndMobCost),
-                )
-                KeyValueRow(
-                    label = stringResource(R.string.cost_margin),
-                    value = stringResource(R.string.unit_currency_format, estimate.marginAmount),
-                )
-                KeyValueRow(
-                    label = stringResource(R.string.cost_tax),
-                    value = stringResource(R.string.unit_currency_format, estimate.taxAmount),
-                )
-                if (layerSpec.includeSealcoatOption) {
-                    KeyValueRow(
-                        label = stringResource(R.string.cost_sealcoat_addon),
-                        value = stringResource(R.string.unit_currency_format, estimate.sealcoatAddonAmount),
-                    )
-                }
-                KeyValueRow(
-                    label = stringResource(R.string.cost_per_sqft),
-                    value = stringResource(R.string.unit_currency_format, estimate.pricePerSqFt),
-                    emphasized = true,
+                Switch(
+                    checked = layerSpec.includeSealcoatOption,
+                    onCheckedChange = { checked ->
+                        onUpdateLayerSpec { it.copy(includeSealcoatOption = checked) }
+                    },
+                    modifier = Modifier.testTag("switch_sealcoat_option"),
                 )
             }
+        }
+    }
+}
+
+@Composable
+private fun BidTelemetryBreakdownCard(
+    layerSpec: PavementLayerSpec,
+    estimate: PavingEstimateResult,
+) {
+    Card(
+        shape = RoundedCornerShape(14.dp),
+        colors = CardDefaults.cardColors(
+            containerColor = MaterialTheme.colorScheme.surfaceContainer,
+        ),
+    ) {
+        Column(
+            modifier = Modifier
+                .fillMaxWidth()
+                .padding(12.dp),
+            verticalArrangement = Arrangement.spacedBy(4.dp),
+        ) {
+            Text(
+                text = stringResource(R.string.section_cost_breakdown),
+                style = MaterialTheme.typography.titleMedium,
+            )
+            KeyValueRow(
+                label = stringResource(R.string.cost_materials),
+                value = stringResource(R.string.unit_currency_format, estimate.totalMaterialCost),
+            )
+            KeyValueRow(
+                label = stringResource(R.string.cost_haul),
+                value = stringResource(R.string.unit_currency_format, estimate.activeHaulCost),
+            )
+            KeyValueRow(
+                label = stringResource(R.string.cost_labor_mob),
+                value = stringResource(R.string.unit_currency_format, estimate.laborAndMobCost),
+            )
+            KeyValueRow(
+                label = stringResource(R.string.cost_margin),
+                value = stringResource(R.string.unit_currency_format, estimate.marginAmount),
+            )
+            KeyValueRow(
+                label = stringResource(R.string.cost_tax),
+                value = stringResource(R.string.unit_currency_format, estimate.taxAmount),
+            )
+            if (layerSpec.includeSealcoatOption) {
+                KeyValueRow(
+                    label = stringResource(R.string.cost_sealcoat_addon),
+                    value = stringResource(R.string.unit_currency_format, estimate.sealcoatAddonAmount),
+                )
+            }
+            KeyValueRow(
+                label = stringResource(R.string.cost_per_sqft),
+                value = stringResource(R.string.unit_currency_format, estimate.pricePerSqFt),
+                emphasized = true,
+            )
         }
     }
 }
@@ -297,9 +329,7 @@ private fun TruckOptionCard(
             verticalArrangement = Arrangement.spacedBy(4.dp),
         ) {
             if (recommended) {
-                Box(
-                    modifier = Modifier.padding(bottom = 2.dp),
-                ) {
+                Box(modifier = Modifier.padding(bottom = 2.dp)) {
                     Text(
                         text = stringResource(R.string.label_recommended_haul),
                         style = MaterialTheme.typography.labelMedium,
