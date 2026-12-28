@@ -1,18 +1,24 @@
 package com.northfield.tonpave
 
+import android.os.Looper
 import androidx.test.core.app.ApplicationProvider
+import app.cash.turbine.ReceiveTurbine
 import app.cash.turbine.test
 import com.northfield.tonpave.domain.PavingCalculator
 import com.northfield.tonpave.domain.SegmentShape
 import com.northfield.tonpave.domain.TruckType
 import com.northfield.tonpave.domain.UnitSystem
+import com.northfield.tonpave.ui.TonPaveUiState
 import com.northfield.tonpave.ui.TonPaveViewModel
+import kotlinx.coroutines.delay
 import kotlinx.coroutines.test.runTest
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
 import org.junit.Test
 import org.junit.runner.RunWith
 import org.robolectric.RobolectricTestRunner
+import org.robolectric.Shadows.shadowOf
+import org.robolectric.annotation.Config
 
 @RunWith(RobolectricTestRunner::class)
 class TonPaveRepositoryAndViewModelTest {
@@ -29,19 +35,21 @@ class TonPaveRepositoryAndViewModelTest {
             assertTrue(initial.estimate.totalAreaSqFt > 900.0)
 
             vm.addSegment(SegmentShape.HAMMERHEAD_TURNAROUND)
-            val afterAdd = expectMostRecentItem()
+            val afterAdd = awaitUntil { it.activeQuote.segments.size == 3 }
             assertEquals(3, afterAdd.activeQuote.segments.size)
 
             vm.selectTruckType(TruckType.SINGLE_AXLE)
-            val afterTruck = expectMostRecentItem()
+            val afterTruck = awaitUntil {
+                it.activeQuote.pricingSpec.selectedTruckType == TruckType.SINGLE_AXLE
+            }
             assertEquals(TruckType.SINGLE_AXLE, afterTruck.activeQuote.pricingSpec.selectedTruckType)
 
             vm.updateUnitSystem(UnitSystem.METRIC)
-            val afterMetric = expectMostRecentItem()
+            val afterMetric = awaitUntil { it.preferences.unitSystem == UnitSystem.METRIC }
             assertEquals(UnitSystem.METRIC, afterMetric.preferences.unitSystem)
 
             vm.saveCurrentQuote()
-            val afterSave = expectMostRecentItem()
+            val afterSave = awaitUntil { it.savedQuotes.isNotEmpty() }
             assertTrue(afterSave.savedQuotes.isNotEmpty())
 
             cancelAndIgnoreRemainingEvents()
@@ -49,6 +57,7 @@ class TonPaveRepositoryAndViewModelTest {
     }
 
     @Test
+    @Config(sdk = [34])
     fun `pdf proposal generator writes non-empty pdf file to cache`() = runTest {
         val app = ApplicationProvider.getApplicationContext<TonPaveApp>()
         val vm = TonPaveViewModel(app)
@@ -62,6 +71,21 @@ class TonPaveRepositoryAndViewModelTest {
             companyPhone = "555-0100",
             companyLicense = "LIC-99",
         )
-        assertTrue(uriResult.isSuccess)
+        assertTrue(
+            "PDF export failed: ${uriResult.exceptionOrNull()?.stackTraceToString()}",
+            uriResult.isSuccess,
+        )
+    }
+
+    private suspend fun ReceiveTurbine<TonPaveUiState>.awaitUntil(
+        predicate: (TonPaveUiState) -> Boolean,
+    ): TonPaveUiState {
+        repeat(40) {
+            shadowOf(Looper.getMainLooper()).idle()
+            val item = awaitItem()
+            if (predicate(item)) return item
+            delay(25)
+        }
+        error("Timed out waiting for matching TonPaveUiState")
     }
 }

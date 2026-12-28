@@ -1,5 +1,6 @@
 package com.northfield.tonpave
 
+import android.os.Looper
 import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.junit4.createComposeRule
 import androidx.compose.ui.test.onNodeWithTag
@@ -11,8 +12,11 @@ import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith
 import org.robolectric.RobolectricTestRunner
+import org.robolectric.Shadows.shadowOf
+import org.robolectric.annotation.Config
 
 @RunWith(RobolectricTestRunner::class)
+@Config(qualifiers = "w412dp-h915dp")
 class TonPaveUiTest {
 
     @get:Rule
@@ -35,12 +39,18 @@ class TonPaveUiTest {
         composeRule.onNodeWithTag("kpi_hma_tons").assertIsDisplayed()
 
         composeRule.onNodeWithTag("step_tab_1").performClick()
+        shadowOf(Looper.getMainLooper()).idle()
+        composeRule.waitForIdle()
         composeRule.onNodeWithTag("canvas_layer_stack").assertIsDisplayed()
 
         composeRule.onNodeWithTag("step_tab_2").performClick()
+        shadowOf(Looper.getMainLooper()).idle()
+        composeRule.waitForIdle()
         composeRule.onNodeWithTag("card_truck_tri").assertIsDisplayed()
 
         composeRule.onNodeWithTag("step_tab_3").performClick()
+        shadowOf(Looper.getMainLooper()).idle()
+        composeRule.waitForIdle()
         composeRule.onNodeWithTag("card_live_pdf_preview").assertIsDisplayed()
     }
 
@@ -58,6 +68,8 @@ class TonPaveUiTest {
         }
 
         composeRule.onNodeWithTag("btn_settings").performClick()
+        shadowOf(Looper.getMainLooper()).idle()
+        composeRule.waitForIdle()
         composeRule.onNodeWithTag("sheet_settings").assertIsDisplayed()
         composeRule.onNodeWithTag("switch_qa_pro_preview").performClick()
     }
